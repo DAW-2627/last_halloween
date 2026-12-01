@@ -24,7 +24,7 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
     '''
     Tiene que leer una cadena y ir limpiando espacios externos y pasandolo a minusculas.
     Si "permitir_vacio" es False, se repite la peticion si la cadena quedo vacia.
-    Si en "opciones_validas" se porporciona otra opcion, se tiene que verificar que pertenezca a la lista.
+    Si en "opciones_validas" se proporciona otra opcion, se tiene que verificar que pertenezca a la lista.
     '''
     valido = False
     while not valido:
@@ -36,3 +36,19 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
         else:
             valido = True
     return texto
+
+def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+    '''
+    Tiene que simular como el lanzamiento de unos dados y tiene que devolver la suma total.
+    Si "valor_forzado" no es None, tiene que devolver directamente el valor.
+    Si "caras < 2" asegura al menos las 2 caras. Si "cantidad <= 0", pues devuelve 0.
+    '''
+    if valor_forzado is not None:
+        return valor_forzado
+    if cantidad <= 0:
+        return 0
+    caras = max(caras, 2)
+    total = 0
+    for cara in range(cantidad):
+        total += random.randint(1, caras)
+    return total
