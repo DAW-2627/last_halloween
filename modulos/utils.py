@@ -70,11 +70,17 @@ Determina si un evento con probabilidad porcentaje (0 a 100) ocurre.
     Si valor_azar no es None, se utiliza dicho entero (entre 1 y 100) en lugar de llamar a random.randint(1, 100). Retorna True si valor_azar <= porcentaje.
 '''
 
-def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
-
+def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:    
+    import random
     if porcentaje <= 0:
         respuesta = False
     elif porcentaje >= 100:
         respuesta = True
+    
+    if valor_azar is not None:
+        if valor_azar <= porcentaje:
+            respuesta = True
+        else:
+            respuesta = False       
 
     return respuesta    
