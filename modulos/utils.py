@@ -52,3 +52,18 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
     for cara in range(cantidad):
         total += random.randint(1, caras)
     return total
+
+def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+    '''
+    Tiene que determinar si un evento con probabilidad "porcentaje" de 0 al 100 ocurre.
+    Si el porcentaje <= 0 se vuelve False, si es porcentaje >= 100 se vuelve True.
+    Si "valor_azar" no es None, se utiliza el numero entero (entre el 1 y 100) en lugar de llamar a lo de random.randint(1,100).
+    Devuelve True si "valor_azar" <= "porcentaje"
+    '''
+    if porcentaje <= 0:
+        return False
+    elif porcentaje >= 100:
+        return True
+    elif valor_azar is None:
+        valor_azar = random.randint(1, 100)
+    return valor_azar <= porcentaje
