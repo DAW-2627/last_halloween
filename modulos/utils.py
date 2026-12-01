@@ -19,18 +19,16 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
 
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
 
-    texto = str(input(mensaje))
+    texto = str(input(mensaje).strip().lower())
 
-    while permitir_vacio == False and texto == None:
-        texto = str(input(mensaje))
+    while permitir_vacio == False and texto == "":
+        texto = str(input(mensaje).strip().lower())
 
     if opciones_validas != None:
         while texto not in opciones_validas:
-            texto = str(input(mensaje))
+            texto = str(input(mensaje).strip().lower())
 
-    texto_limpio = texto.strip().lower()
-
-    return texto_limpio
+    return texto
     
 #def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
 
@@ -46,3 +44,4 @@ def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
     if valor_azar != None and valor_azar <= porcentaje:
         return True
         
+
