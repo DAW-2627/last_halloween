@@ -29,9 +29,9 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
             texto = str(input(mensaje).strip().lower())
 
     return texto
-    
-#def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
 
+'''    
+def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
 
@@ -43,5 +43,5 @@ def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
 
     if valor_azar != None and valor_azar <= porcentaje:
         return True
-        
+'''     
 
