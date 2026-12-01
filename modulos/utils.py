@@ -45,16 +45,20 @@ Simula el lanzamiento de dados devolviendo la suma total.
     Si caras < 2, asegura al menos 2 caras. Si cantidad <= 0, devuelve 0.
 '''
 
-
-
-
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+    import random
+    devuelve = 0
+
+    if caras < 2:
+        caras = 2
 
     if valor_forzado is not None:
         devuelve = valor_forzado
-
-    if caras < 2:
-        devuelve = 2
-    if cantidad <= 0:
+    elif cantidad <= 0:
         devuelve = 0
+    else:
+        for i in range(cantidad):
+            numero = random.randint(1, caras)
+            devuelve = devuelve + numero
+
     return devuelve
