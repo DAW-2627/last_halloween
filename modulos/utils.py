@@ -15,6 +15,12 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
         except ValueError:
             print("Error de formato. Introduce un numero entero")
 
+'''
+leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str
+Lee una cadena limpiando espacios externos (.strip()) y pasándola a minúsculas (.lower())
+Si permitir_vacio es False, repite la petición si la cadena queda vacía.
+Si se proporciona opciones_validas (ej: ["norte", "sur"]), verifica que pertenezca a la lista.
+'''
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
     
     texto = input(mensaje)
