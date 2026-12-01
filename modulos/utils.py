@@ -14,3 +14,10 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
                 return numero
         except ValueError:
             print("Error de formato. Introduce un numero entero")
+
+def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
+    
+    texto = input(mensaje)
+    texto = texto.strip().lower()
+
+    return texto
