@@ -1,0 +1,16 @@
+'''
+leer_entero(mensaje: str, minimo: int, maximo: int) -> int
+Solicita un número entero mostrando el rango permitido. Captura ValueError mediante try-except si la entrada contiene caracteres no numéricos o 
+espacios vacíos. Insiste en bucle hasta que el usuario introduzca un entero dentro de [minimo, maximo].
+'''
+
+def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
+    while True:
+        try:
+            numero = int(input(f"{mensaje} entre {minimo} y {maximo}: "))
+            if numero < minimo or numero > maximo:
+                print(f"Esta mal, ya que el numero debe estar entre {minimo} y {maximo}.")
+            else:
+                return numero
+        except ValueError:
+            print("Error de formato. Introduce un numero entero")
