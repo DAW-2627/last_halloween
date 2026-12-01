@@ -49,6 +49,12 @@ Simula el lanzamiento de dados devolviendo la suma total.
 
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
- 
+
     if valor_forzado is not None:
-        return valor_forzado
+        devuelve = valor_forzado
+
+    if caras < 2:
+        devuelve = 2
+    if cantidad <= 0:
+        devuelve = 0
+    return devuelve
