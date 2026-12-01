@@ -19,3 +19,20 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
         except ValueError:
             print(f"ERROR: Debes introducir un numero entero.")
     return valor
+
+def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
+    '''
+    Tiene que leer una cadena y ir limpiando espacios externos y pasandolo a minusculas.
+    Si "permitir_vacio" es False, se repite la peticion si la cadena quedo vacia.
+    Si en "opciones_validas" se porporciona otra opcion, se tiene que verificar que pertenezca a la lista.
+    '''
+    valido = False
+    while not valido:
+        texto = input(mensaje).strip().lower()
+        if texto == "" and not permitir_vacio:
+            print("ERROR: No peudes dejarlo vacio.")
+        elif texto != "" and opciones_validas is not None and texto not in opciones_validas:
+            print(f"ERROR: Opciones validas: {opciones_validas}")
+        else:
+            valido = True
+    return texto
