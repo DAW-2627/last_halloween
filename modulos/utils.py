@@ -62,3 +62,19 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
             devuelve = devuelve + numero
 
     return devuelve
+
+'''
+comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool
+Determina si un evento con probabilidad porcentaje (0 a 100) ocurre.
+    Si porcentaje <= 0 retorna False; si porcentaje >= 100 retorna True.
+    Si valor_azar no es None, se utiliza dicho entero (entre 1 y 100) en lugar de llamar a random.randint(1, 100). Retorna True si valor_azar <= porcentaje.
+'''
+
+def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+
+    if porcentaje <= 0:
+        respuesta = False
+    elif porcentaje >= 100:
+        respuesta = True
+
+    return respuesta    
