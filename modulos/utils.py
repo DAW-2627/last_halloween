@@ -38,3 +38,17 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
 
     return texto
 
+'''
+tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int
+Simula el lanzamiento de dados devolviendo la suma total.
+    Si valor_forzado no es None, devuelve directamente dicho valor (facilita pruebas deterministas).
+    Si caras < 2, asegura al menos 2 caras. Si cantidad <= 0, devuelve 0.
+'''
+
+
+
+
+def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+ 
+    if valor_forzado is not None:
+        return valor_forzado
