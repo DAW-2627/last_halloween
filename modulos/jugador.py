@@ -29,7 +29,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 85
         jugador["vida"] = 85
         jugador["cordura_max"] = 120
-        jugador["cordura"] = 0
+        jugador["cordura"] = 120
         jugador["inventario"].append("amuleto")
         jugador["inventario"].append("vela_negra")
 
@@ -37,7 +37,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 100
         jugador["vida"] = 100
         jugador["cordura_max"] = 100
-        jugador["cordura"] = 0
+        jugador["cordura"] = 100
         jugador["inventario"].append("botiquin")
         jugador["inventario"].append("bisturi")
 
@@ -46,7 +46,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 110
         jugador["vida"] = 110
         jugador["cordura_max"] = 90
-        jugador["cordura"] = 0
+        jugador["cordura"] = 90
         jugador["inventario"].append("linterna")
         jugador["inventario"].append("cuaderno")
 
@@ -79,8 +79,8 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
         if tiene_luz == True:
             cantidad = int(cantidad / 2)
             print(cantidad)
-        if jugador["turno"]:
-            ...
+        if jugador["turno"] * 3 == int:
+            cantidad -= 4
 
     jugador["cordura"] += cantidad
 
@@ -135,19 +135,49 @@ def tiene_item(jugador: dict, item: str) -> bool:
         return True
 
     return False
-
-
-#S'han de fer "modificar_vida" i "modificar_cordura" per poder completar-la
+#ACABADA
 def usar_item(jugador: dict, item: str) -> str:
+    '''
+    Usa el objeto solo si el jugador lo tiene en el inventario y modifica su salud o cordura.
+    '''
 
     if item == "botiquin" and item in jugador["inventario"]:
         modificar_vida(jugador, +35)
+        jugador["inventario"].remove(item)
 
-        return jugador["vida"]
+    if item == "amuleto" and item in jugador["inventario"]:
+        modificar_cordura(jugador, +30)
+        jugador["inventario"].remove(item)
 
-#No em compara amb el numeros (arreglar)
+    if item == "vela_negra" and item in jugador["inventario"]:
+        modificar_cordura(jugador, +20)
+        modificar_vida(jugador, +15)
+        jugador["inventario"].remove(item)
+
+    if item == "tonico" and item in jugador["inventario"]:
+        modificar_vida(jugador, +20)
+        modificar_cordura(jugador, +15)
+        jugador["inventario"].remove(item)
+
+    else:
+        print("Error: No tienes el objeto")
+
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
+    return jugador["vida"]
+#ACABADA
 def esta_vivo(jugador: dict) -> bool:
+    '''
+    Comprueba si el jugador sigue vivo mirando si su vida y cordura són superiores a 0
+    '''
 
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
         return True
+
+    else:
+        return False
+
+#Falta ferla
+def obtener_estado_formateado(jugador: dict) -> str:
     
+    
+    ...
