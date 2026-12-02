@@ -1,23 +1,11 @@
 # Ficha, Inventario y Psique
 '''
-El diccionario de arquetipos, estrcturado de manera limpia para leer.
+El diccionario de arquetipos.
 '''
 arquetipos = {
-    "detective":{
-        "vida_max":110,
-        "cordura_max": 90,
-        "inventario": ["linterna", "cuaderno"]
-    },
-    "ocultista" : {
-            "vida_max":85,
-            "cordura_max": 120,
-            "inventario": ["amuleto", "vela_negra"]
-    },
-    "medico" : {
-            "vida_max":100,
-            "cordura_max": 100,
-            "inventario": ["botiquin", "bisturi"]
-    }
+    "detective":{"vida_max": 110, "cordura_max": 90, "inventario": ["linterna", "cuaderno"]},
+    "ocultista" : {"vida_max": 85, "cordura_max": 120, "inventario": ["amuleto", "vela_negra"]},
+    "medico" : {"vida_max": 100, "cordura_max": 100, "inventario": ["botiquin", "bisturi"]}
 }
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
@@ -94,7 +82,7 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
 
 def eliminar_item(jugador: dict, item: str) -> bool:
     '''
-    Elimina el item si existe en la mochila y devuelve True, si no esta, devuelve false.
+    Tiene que elimina el item si existe en la mochila y devuelve True, si no esta, devuelve false.
     '''
     item_limpio = item.strip().lower()
 
@@ -105,6 +93,34 @@ def eliminar_item(jugador: dict, item: str) -> bool:
 
 def tiene_item(jugador: dict, item: str) -> bool:
     '''
-    Devuelve True si el item (en minusculas) se encuentra en el inventario.
+    Tiene que devuelve True si el item (en minusculas) se encuentra en el inventario.
     '''
     return item.strip().lower() in jugador["inventario"]
+
+def usar_item(jugador: dict, item: str) -> str:
+    '''
+    Tiene que aplicar el beneficio de los consumibles, luego lo retira de la mochila.
+    Si el objeto no esta o no es consumible, se debe de devolver un mensaje de error sin consumirlo.
+    '''
+    item_limpio = item.strip().lower()
+    if not tiene_item(jugador, item_limpio):
+        return f"ERROR: El item '{item}' no esta en la mochila"
+
+    beneficios = {
+        "botiquin": {"vida": 35, "cordura": 0},
+        "amuleto": {"vida": 0, "cordura": 30},
+        "vela_negra": {"vida": 15, "cordura": 20},
+        "tonico": {"vida": 20, "cordura": 15},
+    }
+
+    if item_limpio not in beneficios:
+        return f"ERROR: El item '{item}' no es consumible valido."
+
+    aplicar_beneficio = beneficios[item_limpio]
+    if aplicar_beneficio["vida"] > 0:
+        modificar_vida(jugador, aplicar_beneficio["vida"])
+    if aplicar_beneficio["cordura"] > 0:
+        modificar_cordura(jugador, aplicar_beneficio["cordura"])
+
+    eliminar_item(jugador, item_limpio)
+    return f"Se ha usado '{item_limpio}'."
