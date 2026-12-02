@@ -135,4 +135,3 @@ def esta_vivo(jugador: dict) -> bool:
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
         return True
 
-print (crear_jugador("Pol", "aura"))

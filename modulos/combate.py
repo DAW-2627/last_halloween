@@ -39,19 +39,40 @@ def crear_monstruo(tipo: str) -> dict:
 
     return monstruo
 
+
+#ACABADA
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-    ...
+    '''
+    Calcula el daño del jugador con dos dados de 6 caras.
+    Si el jugador tiene el objeto debilidad del monstruo hace 10 de daño extra.
+    El daño puede ser dado por dados manuales.
+    '''
+    daño = random.randint(2, 12)
+    es_critico = False
+    critico = 10
 
+    if dados_manuales != None:
+        daño = dados_manuales
+
+    if monstruo["debilidad"] in jugador["inventario"]:
+        daño_total = daño + critico
+        es_critico = True
+
+    return (daño_total, es_critico)
+#ACABADA
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
-
+    '''
+    Genera un numero aleatori entre el atac mínim i el màxim.
+    El daño puede ser dado por dados manuales.
+    '''
     ataque_minimo = int(monstruo["ataque"][0])
     ataque_maximo = int(monstruo["ataque"][1])
     
     daño = random.randint(ataque_minimo, ataque_maximo)
 
+    if dado_manual != None:
+        daño = dado_manual
+
     return daño
 
 
-m = crear_monstruo("a")
-
-print(calcular_dano_monstruo(m))
