@@ -91,3 +91,20 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
         jugador["inventario"].append(item_limpio)
         return True
     return False
+
+def eliminar_item(jugador: dict, item: str) -> bool:
+    '''
+    Elimina el item si existe en la mochila y devuelve True, si no esta, devuelve false.
+    '''
+    item_limpio = item.strip().lower()
+
+    if item_limpio in jugador["inventario"]:
+        jugador["inventario"].remove(item_limpio)
+        return True
+    return False
+
+def tiene_item(jugador: dict, item: str) -> bool:
+    '''
+    Devuelve True si el item (en minusculas) se encuentra en el inventario.
+    '''
+    return item.strip().lower() in jugador["inventario"]
