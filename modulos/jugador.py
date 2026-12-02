@@ -18,7 +18,10 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     if arquetipo == "detective": 
         jugador["nombre"] = nombre
         jugador["vida_max"] = 110
+        jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 90
+        jugador["cordura"] = jugador["cordura_max"]
+        jugador["estado_mental"] = ""
         jugador["inventario"] = ["linterna", "cuaderno"]
         jugador["turno"] = 1
         jugador["reliquias"] = 0
@@ -29,7 +32,9 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     if arquetipo == "ocultista":
         jugador["nombre"] = nombre
         jugador["vida_max"] = 85
+        jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 120
+        jugador["cordura"] = jugador["cordura_max"]
         jugador["inventario"] = ["amuleto", "vela_negra"]
         jugador["turno"] = 1
         jugador["reliquias"] = 0
@@ -40,7 +45,9 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     if arquetipo == "medico":
         jugador["nombre"] = nombre
         jugador["vida_max"] = 100
+        jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 100
+        jugador["cordura"] = jugador["cordura_max"]
         jugador["inventario"] = ["botiquin", "bisturi"]
         jugador["turno"] = 1
         jugador["reliquias"] = 0
@@ -52,7 +59,9 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["nombre"] = nombre
         jugador["arquetipo"] = "detective"
         jugador["vida_max"] = 110
+        jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 90
+        jugador["cordura"] = jugador["cordura_max"]
         jugador["inventario"] = ["linterna", "cuaderno"]
         jugador["turno"] = 1
         jugador["reliquias"] = 0
@@ -73,3 +82,55 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
     else: 
         return "ESTABLE"
+
+
+def modificar_vida(jugador: dict, cantidad: int) -> int:
+    jugador["vida"] += cantidad
+     
+    if jugador["vida"] > jugador["vida_max"]: 
+        jugador["vida"] = jugador["vida_max"]
+
+    elif jugador["vida"] < 0: 
+        jugador["vida"] = 0
+        jugador["estado_mental"] = "CATATONICO"
+
+    return jugador["vida"]
+
+def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    
+    if cantidad < 0:
+        if tiene_luz == True:
+            cantidad = int(cantidad/2)
+        if jugador["turno"] %3 == 0:
+            cantidad -= 4
+        jugador["cordura"] += cantidad 
+
+        if jugador["cordura"] > jugador["cordura_max"]: 
+            jugador["cordura"] = jugador["cordura_max"]
+        
+        elif jugador["cordura"] < 0: 
+            jugador["cordura"] = 0
+            jugador["estado_mental"] = "CATATONICO"
+
+    return jugador["cordura"]
+
+def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool: 
+    item = item.strip().lower()
+    if len(jugador["inventario"]) < limite:
+        if item in jugador["inventario"] == item:
+            return False 
+        if item == "":
+            return False 
+
+    else:
+        return True 
+
+
+
+
+
+
+
+
+
+
