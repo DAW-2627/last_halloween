@@ -32,14 +32,48 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     }
     return jugador
 
-""""
+
+def calcular_estado_mental(cordura: int, vida: int) -> str :
+    if cordura <= 0 or vida <= 0 :
+        return "CATATONICO"
+    elif cordura < 35 or (cordura < 50 and vida < 30) :
+         return "PARANOICO"
+    elif  cordura < 70 or vida < 45 :
+            return "INQUIETO"
+    else:
+            return "ESTABLE"
+                
+
 def modificar_vida(jugador: dict, cantidad: int) -> int:
+    vida = jugador["vida"] + cantidad 
+
+    if vida < 0 :
+        vida = 0 
+    elif vida > jugador["vida_max"]:
+        vida = jugador["vida_max"]
+    
+    jugador["vida"] = vida
+    
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], vida)
+    return vida
+
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    cordura = jugador["cordura"]
 
+    if cantidad < 0:
+        if tiene_luz == True:
+             cantidad = int(cantidad/2)
+        if jugador["turno"] % 3 == 0:
+             cantidad = cantidad - 4
 
+    cordura = cordura + cantidad
 
-def calcular_estado_mental(cordura: int, vida: int) -> int :
-    
-    
-   """
+    if cordura > jugador["cordura_max"]:
+        cordura = jugador["cordura_max"]
+    elif cordura < 0 :
+         cordura = 0
 
+    jugador["cordura"] = cordura 
+    jugador["estado_mental"] = calcular_estado_mental(cordura, jugador["vida"])## actualiza estado_mental y devuelve el nuevo valor.
+
+    return cordura
