@@ -1,19 +1,5 @@
 #Imputs, Outputs, Excepciones y Azar. 
 
-#Solicita un número entero mostrando el rango permitido. 
-"""
-def leer_entero(): 
-    numero = int(input("Introduce un número entre el 1 y el 6: "))
-    
-    while numero < 1 or numero > 6:
-        try:
-            numero = int(numero)
-        except ValueError:
-            print("Eso no es un número entre el 1 y el 6!")
-    print("Selección correcta")
-"""
-
-
 
 
 
