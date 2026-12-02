@@ -43,3 +43,5 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         "reliquias": 0,
         "habitacion_actual": "vestibulo"
     }
+
+#hola
