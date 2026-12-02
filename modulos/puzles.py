@@ -5,3 +5,28 @@ def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     Formula de la base 1 : ((hora_actual - 1 + horas_a_sumar) % 12) + 1.
     '''
     return ((hora_actual - 1 + horas_a_sumar) % 12) + 1
+
+def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
+    '''
+    Tiene que comparar dos cadenas numericas de la misma longitud y devuelve (aciertos_posicion, aciertos_fuera_posicion).
+    aciertos_posicion: tendra digitos identicos en la misma posicione xacta.
+    aciertos_fuera_posicion: tendran los digitos que aparecen en el codigo secreto pero en otra posicion, SIN DUPLICAR LOS CONTEOS si hay digitos repetidos.
+    Si las longitudes son diferentes, devolvera (0, 0).
+    '''
+    if len(intento) != len(codigo_secreto):
+        return (0, 0)
+
+    aciertos_posicion = 0
+    aciertos_fuera_posicion = 0
+
+    # Tiene que contar los aciertos exactos posicion por posicion.
+    for acierto in range(len(intento)):
+        if intento[acierto] == codigo_secreto[acierto]:
+            aciertos_posicion += 1
+
+    # Tiene que contar los que ya fueron exactos para que no se cuenten dos veces. Set quita los repetidos.
+    for digito in set(intento):
+        if digito in codigo_secreto:
+            aciertos_fuera_posicion += min(intento.count(digito), codigo_secreto.count(digito))
+    aciertos_fuera_posicion -= aciertos_posicion
+    return (aciertos_posicion, aciertos_fuera_posicion)
