@@ -31,6 +31,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 85
         jugador["vida"] = 85
         jugador["cordura_max"] = 120
+        jugador["cordura"] = 120
         jugador["inventario"].append("amuleto")
         jugador["inventario"].append("vela_negra")
 
@@ -38,6 +39,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 100
         jugador["vida"] = 100
         jugador["cordura_max"] = 100
+        jugador["cordura"] = 100
         jugador["inventario"].append("botiquin")
         jugador["inventario"].append("bisturi")
 
@@ -46,11 +48,12 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 110
         jugador["vida"] = 110
         jugador["cordura_max"] = 90
+        jugador["cordura"] = 90
         jugador["inventario"].append("linterna")
         jugador["inventario"].append("cuaderno")
 
 
-    #falta calcular estado mental
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
     return jugador
 #Falta acabar
@@ -135,3 +138,4 @@ def esta_vivo(jugador: dict) -> bool:
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
         return True
 
+print(crear_jugador("Pol", "aura"))
