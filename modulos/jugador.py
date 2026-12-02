@@ -57,3 +57,12 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
         return "INQUIETO"
     else:
         return "ESTABLE"
+
+def modificar_vida(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    '''
+    Suma o resta vida acotando estrictamente en [0, vida_max]. 
+    Actualiza el "estado_mental" y devuelve el nuevo valor de el.
+    '''
+    jugador["vida"] = max(0, min(jugador["vida_max"], jugador["vida"] + cantidad))
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
+    return jugador["vida"]
