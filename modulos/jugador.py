@@ -29,7 +29,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 85
         jugador["vida"] = 85
         jugador["cordura_max"] = 120
-        jugador["cordura"] = 120
+        jugador["cordura"] = 0
         jugador["inventario"].append("amuleto")
         jugador["inventario"].append("vela_negra")
 
@@ -37,7 +37,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 100
         jugador["vida"] = 100
         jugador["cordura_max"] = 100
-        jugador["cordura"] = 100
+        jugador["cordura"] = 0
         jugador["inventario"].append("botiquin")
         jugador["inventario"].append("bisturi")
 
@@ -46,7 +46,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["vida_max"] = 110
         jugador["vida"] = 110
         jugador["cordura_max"] = 90
-        jugador["cordura"] = 90
+        jugador["cordura"] = 0
         jugador["inventario"].append("linterna")
         jugador["inventario"].append("cuaderno")
 
@@ -72,17 +72,26 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
 
     return jugador["vida"]
 
-#Falta acabar
+#Falta Hora bruja (Multiplos de 3)
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
 
     if cantidad < 0:
         if tiene_luz == True:
             cantidad = int(cantidad / 2)
-
+            print(cantidad)
         if jugador["turno"]:
             ...
 
-    jugador["cordura"] -= cantidad
+    jugador["cordura"] += cantidad
+
+    if jugador["cordura"] > jugador["cordura_max"]:
+        jugador["cordura"] = jugador["cordura_max"]
+
+    if jugador["cordura"] < 0:
+        jugador["cordura"] = 0
+
+
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
     return jugador["cordura"]
 
@@ -141,5 +150,4 @@ def esta_vivo(jugador: dict) -> bool:
 
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
         return True
-
-print(crear_jugador("Pol", "aura"))
+    
