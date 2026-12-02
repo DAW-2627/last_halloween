@@ -124,14 +124,20 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     else:
         return False
 
+def tiene_item(jugador: dict, item: str) -> bool:
+    item = item.strip().lower()
+    if item in jugador["inventario"]:
+        return True
+
+
+
 def eliminar_item(jugador: dict, item: str) -> bool: 
     item = item.strip().lower()
-    for objeto in jugador["inventario"]:
-        if objeto == item: 
+    if item in jugador["inventario"]:
             jugador["inventario"].remove(item)
             return True 
-        else:
-            return False
+    else:
+        return False
 
 
 
