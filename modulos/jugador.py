@@ -72,16 +72,20 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
 
 def calcular_estado_mental(cordura: int, vida: int) -> str:
     if cordura <= 0 or vida <= 0:
-        return "CATATONICO"
+        jugador["estado_mental"] = "CATATONICO"
     
-    if jugador["estado_mental"] != "CATATONICO" and cordura < 35 or cordura < 50 and vida < 30:
-        return "PARANOICO"
-    
-    if jugador["estado_mental"] != ("CATATONICO", "PARANOICO") and cordura < 70 or ["estado_mental"] != "CATATONICO" and not "PARANOICO" and vida < 45:
-        return "INQUIETO"
+    elif cordura < 35 or cordura < 50 and vida < 30:
+        jugador["estado_mental"] = "PARANOICO"
+        
+    elif cordura < 70 or vida < 45:
+        jugador["estado_mental"] = "INQUIETO"
 
     else: 
-        return "ESTABLE"
+        jugador["estado_mental"] = "ESTABLE"
+        
+    return jugador["estado_mental"]
+    
+
 
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
@@ -163,6 +167,21 @@ def usar_item(jugador: dict, item: str) -> str:
 
     except ValueError:
         print("El objeto no está en el inventario.")
+
+def esta_vivo(jugador: dict) -> bool: 
+    if jugador["vida"] > 0 and jugador["cordura"] > 0: 
+        return True 
+    else:
+        return False
+
+def obtener_estado_formateado(jugador: dict) -> str: 
+    return (
+        f"Nombre: {jugador['nombre']}\n"
+        f"Estado Mental: {jugador['estado_mental']}\n"
+        f"Inventario: {jugador['inventario']}"
+    )
+
+
 
 
 
