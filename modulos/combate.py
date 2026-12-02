@@ -1,5 +1,5 @@
 # Enfrentamientos por Turnos
-
+from modulos.utils import tirar_dados
 '''
 Lista de las criaturas
 '''
@@ -19,3 +19,20 @@ def crear_monstruo(tipo: str) -> dict:
         tipo = "cuervo_sombrio"
     return dict(bestiario[tipo]) # Hace una copia para no modificar el original.
 
+def calcular_dano_jugador(jugador: dict, mounstro: dict, dados_manuales: int = None) -> tuple:
+    '''
+    Tiene que calcular el danyo del jugador.
+    El danyoo base: 2 dados de 6 caras (2 a 12).
+    Si el jugador porta la debilidad del mounstruo en su inventario, suma +10 de danyo critico.
+    Devuelve "dano_total", "es_critico"
+    '''
+    dano_base = tirar_dados(caras = 6, cantidad = 2, valor_forzado = dados_manuales)
+    es_critico = False
+    debilidad = mounstro.get("debilidad")
+    inventario = jugador.get("inventario") or [] # En inventario o se guarda lo que tiene jugador en el inventario o una lista vacia.
+
+    # Tiene que mirar si lleva la debilidad en el inventario
+    if debilidad and debilidad in inventario:
+        dano_base += 10
+        es_critico = True
+    return (dano_base, es_critico)
