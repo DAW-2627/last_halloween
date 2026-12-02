@@ -58,13 +58,25 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
         return "FRIO_MAYOR"
     elif diferencia > 15 and codigo_secreto < intento:
         return "FRIO_MENOR"
-
+#ACABADA
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
-
+    '''
+    Verifica si fos paraules son iguals ignorant majuscules i sense espais externs.
+    '''
     intento = intento.lower().strip()
 
     if intento == solucion:
         return True
     else:
         return False
-    
+#ACABADA  
+def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    '''
+    Comprova si la opció escollida està dins de la llista opcions seguras.
+    '''
+    opcion_elegida = opcion_elegida.lower()
+
+    if opcion_elegida in opciones_seguras:
+        return True
+    else:
+        return False
