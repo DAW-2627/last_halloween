@@ -79,6 +79,8 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
         if tiene_luz == True:
             cantidad = int(cantidad / 2)
             print(cantidad)
+
+        #Hora bruixa    
         if jugador["turno"] * 3 == int:
             cantidad -= 4
 
