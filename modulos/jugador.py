@@ -11,3 +11,14 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
     else:
         return "ESTABLE"
+
+def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    
+    jugador = {"nombre": nombre, "arquetipo": arquetipo, "vida": int, "vida_max": int, "cordura": int, "cordura_max": int, "estado_mental": int, "inventario": [], "turno": 1, "reliquias": 0, "habitacion_actual": "vestibulo"}
+
+    if arquetipo == "detective":
+        jugador["vida_max"] = 110
+        jugador["cordura_max"] = 90
+        jugador["inventario"] = "linterna", "cuaderno"
+
+    return jugador
