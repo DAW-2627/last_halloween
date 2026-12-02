@@ -30,9 +30,32 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
 
     return texto
 
-#Falta acabar
+#ACABADA
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
-    ...
+    '''
+    Esta funcion simula una tirada de dados.
+    Si hay un valor forzado lo devuelve.
+    Almenos tiene que haber 2 caras si no hay caras devuelve 0.
+    Luego se tira el dado segun la cantidad de veces que se define.
+    '''
+    if valor_forzado != None:
+        return valor_forzado
+    
+    if caras < 2:
+        caras = 2
+
+    if cantidad <= 0:
+        return 0
+
+
+    resultado = 0
+    contador_dados = 0
+
+    while contador_dados < cantidad:
+        resultado += random.randint(1, caras)
+        contador_dados += 1
+
+    return resultado
 
 #Falta acabar
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:

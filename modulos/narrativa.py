@@ -1,0 +1,3 @@
+def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
+    if jugador["vida"] <= 0:
+        ...
