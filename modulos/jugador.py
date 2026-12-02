@@ -101,6 +101,7 @@ def usar_item(jugador: dict, item: str) -> str:
     '''
     Tiene que aplicar el beneficio de los consumibles, luego lo retira de la mochila.
     Si el objeto no esta o no es consumible, se debe de devolver un mensaje de error sin consumirlo.
+    Tambien necesita un diccionario con los tipos de consumibles con sus beneficios.
     '''
     item_limpio = item.strip().lower()
     if not tiene_item(jugador, item_limpio):
@@ -128,5 +129,25 @@ def usar_item(jugador: dict, item: str) -> str:
 def esta_vivo(jugador: dict) -> bool:
     '''
     Tiene que devolver True solo si la vida y la cordura estan estrictamente mayores a 0.
+    Tambien si es todo lo contrario, devolvera false.
     '''
     return jugador["vida"] > 0 and jugador["cordura"] > 0
+
+def obtener_estado_formateado(jugador: dict) -> str:
+    '''
+    Tiene que devolver como un panel textual multilinea listo para imprimir por consola con el estado y los objetos.
+    Tambien calculara el estado a partir de la vida y la cordura q tenga actualmente.
+    '''
+    estado = calcular_estado_mental(jugador["cordura"], jugador["vida"])
+    panel = (
+        "====================================\n"
+        f"ESTADO DEL JUGADOR: {jugador['nombre']} {jugador['arquetipo']}\n"
+        "====================================\n"
+        f"estado mental: {estado}\n"
+        f"vida: {jugador['vida']} | {jugador['vida_max']}\n"
+        f"cordura: {jugador['cordura']} | {jugador['cordura_max']}\n"
+        f"lugar: {jugador['habitacion_actual']}\n"
+        f"mochila: {jugador['inventario']}"
+        "====================================\n"
+    )
+    return panel
