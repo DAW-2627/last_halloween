@@ -124,3 +124,9 @@ def usar_item(jugador: dict, item: str) -> str:
 
     eliminar_item(jugador, item_limpio)
     return f"Se ha usado '{item_limpio}'."
+
+def esta_vivo(jugador: dict) -> bool:
+    '''
+    Tiene que devolver True solo si la vida y la cordura estan estrictamente mayores a 0.
+    '''
+    return jugador["vida"] > 0 and jugador["cordura"] > 0
