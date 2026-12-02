@@ -63,9 +63,19 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
     Suma o resta vida acotando estrictamente en [0, vida_max]. 
     Actualiza el "estado_mental" y devuelve el nuevo valor de el.
     '''
-    jugador["vida"] = max(0, min(jugador["vida_max"], jugador["vida"] + cantidad)) # Actualiza la vida del jugador acotando estrictamente entre 0 y el maximo permitido
+    jugador["vida"] = max(0, min(jugador["vida_max"], jugador["vida"] + cantidad)) # Actualiza la vida del jugador acotando estrictamente entre 0 y el maximo permitido.
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"]) # Recalcula el estado mental del personaje, basandose en los valores actuales de cordura y vida.
     return jugador["vida"]
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
-    
+    '''
+    Tiene que modificar la cordura aplicando reglas de luz y Hora Bruja si hay perdida, pero acotando [0, cordura_max].
+    '''
+    if cantidad < 0:
+        if tiene_luz:
+            cantidad = int(cantidad / 2)
+        if jugador.get("turno", 1) % 3 == 0:
+            cantidad -= 4
+    jugador["cordura"] = max(0, min(jugador["cordura_max"], jugador["cordura"] + cantidad)) 
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"]) 
+    return jugador["cordura"]
