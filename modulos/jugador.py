@@ -10,6 +10,7 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    #jugador
     arquetipo_limpio = arquetipo.strip().lower()
     if arquetipo_limpio == "detective":
         vida_max = 110
