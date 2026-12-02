@@ -21,4 +21,17 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["cordura_max"] = 90
         jugador["inventario"] = "linterna", "cuaderno"
 
+    elif arquetipo == "ocultista":
+        jugador["vida_max"] = 85
+        jugador["cordura_max"] = 120
+        jugador["inventario"] = "amuleto", "vela_negra"
+
+    elif arquetipo == "medico":
+        jugador["vida_max"] = 100
+        jugador["cordura_max"] = 100
+        jugador["inventario"] = "botiquin", "bisturi"
+
+    else:
+        jugador["arquetipo"] = "detective"
+
     return jugador
