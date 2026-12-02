@@ -117,13 +117,22 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool: 
     item = item.strip().lower()
     if len(jugador["inventario"]) < limite:
-        if item in jugador["inventario"] == item:
-            return False 
-        if item == "":
-            return False 
-
+        for objeto in jugador["inventario"]:
+            if objeto != item and item != "": 
+                jugador["inventario"].append(item)
+                return True
     else:
-        return True 
+        return False
+
+def eliminar_item(jugador: dict, item: str) -> bool: 
+    item = item.strip().lower()
+    for objeto in jugador["inventario"]:
+        if objeto == item: 
+            jugador["inventario"].remove(item)
+            return True 
+        else:
+            return False
+
 
 
 
