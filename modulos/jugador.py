@@ -14,7 +14,7 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     
-    jugador = {"nombre": nombre, "arquetipo": arquetipo, "vida": int, "vida_max": int, "cordura": int, "cordura_max": int, "estado_mental": int, "inventario": [], "turno": 1, "reliquias": 0, "habitacion_actual": "vestibulo"}
+    jugador = {"nombre": nombre, "arquetipo": arquetipo, "vida": int, "vida_max": int, "cordura": int, "cordura_max": int, "estado_mental": str, "inventario": [], "turno": 1, "reliquias": 0, "habitacion_actual": "vestibulo"}
 
     if arquetipo == "detective":
         jugador["vida_max"] = 110
@@ -35,3 +35,29 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["arquetipo"] = "detective"
 
     return jugador
+
+#Falta acabar
+def modificar_vida(jugador: dict, cantidad: int) -> int:
+    
+    jugador["vida"] = cantidad
+
+    if jugador["vida"] < jugador["vida_max"]:
+        jugador["vida"] = jugador["vida_max"]
+
+    if jugador["vida"] < 0:
+        jugador["vida"] = 0
+
+    return jugador["vida"]
+
+def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+
+    if cantidad < 0:
+        if tiene_luz == True:
+            cantidad = int(cantidad / 2)
+
+        if jugador["turno"]:
+            ...
+
+    jugador["cordura"] -= cantidad
+
+    return jugador["cordura"]
