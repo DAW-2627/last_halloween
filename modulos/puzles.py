@@ -60,3 +60,13 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     Tiene que comprobar si el intento coincide con la palabra solucion ignorandoo las mayusculas y los espacios externos.
     '''
     return intento.strip().lower() == solucion.strip().lower()
+
+def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    '''
+    Tiene que devolver True si la opcion seleccionada (en minisculas) esta dentro de opciones_seguras.
+    '''
+    opcion_limpia = opcion_elegida.strip().lower()
+    if opcion_limpia in opciones_seguras:
+        return True
+    else:
+        return False
