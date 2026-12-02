@@ -1,5 +1,6 @@
 import random
 
+#ACABADA
 def crear_monstruo(tipo: str) -> dict:
     '''
     Crea un monstruo, si el tipo de criatura no existe crea un cuervo
@@ -37,3 +38,20 @@ def crear_monstruo(tipo: str) -> dict:
         monstruo["huida"] = 50
 
     return monstruo
+
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    ...
+
+def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+
+    ataque_minimo = int(monstruo["ataque"][0])
+    ataque_maximo = int(monstruo["ataque"][1])
+    
+    daño = random.randint(ataque_minimo, ataque_maximo)
+
+    return daño
+
+
+m = crear_monstruo("a")
+
+print(calcular_dano_monstruo(m))

@@ -30,10 +30,11 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
 
     return texto
 
-
+#Falta acabar
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
     ...
 
+#Falta acabar
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
     
     if valor_azar != None and valor_azar <= porcentaje:
