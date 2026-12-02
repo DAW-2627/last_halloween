@@ -140,6 +140,34 @@ def eliminar_item(jugador: dict, item: str) -> bool:
         return False
 
 
+def usar_item(jugador: dict, item: str) -> str: 
+    
+    try: 
+        if item == "botiquin":
+            jugador["vida"] += 35
+            jugador["inventario"].remove("botiquin")
+
+        if item == "amuleto":
+            jugador["cordura"] += 30
+            jugador["inventario"].remove("amuleto")
+
+        if item == "vela_negra":
+            jugador["vida"] += 15
+            jugador["cordura"] += 20
+            jugador["inventario"].remove("vela_negra")
+
+        if item == "tonico":
+            jugador["vida"] += 20
+            jugador["cordura"] += 15
+            jugador["inventario"].remove("tonico")
+
+    except ValueError:
+        print("El objeto no está en el inventario.")
+
+
+
+
+
 
 
 
