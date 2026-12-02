@@ -79,3 +79,15 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
     jugador["cordura"] = max(0, min(jugador["cordura_max"], jugador["cordura"] + cantidad)) 
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"]) 
     return jugador["cordura"]
+
+def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    '''
+    Tiene que anyadir un item a la mochila si cumple con las condiciones del limite, duplicidad y el contenido.
+    '''
+    item_limpio = item.strip().lower() # Limpio el item por si tiene espacios o alguna letra mayuscula.
+    if not item_limpio:
+        return False
+    if len(jugador["inventario"]) < limite and item_limpio not in jugador["inventario"]:
+        jugador["inventario"].append(item_limpio)
+        return True
+    return False
