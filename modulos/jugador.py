@@ -1,0 +1,59 @@
+# Ficha, Inventario y Psique
+'''
+El diccionario de arquetipos, estrcturado de manera limpia para leer.
+'''
+arquetipos = {
+    "detective":{
+        "vida_max":110,
+        "cordura_max": 90,
+        "inventario": ["linterna", "cuaderno"]
+    },
+    "ocultista" : {
+            "vida_max":85,
+            "cordura_max": 120,
+            "inventario": ["amuleto", "vela_negra"]
+    },
+    "medico" : {
+            "vida_max":100,
+            "cordura_max": 100,
+            "inventario": ["botiquin", "bisturi"]
+    }
+}
+
+def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    '''
+    Tiene que inicializar el diccionario del jugador consultando el diccionario de los aquetipos.
+    '''
+    arq = arquetipo.lower()
+    if arq not in arquetipos:
+        arq = "detective"
+
+    datos = arquetipos[arq]
+
+    jugador = {
+        "nombre": nombre,
+        "arquetipo": arq,
+        "vida": datos["vida_max"],
+        "vida_max": datos["vida_max"],
+        "cordura": datos["cordura_max"],
+        "cordura_max": datos["cordura_max"],
+        "estado_mental": calcular_estado_mental(datos["cordura_max"], datos["vida_max"]),
+        "inventario": list(datos["inventario"]), # Copia para hacer independencia de la listta original inventario.
+        "turno": 1,
+        "reliquias": 0,
+        "habitacion_actual": "vestibulo"
+    }
+    return jugador
+
+def calcular_estado_mental(cordura: int, vida: int) -> str:
+    '''
+    Tiene que calcular y devolver el estado mental actual segun su cordura y la vida.
+    '''
+    if cordura <= 0 or vida <= 0:
+        return "CATATONICO"
+    elif (cordura < 35) or (cordura < 50 and vida < 30):
+        return "PARANOICO"
+    elif (cordura < 70) or (vida < 45):
+        return "INQUIETO"
+    else:
+        return "ESTABLE"
