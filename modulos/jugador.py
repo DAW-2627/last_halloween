@@ -15,9 +15,7 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
     else:
         return "ESTABLE"
-
-
-#Falta calcular estado mental
+#ACABADA
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     '''
     Crea un diccionari d'un jugador amb el nom, el arquetip sel·leccionat.
@@ -56,18 +54,24 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
     return jugador
-#Falta acabar
+#ACABADA
 def modificar_vida(jugador: dict, cantidad: int) -> int:
-    
-    jugador["vida"] -= cantidad
+    '''
+    Suma o resta vida al jugador, no puede pasarse de la vida max ni ser menor que 0
+    Al final actualiza estado mental
+    '''
+    jugador["vida"] += cantidad
 
-    if jugador["vida"] < jugador["vida_max"]:
+    if jugador["vida"] > jugador["vida_max"]:
         jugador["vida"] = jugador["vida_max"]
 
     if jugador["vida"] < 0:
         jugador["vida"] = 0
 
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
+
     return jugador["vida"]
+
 #Falta acabar
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
 

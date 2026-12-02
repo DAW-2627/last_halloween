@@ -62,6 +62,8 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
 
     return resultado
 
+
+'''
 #Falta acabar
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
 
@@ -80,3 +82,5 @@ def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
 
     else:
         return False
+'''
+
