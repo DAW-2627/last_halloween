@@ -10,7 +10,7 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
-    #jugador
+    
     arquetipo_limpio = arquetipo.strip().lower()
     if arquetipo_limpio == "detective":
         vida_max = 110
@@ -45,4 +45,15 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         "habitacion_actual": "vestibulo"
     }
 
-#hola
+
+
+def modificar_vida(jugador: dict, cantidad: int) -> int:
+    return
+
+def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    return
+
+def eliminar_item(jugador: dict, item: str) -> bool:
+    return
+
+def
