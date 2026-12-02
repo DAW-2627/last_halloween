@@ -30,3 +30,27 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
             aciertos_fuera_posicion += min(intento.count(digito), codigo_secreto.count(digito))
     aciertos_fuera_posicion -= aciertos_posicion
     return (aciertos_posicion, aciertos_fuera_posicion)
+
+def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    '''
+    Tiene que comparar dos numeros enteros de tres digitos (100-999):
+        Si coinciden: "EXACTO".
+        Si se diferencian <= 15: (si secreto > intento) "ARDIENDO_MAYOR" o (si secreto < intento) "ARDIENDO_MENOR".
+        Si se diferencian > 15: (si secreto > intento) "FRIO_MAYOR" o (si secreto < intento) "FRIO_MENOR".
+    '''
+    if codigo_secreto == intento:
+        return "EXACTO"
+
+    # Calcula la distancia sin importar si es positiva o negativa.
+    distancia = abs(codigo_secreto - intento)
+
+    if distancia <= 15:
+        if codigo_secreto > intento:
+            return "ARDIENDO_MAYOR"
+        else:
+            return "ARDIENDO_MENOR"
+    else:
+        if codigo_secreto > intento:
+            return "FRIO_MAYOR"
+        else:
+            return "FRIO_MENOR"
