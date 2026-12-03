@@ -16,7 +16,22 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
     return entrada 
 
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
-    pass
+
+    while permitir_vacio == False: 
+        entrada = str(input(f"{mensaje}: "))
+        entrada = entrada.strip().lower()
+        
+        if entrada == "":
+            entrada = str(input(f"{mensaje}: "))
+            entrada.strip().lower()
+        else:
+            permitir_vacio = True
+        
+        if opciones_validas is not None and entrada in opciones_validas:
+            permitir_vacio = True
+
+    return entrada
+
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int: 
 
@@ -38,6 +53,20 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
         cantidad -= 1 
 
     return resultado 
+
+def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool: 
+    ocurrencia == False 
+    if porcentaje <= 0: 
+        ocurrencia = False
+
+    if porcentaje >= 100:
+        ocurrencia = True 
+
+    if valor_azar is not None and valor_azar <= porcentaje:
+        ocurrencia = True 
+
+    return ocurrencia 
+
 
     
     
