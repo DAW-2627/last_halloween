@@ -112,11 +112,19 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     item_limpio = item.strip().lower()
     devuelve = True
 
+    if item_limpio == "":
+        return False
     if len(jugador["inventario"]) >= limite:
+        devuelve = False
+    if item_limpio in jugador["inventario"]:
         devuelve = False
     jugador["inventario"].append(item_limpio)
     
     return devuelve
 
+'''
+eliminar_item(jugador: dict, item: str) -> bool
+Retira el ítem si existe en la mochila y retorna True; si no está, retorna False.
+'''
 
 
