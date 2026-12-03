@@ -61,4 +61,14 @@ Actualiza estado_mental y devuelve el nuevo valor.
 '''
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
-    return "inicio"
+    modificacion_vida = jugador["vida"] + cantidad
+
+    if modificacion_vida < 0:
+        modificacion_vida = 0
+    elif modificacion_vida > jugador["vida_max"]:
+        modificacion_vida = jugador["vida_max"]
+
+    jugador["vida"] = modificacion_vida
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
+
+    return jugador["vida"]
