@@ -69,3 +69,28 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
         dano_total = dano_base
 
     return dano_total, es_critico
+
+'''
+calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+Genera un daño aleatorio entre ataque_min y ataque_max.
+'''
+
+def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    import random
+    if dado_manual == None:
+        daño = random.randint(monstruo["ataque_min"], monstruo["ataque_max"])
+    else:
+        daño = dado_manual
+    return daño
+
+'''
+resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+Procesa un turno:
+    "huir": Evalúa la tirada contra probabilidad_huida. Si falla, el monstruo ataca.
+    "atacar": El jugador golpea. Si la vida del enemigo cae a 0 o menos, es derrotado y no contraataca. Si sobrevive, contrataca.
+    "calmarse": Recupera 15 de cordura; el monstruo ataca pero su daño se divide a la mitad entera (dano // 2).
+    "usar_item": Aplica el efecto del objeto; el monstruo contrataca normalmente.
+'''
+
+def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+    pass
