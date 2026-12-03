@@ -46,4 +46,18 @@ def crear_monstruo(tipo: str) -> dict:
     return monstruo
 
 
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+
+    if dados_manuales is not None:
+        dano = dados_manuales
+    else:
+        dano = random.randint(1, 6) + random.randint(1, 6)
+
+    es_critico = False
+
+    if monstruo["debilidad"] in jugador["inventario"]:
+        dano = dano + 10
+        es_critico = True
+
+    return (dano, es_critico)
  
