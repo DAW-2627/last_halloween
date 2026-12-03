@@ -29,33 +29,39 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
 
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
-    
-    if valor_forzado != None:
-        return valor_forzado
-    if caras < 2:
-        caras = 2
-    if cantidad <= 0:
-        return 0
-    
-    total = 0
-    for i in range(cantidad):
-        total = total + random.randint(1, caras)
 
-    return total
+    resultado = 0
+
+    if valor_forzado != None:
+        resultado = valor_forzado
+    elif cantidad <= 0:
+        resultado = 0
+    else:
+        if caras < 2:
+            caras = 2
+        total = 0
+        for i in range(cantidad):
+            total = total + random.randint(1, caras)
+        resultado = total
+    
+    return resultado
         
         
 
 
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+
+    resultado = False
     if porcentaje <= 0:
-        return False
-    if porcentaje >= 100:
-        return True
-    if valor_azar == None:
-        valor_azar = random.randint(1, 100)
-                
-    if valor_azar <= porcentaje:
-        return True
+        resultado = False
+    elif porcentaje >= 100:
+        resultado = True
     else:
-        return False
+        if valor_azar == None:
+            valor_azar = random.randint(1, 100)
+        if valor_azar <= porcentaje:
+            resultado = True
+        else:
+            resultado = False
+    return resultado

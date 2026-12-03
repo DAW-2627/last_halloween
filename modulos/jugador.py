@@ -1,12 +1,17 @@
 def calcular_estado_mental(cordura: int, vida: int) -> str:
+
+    resultado = ""
+    
     if cordura <= 0 or vida <= 0:
-        return "CATATONICO"
+        resultado = "CATATONICO"
     elif cordura < 35 or (cordura < 50 and vida < 30):
-        return "PARANOICO"
+        resultado = "PARANOICO"
     elif cordura < 70 or vida < 45:
-        return "INQUIETO"
+        resultado = "INQUIETO"
     else:
-        return "ESTABLE"
+        resultado = "ESTABLE"
+    return resultado
+
 
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
@@ -47,6 +52,8 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
 
 
 
+
+
 def modificar_vida(jugador: dict, cantidad: int) -> int:
     vida_final = jugador["vida"] + cantidad
     if vida_final < 0:
@@ -81,66 +88,96 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
 
 
 
-
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+
+    resultado = False
     item_limpio = item.strip().lower()
+
     if len(jugador["inventario"]) < limite and item_limpio not in jugador["inventario"] and item_limpio != "":
         jugador["inventario"].append(item_limpio)
-        return True
+        resultado = True
     else:
-        return False
+        resultado = False
+    return resultado
 
 
 
 
 
 def eliminar_item(jugador: dict, item: str) -> bool:
+
+    resultado = False
     item_limpio = item.strip().lower()
+
     if item_limpio in jugador["inventario"]:
         jugador["inventario"].remove(item_limpio)
-        return True
+        resultado = True
     else:
-        return False
+        resultado = False
+    return resultado
 
 
 
 
 def tiene_item(jugador: dict, item: str) -> bool:
+    
+    resultado = False
     item_limpio = item.strip().lower()
+
     if item_limpio in jugador["inventario"]:
-        return True
+        resultado = True
     else:
-        return False
+        resultado = False
+    return resultado
+
 
 
 
 def usar_item(jugador: dict, item: str) -> str:
+
+    resultado = ""
     item_limpio = item.strip().lower()
-    if tiene_item(jugador, item_limpio) == False:
-        return "Error, no tienes ese objeto en el inventario"
-    if item_limpio == "botiquin":
-        jugador["vida"] = modificar_vida(jugador, 35)
-    elif item_limpio == "amuleto":
-        jugador["cordura"] = modificar_cordura(jugador, 30)
-    elif item_limpio == "vela_negra":
-        jugador["cordura"] = modificar_cordura(jugador, 20)
-        jugador["vida"] = modificar_vida(jugador, 15)
-    elif item_limpio == "tonico":
-        jugador["vida"] = modificar_vida(jugador, 20)
-        jugador["cordura"] = modificar_cordura(jugador, 15)
+    
+    if tiene_item(jugador, item_limpio) == True:
+        if item_limpio == "botiquin":
+            jugador["vida"] = modificar_vida(jugador, 35)
+            eliminar_item(jugador, item_limpio)
+            resultado = (f'Se ha consumido: {item_limpio}')
+        elif item_limpio == "amuleto":
+            jugador["cordura"] = modificar_cordura(jugador, 30)
+            eliminar_item(jugador, item_limpio)
+            resultado = (f'Se ha consumido: {item_limpio}')
+        elif item_limpio == "vela_negra":
+            jugador["cordura"] = modificar_cordura(jugador, 20)
+            jugador["vida"] = modificar_vida(jugador, 15)
+            eliminar_item(jugador, item_limpio)
+            resultado = (f'Se ha consumido: {item_limpio}')
+        elif item_limpio == "tonico":
+            jugador["vida"] = modificar_vida(jugador, 20)
+            jugador["cordura"] = modificar_cordura(jugador, 15)
+            eliminar_item(jugador, item_limpio)
+            resultado = (f'Se ha consumido: {item_limpio}')
+        else:
+            resultado = "El item seleccionado no es consumible"
+        
     else:
-        return "Error: no se ha podido consumir el item"
-    eliminar_item(jugador, item_limpio)
-    return (f'Se ha consumido: {item_limpio}')
+        resultado = "Error, no tienes ese item"
+
+    return resultado
 
 
 
 
 def esta_vivo(jugador: dict) -> bool:
+
+    resultado = False
+
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
-        return True
+        resultado = True
     else:
-        return False
+        resultado = False
+    return resultado
+
 
 
 
