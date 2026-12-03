@@ -22,8 +22,23 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
     aciertos_fuera_posicion = 0
 
     if len(intento) == len(codigo_secreto):
-        for posicion in range(len(intento)):
-            if intento[posicion] == codigo_secreto[posicion]:
+        disponibles = list(codigo_secreto)
+        posicion = 0
+
+        while posicion < len(intento):
+            digito = intento[posicion]
+
+            if digito == codigo_secreto[posicion]:
                 aciertos_posicion = aciertos_posicion + 1
-                
+                if digito in disponibles:
+                    disponibles.remove(digito)
+                else:
+                    aciertos_fuera_posicion = aciertos_fuera_posicion - 1
+
+            elif digito in disponibles:
+                aciertos_fuera_posicion = aciertos_fuera_posicion + 1
+                disponibles.remove(digito)
+
+            posicion = posicion + 1
+
     return aciertos_posicion, aciertos_fuera_posicion
