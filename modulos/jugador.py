@@ -127,4 +127,26 @@ eliminar_item(jugador: dict, item: str) -> bool
 Retira el ítem si existe en la mochila y retorna True; si no está, retorna False.
 '''
 
+def eliminar_item(jugador: dict, item: str) -> bool:
+    item_limpio = item.strip().lower()
+    existe = False
 
+    if item_limpio in jugador["inventario"]:
+        jugador["inventario"].remove(item_limpio)
+        existe = True
+
+    return existe
+
+'''
+tiene_item(jugador: dict, item: str) -> bool
+Retorna True si el ítem (en minúsculas) se encuentra en el inventario.
+'''
+
+def tiene_item(jugador: dict, item: str) -> bool:
+    item_limpio = item.strip().lower()
+    existe = False
+
+    if item_limpio in jugador["inventario"]:
+        existe = True
+
+    return existe
