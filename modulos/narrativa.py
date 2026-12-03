@@ -10,4 +10,15 @@ Evalúa el desenlace y retorna (codigo_final, descripcion) según prioridad:
     "atrapado_en_la_niebla": Si turno > 12 o no logró escapar.
 '''
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
+    if jugador["vida"] <= 0:
+        codigo_final = "colapso_fisico" 
+        descripcion = "Estas debil fisicamente perdiste"
+    elif jugador["vida"] > 0 and jugador["cordura"] <= 0:
+        codigo_final = "locura_eterna"
+        descripcion = "Te volviste loco"
+
+    return codigo_final, descripcion
+
+
+def escena_vestibulo(personaje):
     pass
