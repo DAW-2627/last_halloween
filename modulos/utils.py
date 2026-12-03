@@ -43,44 +43,47 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
     Almenos tiene que haber 2 caras si no hay caras devuelve 0.
     Luego se tira el dado segun la cantidad de veces que se define.
     '''
+    resultado = 0
+    contador_dados = 0
+
     if valor_forzado != None:
-        return valor_forzado
+        resultado = valor_forzado
     
     if caras < 2:
         caras = 2
 
     if cantidad <= 0:
-        return 0
+        resultado = 0
 
 
-    resultado = 0
-    contador_dados = 0
-
-    while contador_dados < cantidad:
+    while contador_dados < cantidad and valor_forzado == None:
         resultado += random.randint(1, caras)
         contador_dados += 1
 
     return resultado
-
-
-'''
-#Falta acabar
+#ACABADA
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+    '''
+    Determina si un evento con probablilidad porcentaje ocurre.
+    Si el valor al azar no es none se usa ese valor.
+    Si el valor aleatorio es menor o igual al porcentaje el evento ocurre
+    '''
+    resultado = False
+    valor = 0
 
-    
     if porcentaje <= 0:
-        return False 
+        resultado = False
 
     elif porcentaje >= 100:
-        return True
+        resultado = True
 
-    if valor_azar != None :
-        valor_azar = random.randint(1, 100)
-
-    if valor_azar <= porcentaje:
-        return True
+    if valor_azar!= None:
+        valor = valor_azar
 
     else:
-        return False
-'''
+        valor = random.randint(1, 100)
 
+    if valor <= porcentaje:
+        resultado = True
+    
+    return resultado

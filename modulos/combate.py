@@ -73,8 +73,10 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
 
     return daño
 
-
+#Falta fer
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+
+    resulucion = {"huida_exitosa": bool, "dano_monstrui_recibido": int, "dano_jugador_recibido": int, "cordura_cambio": int, "monstruo_derrotado": bool, "mesaje": str}
 
     if accion == "huir":
         if tirada_huida > monstruo["huida"]:

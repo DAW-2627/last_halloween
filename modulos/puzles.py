@@ -41,9 +41,10 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
     '''
     Compara dos numeros y depende de lo cerca que este del numero secreto va dando pistas como "caliente" o "frio".
     '''
+    proximidad = ""
 
     if intento == codigo_secreto:
-        return "EXACTO"
+        proximidad = "EXACTO"
 
     if codigo_secreto > intento:
         diferencia = codigo_secreto - intento
@@ -51,32 +52,36 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
         diferencia = intento - codigo_secreto
 
     if diferencia <= 15 and codigo_secreto > intento:
-        return "ARDIENDO_MAYOR"
+        proximidad = "ARDIENDO_MAYOR"
     elif diferencia <= 15 and codigo_secreto < intento:
-        return "ARDIENDO_MENOR"
+        proximidad = "ARDIENDO_MENOR"
     elif diferencia > 15 and codigo_secreto > intento:
-        return "FRIO_MAYOR"
+        proximidad = "FRIO_MAYOR"
     elif diferencia > 15 and codigo_secreto < intento:
-        return "FRIO_MENOR"
+        proximidad = "FRIO_MENOR"
+
+    return proximidad
 #ACABADA
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     '''
     Verifica si fos paraules son iguals ignorant majuscules i sense espais externs.
     '''
     intento = intento.lower().strip()
+    igual = False
 
     if intento == solucion:
-        return True
-    else:
-        return False
+        igual = True
+
+    return igual
 #ACABADA  
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
     '''
     Comprova si la opció escollida està dins de la llista opcions seguras.
     '''
     opcion_elegida = opcion_elegida.lower()
+    desactivar = False
 
     if opcion_elegida in opciones_seguras:
-        return True
-    else:
-        return False
+        desactivar = True
+
+    return desactivar
