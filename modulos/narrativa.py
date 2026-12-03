@@ -1,4 +1,28 @@
 #ACABADA
+def escena_vestibulo(jugador: dict) -> int:
+    jugador["turno"] += 1
+    return jugador["turno"]
+#ACABADA
+def escena_biblioteca(jugador: dict) -> int:
+    jugador["turno"] += 1
+    return jugador["turno"]
+#ACABADA
+def escena_botica(jugador: dict) -> int:
+    jugador["turno"] += 1
+    return jugador["turno"]
+#ACABADA
+def escena_sotano(jugador: dict) -> int:
+    jugador["turno"] += 1
+    return jugador["turno"]
+#ACABADA
+def escena_capilla(jugador: dict) -> int:
+    jugador["turno"] += 1
+    return jugador["turno"]
+#ACABADA
+def escena_desvan_ritual(jugador: dict) -> int:
+    jugador["turno"] += 1
+    return jugador["turno"]
+#ACABADA
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
     
     if jugador["vida"] <= 0:
