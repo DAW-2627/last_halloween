@@ -25,7 +25,18 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     L'estat mental es calcula amb la funcio calcular_estado mental.
     '''
     
-    jugador = {"nombre": nombre, "arquetipo": arquetipo, "vida": int, "vida_max": int, "cordura": int, "cordura_max": int, "estado_mental": str, "inventario": list([]), "turno": 1, "reliquias": 0, "habitacion_actual": "vestibulo"}
+    jugador = {"nombre": nombre, 
+               "arquetipo": arquetipo, 
+               "vida": int, 
+               "vida_max": int, 
+               "cordura": int, 
+               "cordura_max": int, 
+               "estado_mental": str, 
+               "inventario": list([]), 
+               "turno": 1, 
+               "reliquias": 0, 
+               "habitacion_actual": "vestibulo"}
+
 
     if arquetipo == "ocultista":
         jugador["vida_max"] = 85
