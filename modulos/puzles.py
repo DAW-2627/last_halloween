@@ -36,8 +36,10 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    
     diferencia = abs(codigo_secreto - intento)
     resultado = ""
+    
     if codigo_secreto == intento:
         resultado = "EXACTO"
     elif diferencia <= 15:
@@ -56,9 +58,11 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
 
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    
     intento_limpio = intento.strip().lower()
     solucion_limpia = solucion.strip().lower()
     resultado = ""
+
     if intento_limpio == solucion_limpia:
         resultado = True
     else:
@@ -70,8 +74,10 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
 
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    
     opcion_elegida_limpia = opcion_elegida.strip().lower()
     resultado = ""
+
     if opcion_elegida_limpia in opciones_seguras:
         resultado = True
     else:
