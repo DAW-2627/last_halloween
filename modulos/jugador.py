@@ -4,13 +4,14 @@ def calcular_estado_mental(cordura:int,vida:int)->str:
     .Devolver uno de los 4 estados(CATATONICO,PARANOICO,INQUIETO,ESTABLE)
     """
     if cordura <=0 or vida <=0:
-        return "CATATONICO"
+        estado_mental="CATATONICO"
     elif cordura <35 or (cordura <50 and vida<30):
-        return "PARANOICO"
+        estado_mental="PARANOICO"
     elif cordura < 70 or vida <45:
-        return "INQUIETO"
+         estado_mental="INQUIETO"
     else:
-        return "ESTABLE"
+        estado_mental="ESTABLE"
+    return estado_mental
 
 def crear_jugador(nombre:str,arquetipo:str="detective") -> dict:
     '''
@@ -93,13 +94,14 @@ def agregar_item(jugador:dict,item:str,limite:int=4)-> bool:
 def eliminar_item(jugador:dict,item:str)->bool:
     '''
     Eliminar el objerto si ya existe en la 
-    mochila y devuelve verdadero si no esta devuele falso
+    mochila y devuelve verdadero si no esta devuelve falso
     '''
     if item in jugador["inventario"] :
         jugador["inventario"].remove(item)
-        return True
+        item_esta=True
     else:
-        return False
+        item_esta=False
+    return item_esta
 def tiene_item(jugador:dict,item:str)->bool:
     '''
     deveulve verdadero si el objeto en minusclas esta
@@ -125,19 +127,21 @@ def usar_item(jugador:dict,item:str) -> str:
         jugador["vida"]+=20
         jugador["cordura"]+=15
     else:
-        return "Este objeto bo se puede consumir"
+        mensage="Este objeto bo se puede consumir"
     
     eliminar_item(jugador,item)
-    return "Objeto correctamente utilizado"
+    mensage="Objeto correctamente utilizado"
+    return mensage
 def esta_vivo(jugador:dict)-> bool:
     '''
     comprueba si el jugador sigue teniendo vida y cordura
 
     '''
     if jugador["vida"] > 0 and jugador["cordura"]>0:
-        return True
+        sigue_viviendo=True
     else:
-        return False
+         sigue_viviendo=False
+    return sigue_viviendo
 def obtener_estado_formateado(jugador: dict) -> str:
     '''
     Mostrar las informaciones del jugador en forma texto
