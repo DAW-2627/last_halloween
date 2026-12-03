@@ -17,3 +17,34 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
         estado_mental = "INQUIETO"
     return estado_mental
     
+'''
+crear_jugador(nombre: str, arquetipo: str = "detective") -> dict
+Inicializa el diccionario con turno en 1, reliquias en 0, habitación en "vestibulo" y estado mental calculado.
+'''
+
+def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    if arquetipo == "ocultista":
+        vida_max = 85
+        cordura_max = 120
+        inventario = ["amuleto", "vela_negra"]
+    elif arquetipo == "medico":
+        vida_max = 100
+        cordura_max = 100
+        inventario = ["botiquin", "bisturi"]
+    else:
+        arqueotipo = "detective"
+        vida_max = 110
+        cordura_max = 90
+        inventario = ["linterna", "cuaderno"]
+
+    return {
+        "nombre": nombre,
+        "arquetipo": arqueotipo,
+        "vida": vida_max,
+        "cordura": cordura_max,
+        "estado_mental": calcular_estado_mental(cordura_max, vida_max),
+        "inventario": inventario,
+        "turno": 1,
+        "reliquias": 0,
+        "habitacion_actual": "vestibulo",
+    }
