@@ -11,6 +11,36 @@ estancias = [
     "desvan_ritual"
 ]
 
+def escena_vestibulo(jugador: dict) -> str:
+    jugador["turno"] = jugador.get("turno", 1) + 1
+    estancia = "biblioteca"
+    return estancia
+
+def escena_biblioteca(jugador: dict) -> str:
+    jugador["turno"] = jugador.get("turno", 1) + 1
+    estancia = "botica"
+    return estancia
+
+def escena_botica(jugador: dict) -> str:
+    jugador["turno"] = jugador.get("turno", 1) + 1
+    estancia = "sotano"
+    return estancia
+
+def escena_sotano(jugador: dict) -> str:
+    jugador["turno"] = jugador.get("turno", 1) + 1
+    estancia = "capilla"
+    return estancia
+
+def escena_capilla(jugador: dict) -> str:
+    jugador["turno"] = jugador.get("turno", 1) + 1
+    estancia = "desvan_ritual"
+    return estancia
+
+def escena_desvan_ritual(jugador: dict) -> str:
+    jugador["turno"] = jugador.get("turno", 1) + 1
+    estancia = "vestibulo"
+    return estancia
+
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
     '''
     Tiene que evaluar el desenlace y devolver (codigo_final, descripcion) segun la prioridad:
@@ -19,22 +49,23 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     vida = jugador.get("vida", 0)
     cordura = jugador.get("cordura", 0)
     reliquias = jugador.get("reliquias", 0)
-    turno = jugador.get("turno", 1)
 
     #1. colapso fisico
     if vida <= 0:
-        return ("colapso_fisico", "Terminaste teniendo un colapso fisico.")
+        final = ("colapso_fisico", "Terminaste teniendo un colapso fisico.")
     elif cordura <= 0:
-        return ("locura_eterna", "Te volviste demasiado loco...")
+        final = ("locura_eterna", "Te volviste demasiado loco...")
     elif pacto_aceptado:
-        return ("pacto_sombrio", "Has sellado un pacto oscuro...solo por tu supervivencia.")
-    elif escapo_con_exito and reliquias >= 2 and vida >= 50 and cordura >= 50:
-        return ("victoria_legendaria", "Has escapado con religuias y sin volverte chalao.")
-    elif escapo_con_exito and reliquias >= 1 and (vida < 50 or cordura < 50):
-        return ("victoria_agonica", "Has podido salir con al menos 1 reliquia..pero tu vida y tu cordura es para mirarsela..")
-    elif escapo_con_exito and reliquias == 0:
-        return ("huida_cobarde", "Escapaste con vida pero sin nada..gallina.")
-    elif turno > 12 or not escapo_con_exito:
-        return ("atrapado_en_la_niebla", "Te termino comiendo la niebla..")
+        final = ("pacto_sombrio", "Has sellado un pacto oscuro...solo por tu supervivencia.")
+    elif turno > 12:
+        final = ("atrapado_en_la_niebla", "Te termino comiendo la niebla....  ")   
+    elif escapo_con_exito:
+        if escapo_con_exito and reliquias >= 2 and vida >= 50 and cordura >= 50:
+            final = ("victoria_legendaria", "Has escapado con religuias y sin volverte chalao.")
+        elif escapo_con_exito and reliquias >= 1 and (vida < 50 or cordura < 50):
+            final = ("victoria_agonica", "Has podido salir con al menos 1 reliquia..pero tu vida y tu cordura es para mirarsela..")
+        else:
+            final = ("huida_cobarde", "Escapaste con vida pero sin nada..gallina.")
     else:
-        return ("atrapado_en_la_niebla", "Te termino comiendo la niebla..")
+        final = ("atrapado_en_la_niebla", "Te termino comiendo la niebla..")
+    return final
