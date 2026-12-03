@@ -59,7 +59,7 @@ def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
         return False 
     if porcentaje >= 100:
         return True 
-    if valor_azar is not None:
+    if valor_azar is None:
         valor_azar = random.randint (1, 100) 
 
     return valor_azar <= porcentaje 
