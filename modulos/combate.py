@@ -1,4 +1,6 @@
 import random
+from modulos.utils import tirar_dados, comprobar_probabilidad
+from modulos.jugador import tiene_item, modificar_vida, modificar_cordura, usar_item
 
 
 def crear_monstruo(tipo: str) -> dict:
@@ -59,7 +61,15 @@ def crear_monstruo(tipo: str) -> dict:
 
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-    return
+    daño_base = tirar_dados(6, 2)
+
+
+
+
+
+
+
+
 
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     return
