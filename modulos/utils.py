@@ -1,33 +1,46 @@
-#Imputs, Outputs, Excepciones y Azar. 
-
-
-
-
+import random 
 
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
     seleccion = 0
     while seleccion == 0:
-        entrada = input(f"{mensaje} {minimo} {maximo}: ")
-        
+       
         try:
-            #Comprobar que no hay espacios.
-            if " " in entrada:
-                raise ValueError("No se permiten espacios en blanco.")
+            entrada = int(input(f"{mensaje}: "))
             
-            #Guardar el valor en una variable como entero.
-            numero = int(entrada)
-            
-            #Comprobar que está en el rango.
-            if numero < minimo or numero > maximo:
-                raise ValueError(f"El número debe estar entre {minimo} y {maximo}.")
-            
-            seleccion = 1
-            return numero
-            
-            
+            if entrada > minimo and entrada < maximo:
+                seleccion = 1
+        
         except ValueError:
-            print(f"Entrada no válida.")
+            seleccion = 0
+        
+    return entrada 
 
+def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
+    pass
+
+def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int: 
+
+    resultado = 0
+    
+    if valor_forzado != None:
+        return valor_forzado 
+
+    if caras < 2: 
+        caras = 2
+        
+
+    if cantidad <= 0:
+        cantidad = 0
+         
+
+    while cantidad > 0: 
+        resultado += random.randint(1, caras)
+        cantidad -= 1 
+
+    return resultado 
+
+    
+    
 
 
 
