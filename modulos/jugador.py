@@ -7,8 +7,13 @@ Estados Mentales (calcular_estado_mental(cordura: int, vida: int) -> str):
     "ESTABLE": En cualquier otro caso.
 '''
 
-calcular_estado_mental(cordura: int, vida: int) -> str:
+def calcular_estado_mental(cordura: int, vida: int) -> str:
+    estado_mental = "ESTABLE"
     if cordura <= 0 or vida <= 0:
         estado_mental = "CATATONICO"
-
+    if cordura <= 0 or (cordura < 50 and vida < 30):
+        estado_mental = "PARANOICO"
+    if cordura < 70 or vida < 45:
+        estado_mental = "INQUIETO"
+    return estado_mental
     
