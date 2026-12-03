@@ -49,6 +49,7 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     vida = jugador.get("vida", 0)
     cordura = jugador.get("cordura", 0)
     reliquias = jugador.get("reliquias", 0)
+    turno = jugador.get("turno", 1)
 
     #1. colapso fisico
     if vida <= 0:
@@ -57,9 +58,7 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
         final = ("locura_eterna", "Te volviste demasiado loco...")
     elif pacto_aceptado:
         final = ("pacto_sombrio", "Has sellado un pacto oscuro...solo por tu supervivencia.")
-    elif turno > 12:
-        final = ("atrapado_en_la_niebla", "Te termino comiendo la niebla....  ")   
-    elif escapo_con_exito:
+    elif escapo_con_exito and turno <= 12:
         if escapo_con_exito and reliquias >= 2 and vida >= 50 and cordura >= 50:
             final = ("victoria_legendaria", "Has escapado con religuias y sin volverte chalao.")
         elif escapo_con_exito and reliquias >= 1 and (vida < 50 or cordura < 50):
