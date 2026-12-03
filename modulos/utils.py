@@ -5,15 +5,17 @@ espacios vacíos. Insiste en bucle hasta que el usuario introduzca un entero den
 '''
 
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
-    while True:
+    valido = True
+    while valido == True:
         try:
             numero = int(input(f"{mensaje} entre {minimo} y {maximo}: "))
             if numero < minimo or numero > maximo:
                 print(f"Esta mal, ya que el numero debe estar entre {minimo} y {maximo}.")
             else:
-                return numero
+                valido = False
         except ValueError:
             print("Error de formato. Introduce un numero")
+    return numero
 
 '''
 leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str
