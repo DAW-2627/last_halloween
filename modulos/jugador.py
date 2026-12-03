@@ -109,4 +109,14 @@ lo añade y retorna True; en caso contrario retorna False.
 '''
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
-    return "Inicio"
+    item_limpio = item.strip().lower()
+    devuelve = True
+
+    if len(jugador["inventario"]) >= limite:
+        devuelve = False
+    jugador["inventario"].append(item_limpio)
+    
+    return devuelve
+
+
+
