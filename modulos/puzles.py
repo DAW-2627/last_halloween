@@ -30,11 +30,7 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
         return aciertos_posicion, aciertos_fuera_posicion
 
     return aciertos_posicion, aciertos_fuera_posicion
-'''
-print(evaluar_codigo_caja_fuerte("382", "382"))
-print(evaluar_codigo_caja_fuerte("333", "382"))
-print(evaluar_codigo_caja_fuerte("238", "382"))
-'''
+
 
 #ACABADA
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
