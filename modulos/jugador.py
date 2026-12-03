@@ -101,3 +101,12 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
     return jugador["cordura"]
 
+'''
+agregar_item(jugador: dict, item: str, limite: int = 4) -> bool
+Limpia el nombre a minúsculas. Si len(inventario) < limite, 
+el ítem no está ya en la mochila y no es vacío,
+lo añade y retorna True; en caso contrario retorna False.
+'''
+
+def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    return "Inicio"
