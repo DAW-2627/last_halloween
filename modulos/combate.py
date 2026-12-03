@@ -3,7 +3,6 @@ crear_monstruo(tipo: str) -> dict:
 Devuelve los datos de la criatura. Si no existe, genera "cuervo_sombrio".
 '''
 
-
 def crear_monstruo(tipo: str) -> dict:
     if tipo == "espectro":
         bestiario = {
@@ -46,3 +45,23 @@ def crear_monstruo(tipo: str) -> dict:
             "probabilidad_huida": 50
         }
     return bestiario
+
+'''
+calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+Daño base: 2 dados de 6 caras (2 a 12). 
+Si el jugador porta la debilidad del monstruo en su inventario, suma +10 de daño crítico. 
+Retorna (dano_total, es_critico).
+'''
+
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    import random
+    dano_base = random.randint(2, 12)
+    es_critico = False
+
+    if monstruo["debilidad"] in jugador["inventario"]:
+        dano_total = dano_base + 10
+        es_critico = True
+    else:
+        dano_total = dano_base
+
+    return dano_total, es_critico
