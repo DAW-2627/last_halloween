@@ -69,4 +69,35 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
             mensaje = "FRIO_MAYOR"
         else:
             mensaje = "FRIO_MENOR" 
-    return mensaje        
+    return mensaje      
+
+'''
+verificar_palabra_clave(intento: str, solucion: str) -> bool
+Comprueba si el intento coincide con la palabra solución ignorando mayúsculas y espacios externos.
+'''  
+
+def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    intento_limpio = intento.lower().strip()
+    solucion_limpia = solucion.lower().strip()
+    
+    if intento_limpio == solucion_limpia:
+        verificacion = True
+    else:
+        verificacion = False
+
+    return verificacion
+
+'''
+desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool
+Retorna True si la opción seleccionada (en minúsculas) está dentro de opciones_seguras.
+'''
+
+def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    opcion_minuscula = opcion_elegida.lower()
+
+    if opcion_minuscula in opciones_seguras:
+        opcion_seleccionada = True
+    else:
+        opcion_seleccionada = False
+    
+    return opcion_seleccionada
