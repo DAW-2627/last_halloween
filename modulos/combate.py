@@ -3,7 +3,14 @@ from modulos.utils import tirar_dados, comprobar_probabilidad
 from modulos.jugador import tiene_item, modificar_vida, modificar_cordura, usar_item
 
 
+
 def crear_monstruo(tipo: str) -> dict:
+    """
+    Esta funcion es muy parecida a la de crear_jugador, y se usa para crear las fichas 
+    que contienen los datos de los monstruos. A nivel de lógica es muy simple, y su tamaño 
+    se debe a la cantidad de datos ya preestablecidos.
+    """
+
     tipo_limpio = tipo.strip().lower()
     if tipo_limpio == "cuervo_sombrio":
         nombre = "cuervo_sombrio"
@@ -46,6 +53,7 @@ def crear_monstruo(tipo: str) -> dict:
         debilidad = "linterna"
         probabilidad_huida = 50
 
+
     return {
         "nombre": nombre,
         "vida": vida,
@@ -60,7 +68,13 @@ def crear_monstruo(tipo: str) -> dict:
 
 
 
+
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    """
+    Esta función sirve para calcular directamente el daño que inflige el jugador a los monstruos.
+    La función esta pensada para devolver una tupla, así que en caso de solo necesitar el daño (sin el segundo dato)
+    se puede acceder a la primera posicion de la tupla con la indexacion [0].
+    """
 
     resultado = (0, 0)
     es_critico = False
@@ -86,6 +100,7 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     El calculo en sí es una sola linea, pero hay que tener en cuenta el parámetro opcional "dado_manual", 
     que en los test puede ser un valor fijo creo, por lo tanto he creado el camino directo para que ese valor se devuelva.
     """
+
     resultado = 0
 
     if dado_manual != None:
@@ -99,6 +114,12 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
 
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+    """
+    Esta es la función mas larga y compleja de todo el proyecto. 
+    Básicamente es el motor principal del RPG, y junta muchas funciones anteriores para devolver 
+    un diccionario segun las acciones que elija el usuario. 
+    Hay cierta complejidad en similtud de los nombres de las variables y las funciones.
+    """
     
     huida_exitosa = False
     dano_monstruo_recibido = 0
