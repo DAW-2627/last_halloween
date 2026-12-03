@@ -1,3 +1,4 @@
+import random
 def crear_monstruo(tipo: str) -> dict:
     #Se crean los valores por defecto ya que aun no existe nungun mounstruo
     if tipo == "cuervo_sombrio": 
@@ -60,4 +61,8 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
         es_critico = True
 
     return (dano, es_critico)
- 
+
+def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    if dado_manual is not None:
+        dano_montruo = random.randint(monstruo["ataque_min"], monstruo["ataque_max"]) 
+    return (dado_manual, dano_montruo)
