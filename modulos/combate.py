@@ -43,8 +43,6 @@ def crear_monstruo(tipo: str) -> dict:
         monstruo["huida"] = 50
 
     return monstruo
-
-
 #ACABADA
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
     '''
@@ -60,13 +58,15 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
     if dados_manuales != None:
         daño_total = dados_manuales
 
-    if monstruo["debilidad"] in jugador["inventario"]:
+    if monstruo["debilidad"] in jugador["inventario"] and dados_manuales != None:
+        daño_total = dados_manuales + critico
+        es_critico = True
+
+    elif monstruo["debilidad"] in jugador["inventario"]:
         daño_total = daño + critico
         es_critico = True
 
     return (daño_total, es_critico)
-
-
 #ACABADA
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     '''
@@ -82,8 +82,7 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
         daño = dado_manual
 
     return daño
-
-#Falta fer
+#ACABADA
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
 
     resolucion = {"huida_exitosa": False, 
