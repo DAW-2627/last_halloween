@@ -1,5 +1,6 @@
 import random
 
+
 #ACABADA
 def crear_monstruo(tipo: str) -> dict:
     '''
@@ -100,15 +101,14 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
 
         elif dano_monstruo_manual != None:
             jugador["vida"] -= dano_monstruo_manual
-            resolucion["dano_jugador_recibido"] += dano
+            resolucion["dano_monstruo_recibido"] += dano
 
         else:
             dano = calcular_dano_monstruo(monstruo)
             jugador["vida"] -= dano
-            resolucion["dano_jugador_recibido"] += dano
+            resolucion["dano_monstruo_recibido"] += dano
 
 
-    #Funciona raro tiene algo que ver con calcular_daño_jugador.
     if accion == "atacar":
         if dano_jugador_manual != None:
             dano = dano_jugador_manual
@@ -119,7 +119,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
 
 
         monstruo["vida"] -= dano
-        resolucion["dano_monstruo_recibido"] += dano
+        resolucion["dano_jugador_recibido"] += dano
 
         if monstruo["vida"] < 0:
             resolucion["monstruo_derrotado"] = True
@@ -132,7 +132,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
                 dano = calcular_dano_monstruo(monstruo)
 
             jugador["vida"] -= dano
-            resolucion["dano_jugador_recibido"] += dano
+            resolucion["dano_monstruo_recibido"] += dano
 
 
     if accion == "calmarse":
@@ -146,10 +146,12 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
 
             dano_reducido = dano // 2
             jugador["vida"] -= dano_reducido
-            resolucion["dano_jugador_recibido"] += dano_reducido
+            resolucion["dano_monstruo_recibido"] += dano_reducido
 
 
     #if accion == "usar_item":
 
 
     return resolucion
+
+

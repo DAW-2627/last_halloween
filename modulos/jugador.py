@@ -202,6 +202,3 @@ def obtener_estado_formateado(jugador: dict) -> str:
 
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
     return(f"Nombre: {jugador["nombre"]}\nEstado: {jugador["estado_mental"]}\nObjetos: {jugador["inventario"]}")
-
-
-
