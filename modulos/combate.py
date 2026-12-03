@@ -7,7 +7,7 @@ diccionario de las criaturas
 bestiario = {
     "cuervo_sombrio": {"nombre": "cuervo_sombrio", "vida": 40, "ataque": (6, 12), "debilidad": "linterna", "huida": 50},
     "espectro": {"nombre": "espectro", "vida": 55, "ataque": (8, 16), "debilidad": "vela_negra", "huida": 35},
-    "doctor_palga": {"nombre": "docto_palga", "vida": 75, "ataque": (12, 20), "debilidad": "amuleto", "huida": 20},
+    "doctor_plaga": {"nombre": "docto_plaga", "vida": 75, "ataque": (12, 20), "debilidad": "amuleto", "huida": 20},
     "dama_del_velo": {"nombre": "dama_del_Velo", "vida": 95, "ataque": (15, 25), "debilidad": "bisturi", "huida": 10}
 }
 
@@ -16,9 +16,11 @@ def crear_monstruo(tipo: str) -> dict:
     Tiene que devolver los datos de la criatura.
     Si no existe, genera "cuervo_sombrio".
     '''
+    tipo = tipo.strip().lower()
     if tipo not in bestiario:
         tipo = "cuervo_sombrio"
-    return dict(bestiario[tipo]) # Hace una copia para no modificar el original.
+    copia = dict(bestiario[tipo])
+    return copia # Hace una copia para no modificar el original.
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
     '''
@@ -43,10 +45,11 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     Tiene que generar un danyo aleatorio entre ataque_min y ataque_max.
     '''
     if dado_manual is not None:
-        return dado_manual
-
-    ataque_min, ataque_max = monstruo["ataque"]
-    return random.randint(ataque_min, ataque_max)
+        dado = dado_manual
+    else:
+        ataque_min, ataque_max = monstruo["ataque"]
+        dado = random.randint(ataque_min, ataque_max)
+    return dado
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
     '''
