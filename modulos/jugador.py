@@ -1,6 +1,9 @@
 
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    """
+    Inicializa el personaje del jugador y asigna el arquetipo con sus atributos correspondientes.
+    """
 
     jugador = {
         "nombre": str, 
@@ -80,6 +83,10 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
 
 
 def calcular_estado_mental(cordura: int, vida: int) -> str:
+    """
+    Crea los diferentes "Estados Mentales" del jugador y establece las condiciones de los mismos.
+    """
+
     if cordura <= 0 or vida <= 0:
         return "CATATONICO"
     
@@ -92,11 +99,13 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
     else: 
         return "ESTABLE"
         
-    
-
-
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
+    """
+    Crea la capacidad de añadir o restar vida al jugador acotando un minimo y un maximo y 
+    actualiza el "Estado Mental" en funcion de esta. 
+    """
+    
     jugador["vida"] += cantidad
      
     if jugador["vida"] > jugador["vida_max"]: 
@@ -104,11 +113,17 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
 
     elif jugador["vida"] < 0: 
         jugador["vida"] = 0
-        jugador["estado_mental"] = "CATATONICO"
 
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
+    
     return jugador["vida"]
 
+
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    """
+    Crea la capacidad de añadir o restar cordura al jugador, acotando un minimo y un maximo y
+    actualiza el "Estado Mental" en funcion de esta. 
+    """
     
     if cantidad < 0:
         if tiene_luz == True:
@@ -128,7 +143,12 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
 
     return jugador["cordura"]
 
+
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool: 
+    """
+    Permite añadir objetos al inventario del jugador. 
+    """
+    
     item = item.strip().lower()
     if len(jugador["inventario"]) < limite:
         for objeto in jugador["inventario"]:
@@ -138,14 +158,21 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     else:
         return False
 
+
 def tiene_item(jugador: dict, item: str) -> bool:
+    """
+    Comprueba si el jugador tiene el item en el inventario.
+    """
+    
     item = item.strip().lower()
     if item in jugador["inventario"]:
         return True
 
 
-
-def eliminar_item(jugador: dict, item: str) -> bool: 
+def eliminar_item(jugador: dict, item: str) -> bool:
+    """
+    Comprueba si el jugador tiene el item en el inventario y lo retira del inventario.
+    """
     item = item.strip().lower()
     if item in jugador["inventario"]:
             jugador["inventario"].remove(item)
@@ -154,7 +181,10 @@ def eliminar_item(jugador: dict, item: str) -> bool:
         return False
 
 
-def usar_item(jugador: dict, item: str) -> str: 
+def usar_item(jugador: dict, item: str) -> str:
+    """
+    Aplica el efecto del item y lo retira del inventario del jugador.
+    """ 
     
     try: 
         if item == "botiquin":
@@ -176,15 +206,25 @@ def usar_item(jugador: dict, item: str) -> str:
             jugador["inventario"].remove("tonico")
 
     except ValueError:
-        print("El objeto no está en el inventario.")
+        return "El objeto no está en el inventario."
 
-def esta_vivo(jugador: dict) -> bool: 
+
+def esta_vivo(jugador: dict) -> bool:
+    """
+    Comprueba si el jugador tiene el valor de vida y el valor de cordura por encima de 0.
+    """
+
     if jugador["vida"] > 0 and jugador["cordura"] > 0: 
         return True 
     else:
         return False
 
+
 def obtener_estado_formateado(jugador: dict) -> str: 
+    """
+    Imprime en pantalla el nombre, el estado mental y los objetos del jugador.
+    """
+
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
     return (
         f"Nombre: {jugador['nombre']}\n"
