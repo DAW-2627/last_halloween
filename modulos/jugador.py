@@ -159,23 +159,23 @@ def usar_item(jugador: dict, item: str) -> str:
     Usa el objeto solo si el jugador lo tiene en el inventario y modifica su salud o cordura.
     '''
 
-    if item == "botiquin" and item in jugador["inventario"]:
+    if item == "botiquin" and tiene_item(jugador, item):
         modificar_vida(jugador, +35)
-        jugador["inventario"].remove(item)
+        eliminar_item(jugador, item)
 
-    if item == "amuleto" and item in jugador["inventario"]:
+    if item == "amuleto" and tiene_item(jugador, item):
         modificar_cordura(jugador, +30)
-        jugador["inventario"].remove(item)
+        eliminar_item(jugador, item)
 
-    if item == "vela_negra" and item in jugador["inventario"]:
+    if item == "vela_negra" and tiene_item(jugador, item):
         modificar_cordura(jugador, +20)
         modificar_vida(jugador, +15)
-        jugador["inventario"].remove(item)
+        eliminar_item(jugador, item)
 
-    if item == "tonico" and item in jugador["inventario"]:
+    if item == "tonico" and tiene_item(jugador, item):
         modificar_vida(jugador, +20)
         modificar_cordura(jugador, +15)
-        jugador["inventario"].remove(item)
+        eliminar_item(jugador, item)
 
     else:
         print("Error: No tienes el objeto")

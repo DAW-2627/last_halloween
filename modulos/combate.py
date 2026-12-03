@@ -147,7 +147,8 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
             resolucion["dano_monstruo_recibido"] += dano_reducido
 
 
-    #Falta usar item
+    if accion == "usar_item":
+        mod_jugador.usar_item(objeto)
 
 
     return resolucion
