@@ -1,10 +1,10 @@
-'''
-leer_entero(mensaje: str, minimo: int, maximo: int) -> int
-Solicita un número entero mostrando el rango permitido. Captura ValueError mediante try-except si la entrada contiene caracteres no numéricos o 
-espacios vacíos. Insiste en bucle hasta que el usuario introduzca un entero dentro de [minimo, maximo].
-'''
+"""Modulo utils.py"""
 
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
+    """
+    mientras que el usuario no agregue un numero dentro del rango le volvera a pedir un numero, hasta que se agregue un numero dentro del rango.
+    En caso de que se agregue un caracter dira que hay un error de formato.   
+    """ 
     valido = True
     while valido == True:
         try:
@@ -17,14 +17,12 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
             print("Error de formato. Introduce un numero")
     return numero
 
-'''
-leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str
-Lee una cadena limpiando espacios externos (.strip()) y pasándola a minúsculas (.lower())
-Si permitir_vacio es False, repite la petición si la cadena queda vacía.
-Si se proporciona opciones_validas (ej: ["norte", "sur"]), verifica que pertenezca a la lista.
-'''
-
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
+    """
+    lee una cadena, elimina espacios delante y detrás y la convierte a minúsculas
+    si el texto está vacío o no coincide con las opciones válidas 
+    vuelve a pedirlo mediante un bucle hasta recibir una entrada correcta.
+    """
     valido = False
     while valido == False:
         texto = input(mensaje)
@@ -40,14 +38,11 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
 
     return texto
 
-'''
-tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int
-Simula el lanzamiento de dados devolviendo la suma total.
-    Si valor_forzado no es None, devuelve directamente dicho valor (facilita pruebas deterministas).
-    Si caras < 2, asegura al menos 2 caras. Si cantidad <= 0, devuelve 0.
-'''
-
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+    """
+    tira los dados y devuelve la suma de la tirada, si tiene un valor forzado devuelve el valor forzado
+    si la cantidad es menor o igual a 0 devuelve 0, si las caras son menores a 2 ajusta el dado a 2 caras.
+    """
     import random
     devuelve = 0
 
@@ -65,14 +60,12 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
 
     return devuelve
 
-'''
-comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool
-Determina si un evento con probabilidad porcentaje (0 a 100) ocurre.
-    Si porcentaje <= 0 retorna False; si porcentaje >= 100 retorna True.
-    Si valor_azar no es None, se utiliza dicho entero (entre 1 y 100) en lugar de llamar a random.randint(1, 100). Retorna True si valor_azar <= porcentaje.
-'''
-
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:    
+    """
+    Comprueba si un evento ocurre según un porcentaje de exito entre 0 y 100,
+    devolvera verdadero si el valor aleatorio o forzado es menor o igual al porcentaje,
+    creando que devuelva falso en 0 o menos y verdadero en 100 o mas
+    """
     import random
     if porcentaje <= 0:
         respuesta = False
