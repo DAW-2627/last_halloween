@@ -55,7 +55,11 @@ Retorna (dano_total, es_critico).
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
     import random
-    dano_base = random.randint(2, 12)
+    if dados_manuales == None:
+        dano_base = random.randint(2, 12)
+    else:
+        dano_base = dados_manuales
+
     es_critico = False
 
     if monstruo["debilidad"] in jugador["inventario"]:
