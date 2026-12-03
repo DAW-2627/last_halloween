@@ -1,4 +1,8 @@
-def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple: 
+def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
+    """
+    Determina que condiciones provocarán un tipo de final u otro en la historia del juego.
+    """
+
     if jugador["vida"] <= 0: 
         descripcion = ""
         codigo_final = "colapso_fisico"
