@@ -44,13 +44,14 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
     Si "caras < 2" asegura al menos las 2 caras. Si "cantidad <= 0", pues devuelve 0.
     '''
     if valor_forzado is not None:
-        return valor_forzado
-    if cantidad <= 0:
-        return 0
-    caras = max(caras, 2)
-    total = 0
-    for cara in range(cantidad):
-        total += random.randint(1, caras)
+        total = valor_forzado
+    elif cantidad <= 0:
+        total = 0
+    else:
+        caras = max(caras, 2)
+        total = 0
+        for cara in range(cantidad):
+            total += random.randint(1, caras)
     return total
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
@@ -61,9 +62,11 @@ def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
     Devuelve True si "valor_azar" <= "porcentaje"
     '''
     if porcentaje <= 0:
-        return False
+        resultado = False
     elif porcentaje >= 100:
-        return True
-    elif valor_azar is None:
-        valor_azar = random.randint(1, 100)
-    return valor_azar <= porcentaje
+        resultado = True
+    else:
+        if valor_azar is None:
+            valor_azar = random.randint(1, 100)
+        resultado = valor_azar <= porcentaje
+    return resultado
