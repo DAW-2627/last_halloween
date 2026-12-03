@@ -55,7 +55,7 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
     return resultado 
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool: 
-    ocurrencia == False 
+    ocurrencia = False 
     if porcentaje <= 0: 
         ocurrencia = False
 
