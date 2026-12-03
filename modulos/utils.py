@@ -51,6 +51,18 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
     
     return valor_lanzamiento
 
+def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+    '''
+    Esta funcion comprueba si un valor aleatorio esta dentro de un porcentaje
+    '''
+    if porcentaje <= 0:
+        return False 
+    if porcentaje >= 100:
+        return True 
+    if valor_azar is not None:
+        valor_azar = random.randint (1, 100) 
+
+    return valor_azar <= porcentaje 
 
           
 
