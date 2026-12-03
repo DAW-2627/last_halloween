@@ -61,10 +61,19 @@ def crear_monstruo(tipo: str) -> dict:
 
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-    daño_base = tirar_dados(6, 2)
 
+    resultado = (0, 0)
+    es_critico = False
 
-
+    dano_base = tirar_dados(6, 2, dados_manuales)
+    if tiene_item(jugador, monstruo["debilidad"]) == True:
+        dano_total = dano_base + 10
+        es_critico = True
+        resultado = (dano_total, es_critico)
+    else:
+        dano_total = dano_base
+        resultado = (dano_total, es_critico)
+    return resultado
 
 
 
@@ -72,7 +81,89 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
 
 
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
-    return
+    """
+    Esta función sirve para calcular el daño que inflige el monstruo al jugador. 
+    El calculo en sí es una sola linea, pero hay que tener en cuenta el parámetro opcional "dado_manual", 
+    que en los test puede ser un valor fijo creo, por lo tanto he creado el camino directo para que ese valor se devuelva.
+    """
+    resultado = 0
 
-def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo: int = None) -> dict:
-    return
+    if dado_manual != None:
+        resultado = dado_manual
+    else:
+        dano_monstruo = random.randint(monstruo["ataque_min"], monstruo["ataque_max"])
+        resultado = dano_monstruo
+    return resultado
+
+
+
+
+def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+    
+    huida_exitosa = False
+    dano_monstruo_recibido = 0
+    dano_jugador_recibido = 0
+    cordura_cambio = 0
+    monstruo_derrotado = False
+    mensaje = ""
+
+    accion_limpia = accion.strip().lower()
+
+    if accion_limpia == "huir":
+        huida = comprobar_probabilidad(monstruo["probabilidad_huida"], tirada_huida)
+        if huida == True:
+            huida_exitosa = True
+            mensaje = "Has huido del combate"
+        else:
+            dano_monstruo_recibido = calcular_dano_monstruo(monstruo, dano_monstruo_manual)
+            modificar_vida(jugador, -dano_monstruo_recibido)
+            mensaje = f'No has logrado huir del combate. El monstruo te ha quitado {dano_monstruo_recibido} puntos de vida'
+
+
+    
+    elif accion_limpia == "atacar":
+        resultado_ataque = calcular_dano_jugador(jugador, monstruo, dano_jugador_manual)
+        dano_jugador_recibido = resultado_ataque[0]
+        monstruo["vida"] = monstruo["vida"] - dano_jugador_recibido
+        if monstruo["vida"] <= 0:
+            monstruo_derrotado = True
+            mensaje = "Has derrotado al enemigo"
+            dano_monstruo_recibido = 0
+        else:
+            dano_monstruo_recibido = calcular_dano_monstruo(monstruo, dano_monstruo_manual)
+            jugador["vida"] = modificar_vida(jugador, -dano_monstruo_recibido)
+            mensaje = f'Atacas al monstruo y le haces {dano_jugador_recibido} puntos de daño. El monstruo contraataca y te hace {dano_monstruo_recibido} puntos de daño'
+
+
+
+    
+    elif accion_limpia == "calmarse":
+        jugador["cordura"] = modificar_cordura(jugador, 15)
+        cordura_cambio = 15
+        dano_monstruo_recibido = calcular_dano_monstruo(monstruo, dano_monstruo_manual)
+        dano_monstruo_recibido = (dano_monstruo_recibido//2)
+        modificar_vida(jugador, -dano_monstruo_recibido)
+        mensaje = f'Te has calmado y has recuperado cordura. El monstruo te ha atacado pero solo te ha hecho {dano_monstruo_recibido} puntos de daño.'
+
+        
+    elif accion_limpia == "usar_item":
+        mensaje = usar_item(jugador, objeto)
+        dano_monstruo_recibido = calcular_dano_monstruo(monstruo, dano_monstruo_manual)
+        jugador["vida"] = modificar_vida(jugador, -dano_monstruo_recibido)
+        mensaje = mensaje + f' El monstruo ha contraatacado y te ha quitado {dano_monstruo_recibido} puntos de daño.'
+
+    
+    else:
+        mensaje = "Accion no valida."
+        
+
+
+
+    return {
+        "huida_exitosa": huida_exitosa,
+        "dano_monstruo_recibido": dano_monstruo_recibido,
+        "dano_jugador_recibido": dano_jugador_recibido,
+        "cordura_cambio": cordura_cambio,
+        "monstruo_derrotado": monstruo_derrotado,
+        "mensaje": mensaje 
+    }
