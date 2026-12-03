@@ -1,6 +1,5 @@
 import random
 
-
 #ACABADA
 def crear_monstruo(tipo: str) -> dict:
     '''
@@ -148,7 +147,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
             resolucion["dano_monstruo_recibido"] += dano_reducido
 
 
-    #if accion == "usar_item":
+    #Falta usar item
 
 
     return resolucion
