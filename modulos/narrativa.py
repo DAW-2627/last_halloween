@@ -16,7 +16,21 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     elif jugador["vida"] > 0 and jugador["cordura"] <= 0:
         codigo_final = "locura_eterna"
         descripcion = "Te volviste loco"
-
+    elif pacto_aceptado == True:
+        codigo_final = "pacto_sombrio"
+        descripcion = "Aceptaste el pacto con el diablo."
+    elif escapo_con_exito == True and jugador["reliquias"] >= 2 and jugador["vida"] >= 50 and jugador["cordura"] >= 50:
+        codigo_final = "victoria_legendaria"
+        descripcion = "Escapaste con algunas reliquias en buen estado fisico y tu mente sana"
+    elif escapo_con_exito == True and jugador["reliquias"] >= 1 and (jugador["vida"] < 50 or jugador["cordura"] < 50):
+        codigo_final = "victoria_agonica"
+        descripcion = "Escapaste con al menos una reliquia, pero mal fisicamente o mentalmente"
+    elif escapo_con_exito == True and jugador["reliquias"] == 0:
+        codigo_final = "huida_cobarde"
+        descripcion = "Huiste como un cobarde sin ninguna reliquia"
+    else:
+        codigo_final = "atrapado_en_la_niebla"
+        descripcion = "Te quedaste atrapado en la niebla!!!!!"
     return codigo_final, descripcion
 
 
