@@ -209,4 +209,16 @@ Devuelve un panel textual multilínea listo para imprimir por consola con el est
 '''
 
 def obtener_estado_formateado(jugador: dict) -> str:
-    return "falta"
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"]) 
+
+    return (
+        f"Nombre: {jugador['nombre']}\n"
+        f"Arquetipo: {jugador['arquetipo']}\n"
+        f"Vida: {jugador['vida']}\{jugador['vida_max']}\n"
+        f"Cordura: {jugador['cordura']}\{jugador['cordura_max']}\n"
+        f"Estado Mental: {jugador['estado_mental']}\n"
+        f"Turno: {jugador['turno']}\n"
+        f"Reliquias: {jugador['reliquias']}\n"
+        f"Habitación Actual: {jugador['habitacion_actual']}\n"
+        f"Inventario: {jugador['inventario']}\n"
+    )
