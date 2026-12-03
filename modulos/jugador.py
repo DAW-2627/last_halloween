@@ -71,22 +71,90 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
         if tiene_luz == True:
             cantidad=int(cantidad/2)
 
-        if jugador["turno"] %3==0:
+        if jugador["turno"] % 3 == 0:
             cantidad -=4
+
     cordura_nueva = jugador["cordura"] + cantidad
-    if cordura_nueva > cordura_max:
-        cordura= cordura_max
+
+    if cordura_nueva > jugador["cordura_max"]:
+        cordura_nueva = jugador["cordura_max"]
+    elif cordura_nueva < 0:
+        cordura_nueva = 0
+    jugador["cordura"] = cordura_nueva
+    jugador["estado_mental"] = calcular_estado_mental(
+        cordura_nueva,
+        jugador["vida"],
+    )
+    return cordura_nueva
 
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
-    pass
+    tempo= False
+    item= item.strip().lower()
+    if item == "":
+        item= False
+    if len(jugador["inventario"]) >= limite or item in jugador["inventario"]:
+        item= False
+    if item != False:
+        jugador["inventario"].append(item)
+        tempo=True
+    return tempo
+
+
 def eliminar_item(jugador: dict, item: str) -> bool:
-    pass
+    tempo= False
+    if item in jugador["inventario"]:
+        jugador["inventario"].remove(item)
+        tempo= True
+    return tempo
+
+    
 def tiene_item(jugador: dict, item: str) -> bool:
-    pass
+    tempo=False
+    if item.lower() in jugador["inventario"]:
+        tempo= True
+
+    return tempo
+
+
 def usar_item(jugador: dict, item: str) -> str:
-    pass
+    item = item.strip().lower()
+    mensaje = "este item no esta en inventario o no es consumible"
+
+    if item in jugador["inventario"]:
+        if item == "botiquin":
+            modificar_vida(jugador, 35)
+            eliminar_item(jugador, item)
+            mensaje = "utilizaste el botiquin y recuperaste 35 de vida"
+        elif item == "amuleto":
+            modificar_cordura(jugador, 30)
+            eliminar_item(jugador, item)
+            mensaje = "utilizaste  el amuleto y recuperaste cordura."
+        elif item == "vela_negra":
+            modificar_cordura(jugador, 20)
+            modificar_vida(jugador, 15)
+            eliminar_item(jugador, item)
+            mensaje = "utilizaste la vela negra y recuperaste vida y cordura."
+        elif item == "tonico":
+            modificar_vida(jugador, 20)
+            modificar_cordura(jugador, 15)
+            eliminar_item(jugador, item)
+            mensaje = "utilizaste el tonico y recuperaste vida y cordura."
+
+    return mensaje
+
+
 def esta_vivo(jugador: dict) -> bool:
-    pass
+    tempo = False
+    if jugador["vida"] > 0 and jugador["cordura"] > 0:
+        tempo = True
+    return tempo
+
+
 def obtener_estado_formateado(jugador: dict) -> str:
-    pass
+    panel = "Nombre: " + jugador["nombre"] + "\n"
+    panel += "Vida: " + str(jugador["vida"]) + "\n"
+    panel += "Cordura: " + str(jugador["cordura"]) + "/" + str(jugador["cordura_max"]) + "\n"
+    panel += "Estado mental: " + calcular_estado_mental (jugador["cordura"], jugador["vida"]) + "\n"
+    panel += "Inventario: " + str(jugador["inventario"])
+    return panel
