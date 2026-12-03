@@ -1,13 +1,8 @@
-'''
-Estados Mentales (calcular_estado_mental(cordura: int, vida: int) -> str):
-    "CATATONICO": Si cordura <= 0 o vida <= 0.
-    "PARANOICO": Si no está catatónico y cordura < 35, o 
-    simultáneamente cordura < 50 y vida < 30.
-    "INQUIETO": Si no cumple lo anterior y cordura < 70 o vida < 45.
-    "ESTABLE": En cualquier otro caso.
-'''
-
 def calcular_estado_mental(cordura: int, vida: int) -> str:
+    """
+    Calcula el estado mental, dependiendo de la cordura y la vida de un jugador
+    se devolvera el estado mental en un string.
+    """
     estado_mental = "ESTABLE"
     if cordura <= 0 or vida <= 0:
         estado_mental = "CATATONICO"
@@ -17,13 +12,11 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
         estado_mental = "INQUIETO"
     return estado_mental
     
-'''
-crear_jugador(nombre: str, arquetipo: str = "detective") -> dict
-Inicializa el diccionario con turno en 1, reliquias en 0, habitación en "vestibulo" y estado mental calculado.
-'''
-
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
-    
+    """
+    Crea un jugador con su nombre, arquetipo como diccionario y dependiendo del arquetipo 
+    tendra diferente vida, cordura y inventario inicial.
+    """
     if arquetipo == "ocultista":
         vida_max = 85
         cordura_max = 120
@@ -54,13 +47,11 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
 
     return jugador
 
-'''
-modificar_vida(jugador: dict, cantidad: int) -> int
-Suma/resta vida acotando estrictamente en [0, vida_max]. 
-Actualiza estado_mental y devuelve el nuevo valor.
-'''
-
 def modificar_vida(jugador: dict, cantidad: int) -> int:
+    """
+    Modifica la vida de el jugador, y cambia el estado mental del jugador, 
+    devuelve la vida modificada del jugador
+    """
     jugador["vida"] = jugador["vida"] + cantidad
 
     if jugador["vida"] < 0:
@@ -73,18 +64,11 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
 
     return jugador["vida"]
 
-'''
-modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int
-Si cantidad < 0 (pérdida mental): 
-    a. Si tiene_luz es True, la pérdida se reduce a 
-    la mitad entera truncada hacia cero (int(cantidad / 2)).
-    b. Si jugador["turno"] es múltiplo de 3 (la Hora Bruja), la pérdida 
-    se agrava con 4 puntos de daño psíquico adicionales. Acota la cordura 
-    en [0, cordura_max], actualiza estado_mental y devuelve el nuevo valor.
-'''
-
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
-  
+    """
+    Modifica la cordura de el jugador, y cambia el estado mental del jugador.  
+    Compara los niveles de cordura y devuelve la cordura modificada del jugador
+    """
     if cantidad < 0:
         if tiene_luz == True:
             cantidad = int(cantidad / 2)
@@ -101,14 +85,12 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
     return jugador["cordura"]
 
-'''
-agregar_item(jugador: dict, item: str, limite: int = 4) -> bool
-Limpia el nombre a minúsculas. Si len(inventario) < limite, 
-el ítem no está ya en la mochila y no es vacío,
-lo añade y retorna True; en caso contrario retorna False.
-'''
-
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    """
+    Agrega items a un jugador, pide item lo limpia y revisa de que no este vacio, 
+    se encarga de revisar que el item no este repetido y si no es asi lo guarda al inventario 
+    del jugador, devolvera un booleano.
+    """
     item_limpio = item.strip().lower()
     devuelve = True
 
@@ -124,12 +106,11 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     
     return devuelve
 
-'''
-eliminar_item(jugador: dict, item: str) -> bool
-Retira el ítem si existe en la mochila y retorna True; si no está, retorna False.
-'''
-
 def eliminar_item(jugador: dict, item: str) -> bool:
+    """
+    Esta funcion se encarga de eliminar un item, busca de que exista el item 
+    en el inventario del jugador y lo borra si lo encuentra, devolvera un boolano.
+    """
     item_limpio = item.strip().lower()
     existe = False
 
@@ -139,12 +120,11 @@ def eliminar_item(jugador: dict, item: str) -> bool:
 
     return existe
 
-'''
-tiene_item(jugador: dict, item: str) -> bool
-Retorna True si el ítem (en minúsculas) se encuentra en el inventario.
-'''
-
 def tiene_item(jugador: dict, item: str) -> bool:
+    """
+    Esta funcion se encarga de verificar de que exista un item en el
+    inventario del jugador, devolvera un boolano
+    """
     item_limpio = item.strip().lower()
     existe = False
 
@@ -153,17 +133,12 @@ def tiene_item(jugador: dict, item: str) -> bool:
 
     return existe
 
-'''
-usar_item(jugador: dict, item: str) -> str
-Aplica el beneficio de consumibles y lo retira de la mochila: 
-    "botiquin": +35 Vida.
-    "amuleto": +30 Cordura.
-    "vela_negra": +20 Cordura y +15 Vida.
-    "tonico": +20 Vida y +15 Cordura.
-Si el objeto no está o no es consumible, devuelve un mensaje de error sin consumirlo.   
-'''
-
 def usar_item(jugador: dict, item: str) -> str:
+    """
+    Esta funcion usa los items, dara beneficios a los jugadores que tengan los
+    items consumibles, los que no sean consumibles no cambiara nada.
+    Devolvera un mensaje, elimanara el item usado y modificara la vida
+    """
     item_limpio = item.strip().lower()
 
     if item_limpio == "botiquin":
@@ -189,13 +164,11 @@ def usar_item(jugador: dict, item: str) -> str:
 
     return mensaje
 
-'''
-esta_vivo(jugador: dict) -> bool
-Retorna True si y solo si vida > 0 y cordura > 0.
-'''
-
 def esta_vivo(jugador: dict) -> bool:
-
+    """
+    Comprueba de que el jugador esta vivo, comparando vida y cordura con 0 
+    devolvera si esta vivo en booleano
+    """
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
         vida = True
     else:
@@ -203,12 +176,11 @@ def esta_vivo(jugador: dict) -> bool:
 
     return vida
 
-'''
-obtener_estado_formateado(jugador: dict) -> str
-Devuelve un panel textual multilínea listo para imprimir por consola con el estado y los objetos.
-'''
-
 def obtener_estado_formateado(jugador: dict) -> str:
+    """
+    Funcion que obtiene los estados formateados, devuelve un panel 
+    textual multilínea listo para imprimir por consola con el estado y los objetos.
+    """
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"]) 
 
     return (
