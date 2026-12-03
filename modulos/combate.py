@@ -1,0 +1,49 @@
+def crear_monstruo(tipo: str) -> dict:
+    #Se crean los valores por defecto ya que aun no existe nungun mounstruo
+    if tipo == "cuervo_sombrio": 
+        vida = 40
+        ataque_min = 6
+        ataque_max = 12
+        debilidad = "linterna"
+        huida = 0.5
+
+    elif tipo == "espectro":
+        vida = 55
+        ataque_min = 8
+        ataque_max = 16
+        debilidad = "vela_negra"
+        huida = 0.35
+
+    elif tipo == "doctor_plaga" :
+        vida = 75
+        ataque_min = 12
+        ataque_max = 20
+        debilidad = "amuleto"
+        huida = 0.20
+
+    elif tipo == "dama_del_velo":
+        vida = 95
+        ataque_min = 15
+        ataque_max = 25
+        debilidad = "bisturi"
+        huida = 0.10
+    else:
+        tipo = "cuervo_sombrio" 
+        vida = 40
+        ataque_min = 6
+        ataque_max = 12
+        debilidad = "linterna"
+        huida = 0.5
+       
+    monstruo = {
+            "tipo" : tipo,
+            "vida" : vida,
+            "ataque_min": ataque_min,
+            "ataque_max" : ataque_max,
+            "debilidad" : debilidad,
+            "huida" : huida,
+        }
+    return monstruo
+
+
+ 
