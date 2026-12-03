@@ -7,3 +7,23 @@ Fórmula de base 1: ((hora_actual - 1 + horas_a_sumar) % 12) + 1.
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     hora_nueva = ((hora_actual - 1 + horas_a_sumar) % 12) + 1
     return hora_nueva
+
+'''
+evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple
+Compara dos cadenas numéricas de la misma longitud y retorna (aciertos_posicion, aciertos_fuera_posicion).  
+    aciertos_posicion: dígitos idénticos en la misma posición exacta.
+    aciertos_fuera_posicion: dígitos que aparecen en el código secreto pero en otra posición,
+    sin duplicar conteos si hay dígitos repetidos.   
+    Si las longitudes difieren, devuelve (0, 0).
+'''
+
+def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
+    aciertos_posicion = 0
+    aciertos_fuera_posicion = 0
+
+    if len(intento) == len(codigo_secreto):
+        for posicion in range(len(intento)):
+            if intento[posicion] == codigo_secreto[posicion]:
+                aciertos_posicion = aciertos_posicion + 1
+                
+    return aciertos_posicion, aciertos_fuera_posicion
