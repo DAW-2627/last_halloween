@@ -124,14 +124,14 @@ last_halloween/
 ### 5.2. Módulo `modulos/jugador.py` (Ficha, Inventario y Psique)
 
 El personaje se representa con un diccionario de datos mutable con las claves:  
-`"nombre"` (`str`), `"arquetipo"` (`str`), `"vida"` (`int`), `"vida_max"` (`int`), `"cordura"` (`int`), `"cordura_max"` (`int`), `"estado_mental"` (`str`), `"inventario"` (`list` de `str`), `"turno"` (`int`), `"reliquias"` (`int`), `"habitacion_actual"` (`str`).
+  `"nombre"` (`str`), `"arquetipo"` (`str`), `"vida"` (`int`), `"vida_max"` (`int`), `"cordura"` (`int`), `"cordura_max"` (`int`), `"estado_mental"` (`str`), `"inventario"` (`list` de `str`), `"turno"` (`int`), `"reliquias"` (`int`), `"habitacion_actual"` (`str`).
 
 * **Arquetipos:**  
   * `"detective"`: `vida_max`: 110, `cordura_max`: 90, inventario: `["linterna", "cuaderno"]`.  
   * `"ocultista"`: `vida_max`: 85, `cordura_max`: 120, inventario: `["amuleto", "vela_negra"]`.  
   * `"medico"`: `vida_max`: 100, `cordura_max`: 100, inventario: `["botiquin", "bisturi"]`.  
   *(Cualquier otro arquetipo se inicializa como `"detective"`).*
-* **Estados Mentales (`calcular_estado_mental(cordura: int, vida: int) -> str`):**  
+* **Estados Mental  es (`calcular_estado_mental(cordura: int, vida: int) -> str`):**  
   * `"CATATONICO"`: Si `cordura <= 0` o `vida <= 0`.  
   * `"PARANOICO"`: Si no está catatónico y `cordura < 35`, o simultáneamente `cordura < 50` y `vida < 30`.  
   * `"INQUIETO"`: Si no cumple lo anterior y `cordura < 70` o `vida < 45`.  
