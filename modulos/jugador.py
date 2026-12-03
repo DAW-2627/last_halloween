@@ -113,12 +113,14 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     devuelve = True
 
     if item_limpio == "":
-        return False
+        devuelve = False
     if len(jugador["inventario"]) >= limite:
         devuelve = False
     if item_limpio in jugador["inventario"]:
         devuelve = False
-    jugador["inventario"].append(item_limpio)
+    
+    if devuelve == True:
+        jugador["inventario"].append(item_limpio)
     
     return devuelve
 
@@ -186,3 +188,25 @@ def usar_item(jugador: dict, item: str) -> str:
         mensaje = f"Este item llamdo '{item_limpio}' no es consumible."
 
     return mensaje
+
+'''
+esta_vivo(jugador: dict) -> bool
+Retorna True si y solo si vida > 0 y cordura > 0.
+'''
+
+def esta_vivo(jugador: dict) -> bool:
+
+    if jugador["vida"] > 0 and jugador["cordura"] > 0:
+        vida = True
+    else:
+        vida = False   
+
+    return vida
+
+'''
+obtener_estado_formateado(jugador: dict) -> str
+Devuelve un panel textual multilínea listo para imprimir por consola con el estado y los objetos.
+'''
+
+def obtener_estado_formateado(jugador: dict) -> str:
+    return "falta"
