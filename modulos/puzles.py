@@ -5,33 +5,42 @@ def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     '''
 
     return int(((hora_actual - 1 + horas_a_sumar) % 12) + 1)
-
-#Falta acabar
+#ACABADA
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
     '''
-    
+    Esta funcion compara 2 strings y retorna los aciertos de posicion y los aciertos en otra posicion.
+    Si la longitud es diferente no lo valida.
     '''
 
     aciertos_posicion = 0
     aciertos_fuera_posicion = 0
     contador = 0
 
-    try:
-        for caracter in intento:      
-            if caracter == codigo_secreto[contador]:
-                aciertos_posicion += 1
-                codigo_secreto = codigo_secreto.replace(caracter, "")
+    if len(intento) != len(codigo_secreto):
+        aciertos_fuera_posicion = 0
+        aciertos_posicion = 0
 
-            elif caracter in codigo_secreto:
-                aciertos_fuera_posicion += 1
+    elif intento == codigo_secreto:
+        aciertos_posicion = 3
+
+    else:
+
+        try:
+            while contador < len(intento):      
+                if intento[contador] == codigo_secreto[contador]:
+                    aciertos_posicion += 1
+                    codigo_secreto = codigo_secreto.replace(codigo_secreto[contador], "")
 
 
-    except IndexError:
-        return aciertos_posicion, aciertos_fuera_posicion
+                elif intento[contador] in codigo_secreto:
+                    aciertos_fuera_posicion += 1
+
+                contador +=1
+            
+        except IndexError:
+            None
 
     return aciertos_posicion, aciertos_fuera_posicion
-
-
 #ACABADA
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
     '''
