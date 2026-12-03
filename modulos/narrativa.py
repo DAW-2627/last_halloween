@@ -30,3 +30,5 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
         return ("pacto_sombrio")
     elif escapo_con_exito and reliquias >= 2 and vida >= 50 and cordura >= 50:
         return ("victoria_legendaria")
+    elif escapo_con_exito and reliquias >= 1 and (vida < 50 or cordura < 50):
+        return ("victoria_agonica")
