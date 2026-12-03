@@ -52,7 +52,7 @@ def tirar_dados(caras:int=6,cantidad:int=1,valor_forzado:int=None) ->int:
         caras = 2
     
     if  cantidad <= 0:
-         return 0 
+        return 0 
     while i < cantidad:
         num=random.randint(1,caras)
         total += num
