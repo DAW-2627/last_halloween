@@ -53,31 +53,47 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
     Suma o resta vida acotando estrictamente en [0, vida_max]. 
     Actualiza el "estado_mental" y devuelve el nuevo valor de el.
     '''
-    jugador["vida"] = max(0, min(jugador["vida_max"], jugador["vida"] + cantidad)) # Actualiza la vida del jugador acotando estrictamente entre 0 y el maximo permitido.
-    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"]) # Recalcula el estado mental del personaje, basandose en los valores actuales de cordura y vida.
-    return jugador["vida"]
+    vida_actual = jugador.get("vida", 100)
+    vida_max = jugador.get("vida_max", 100)
+    nueva_vida = max(0, min(vida_max, vida_actual + cantidad)) 
+    jugador["vida"] = nueva_vida
+    
+    cordura_actual = jugador.get("cordura", 90)
+    jugador["estado_mental"] = calcular_estado_mental(cordura_actual, nueva_vida) 
+
+    nuevo_valor = jugador["vida"]
+    return nuevo_valor
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
     '''
     Tiene que modificar la cordura aplicando reglas de luz y Hora Bruja si hay perdida, pero acotando [0, cordura_max].
     '''
+    cantidad = int(cantidad)
+
     if cantidad < 0:
         if tiene_luz:
             cantidad = int(cantidad / 2)
         if jugador.get("turno", 1) % 3 == 0:
             cantidad -= 4
-    jugador["cordura"] = max(0, min(jugador["cordura_max"], jugador["cordura"] + cantidad)) 
-    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"]) 
-    return jugador["cordura"]
+    cordura_actual = jugador.get("cordura", 90)
+    cordura_max = jugador.get("cordura_max", 90) 
+    nueva_cordura = max(0, min(cordura_max, cordura_actual + cantidad))
+    jugador["cordura"] = nueva_cordura
+    
+    vida_actual = jugador.get("vida", 90)
+    jugador["estado_mental"] = calcular_estado_mental(nueva_cordura, vida_actual)
+
+    nuevo_valor = jugador["cordura"] 
+    return nuevo_valor
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     '''
     Tiene que anyadir un item a la mochila si cumple con las condiciones del limite, duplicidad y el contenido.
     '''
     item_limpio = item.strip().lower() # Limpio el item por si tiene espacios o alguna letra mayuscula.
-    mochila = jugador.get("mochila", [])
+    mochila = jugador.get("inventario", [])
 
-    if not item_limpio:
+    if not item_limpio or len(mochila) >= limite or item_limpio in mochila:
         exito = False
     else:
         mochila.append(item_limpio)
@@ -90,18 +106,21 @@ def eliminar_item(jugador: dict, item: str) -> bool:
     Tiene que elimina el item si existe en la mochila y devuelve True, si no esta, devuelve false.
     '''
     item_limpio = item.strip().lower()
+    
 
     if item_limpio in jugador["inventario"]:
         jugador["inventario"].remove(item_limpio)
-        return True
-    return False
+        exito = True
+    else:
+        exito = False
+    return exito
 
 def tiene_item(jugador: dict, item: str) -> bool:
     '''
     Tiene que devuelve True si el item (en minusculas) se encuentra en el inventario.
     '''
     item_buscado = item.strip().lower() 
-    mochila = jugador.get("mochila", [])
+    mochila = jugador.get("inventario", [])
     encontrado = item_buscado in mochila
     return encontrado
 
@@ -112,8 +131,6 @@ def usar_item(jugador: dict, item: str) -> str:
     Tambien necesita un diccionario con los tipos de consumibles con sus beneficios.
     '''
     item_limpio = item.strip().lower()
-    if not tiene_item(jugador, item_limpio):
-        return f"ERROR: El item '{item}' no esta en la mochila"
 
     beneficios = {
         "botiquin": {"vida": 35, "cordura": 0},
