@@ -1,22 +1,24 @@
-jugador = {
-    "nombre": str, 
-    "arquetipo": str,
-    "vida": int,
-    "vida_max": int,
-    "cordura": int,
-    "cordura_max": int,
-    "estado_mental": str,
-    "inventario": list,
-    "turno": int,
-    "reliquias": int,
-    "habitacion_actual": str, 
-}
 
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
 
+    jugador = {
+        "nombre": str, 
+        "arquetipo": str,
+        "vida": int,
+        "vida_max": int,
+        "cordura": int,
+        "cordura_max": int,
+        "estado_mental": str,
+        "inventario": list,
+        "turno": int,
+        "reliquias": int,
+        "habitacion_actual": str, 
+    }
+
     if arquetipo == "detective": 
         jugador["nombre"] = nombre
+        jugador["arquetipo"] = arquetipo
         jugador["vida_max"] = 110
         jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 90
@@ -26,64 +28,70 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["turno"] = 1
         jugador["reliquias"] = 0
         jugador["habitacion_actual"] = "vestibulo"
+        jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
-        return jugador
 
-    if arquetipo == "ocultista":
+    elif arquetipo == "ocultista":
         jugador["nombre"] = nombre
+        jugador["arquetipo"] = arquetipo
         jugador["vida_max"] = 85
         jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 120
         jugador["cordura"] = jugador["cordura_max"]
+        jugador["estado_mental"] = ""
         jugador["inventario"] = ["amuleto", "vela_negra"]
         jugador["turno"] = 1
         jugador["reliquias"] = 0
         jugador["habitacion_actual"] = "vestibulo"
+        jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
-        return jugador
 
-    if arquetipo == "medico":
+    elif arquetipo == "medico":
         jugador["nombre"] = nombre
+        jugador["arquetipo"] = arquetipo
         jugador["vida_max"] = 100
         jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 100
         jugador["cordura"] = jugador["cordura_max"]
+        jugador["estado_mental"] = ""
         jugador["inventario"] = ["botiquin", "bisturi"]
         jugador["turno"] = 1
         jugador["reliquias"] = 0
         jugador["habitacion_actual"] = "vestibulo"
+        jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
-        return jugador
 
-    if arquetipo == "arquetipo_inventado":
+    else:
         jugador["nombre"] = nombre
         jugador["arquetipo"] = "detective"
         jugador["vida_max"] = 110
         jugador["vida"] = jugador["vida_max"]
         jugador["cordura_max"] = 90
         jugador["cordura"] = jugador["cordura_max"]
+        jugador["estado_mental"] = ""
         jugador["inventario"] = ["linterna", "cuaderno"]
         jugador["turno"] = 1
         jugador["reliquias"] = 0
         jugador["habitacion_actual"] = "vestibulo"
+        jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
-        return jugador
+
+    return jugador
 
 
 def calcular_estado_mental(cordura: int, vida: int) -> str:
     if cordura <= 0 or vida <= 0:
-        jugador["estado_mental"] = "CATATONICO"
+        return "CATATONICO"
     
     elif cordura < 35 or cordura < 50 and vida < 30:
-        jugador["estado_mental"] = "PARANOICO"
+        return "PARANOICO"
         
     elif cordura < 70 or vida < 45:
-        jugador["estado_mental"] = "INQUIETO"
+        return "INQUIETO"
 
     else: 
-        jugador["estado_mental"] = "ESTABLE"
+        return "ESTABLE"
         
-    return jugador["estado_mental"]
     
 
 
@@ -107,14 +115,16 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
             cantidad = int(cantidad/2)
         if jugador["turno"] %3 == 0:
             cantidad -= 4
-        jugador["cordura"] += cantidad 
+    
+    jugador["cordura"] += cantidad 
 
-        if jugador["cordura"] > jugador["cordura_max"]: 
+    if jugador["cordura"] > jugador["cordura_max"]: 
             jugador["cordura"] = jugador["cordura_max"]
         
-        elif jugador["cordura"] < 0: 
+    elif jugador["cordura"] < 0: 
             jugador["cordura"] = 0
-            jugador["estado_mental"] = "CATATONICO"
+
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
     return jugador["cordura"]
 
@@ -175,9 +185,10 @@ def esta_vivo(jugador: dict) -> bool:
         return False
 
 def obtener_estado_formateado(jugador: dict) -> str: 
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
     return (
         f"Nombre: {jugador['nombre']}\n"
-        f"Estado Mental: {jugador['estado_mental']}\n"
+        f"Estado mental: {jugador['estado_mental']}\n"
         f"Inventario: {jugador['inventario']}"
     )
 
