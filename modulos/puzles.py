@@ -13,7 +13,9 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
     aciertos_fuera_posicion=0
     secrito=list(codigo_secreto)
     if len (intento) != len(codigo_secreto):
-        return(0,0)
+        aciertos_posicion = 0
+        aciertos_fuera_posicion = 0
+
     else :
         for i in range(len(intento)):
             if intento[i]==codigo_secreto[i]:
