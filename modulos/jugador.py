@@ -97,7 +97,7 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
         exito = False
     else:
         mochila.append(item_limpio)
-        jugador["mochila"] = mochila
+        jugador["inventario"] = mochila
         exito = True
     return exito
 
