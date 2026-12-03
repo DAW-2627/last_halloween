@@ -150,3 +150,39 @@ def tiene_item(jugador: dict, item: str) -> bool:
         existe = True
 
     return existe
+
+'''
+usar_item(jugador: dict, item: str) -> str
+Aplica el beneficio de consumibles y lo retira de la mochila: 
+    "botiquin": +35 Vida.
+    "amuleto": +30 Cordura.
+    "vela_negra": +20 Cordura y +15 Vida.
+    "tonico": +20 Vida y +15 Cordura.
+Si el objeto no está o no es consumible, devuelve un mensaje de error sin consumirlo.   
+'''
+
+def usar_item(jugador: dict, item: str) -> str:
+    item_limpio = item.strip().lower()
+
+    if item_limpio == "botiquin":
+        modificar_vida(jugador, 35)
+        eliminar_item(jugador, item_limpio)
+        mensaje = "Has usado un botiquin y haz obtenido 35 de vida"
+    elif item_limpio == "amuleto":
+        modificar_cordura(jugador, 30)
+        eliminar_item(jugador, item_limpio)
+        mensaje = "Has usado un amuleto y haz obtenido 30 de cordura"
+    elif item_limpio == "vela_negra":
+        modificar_cordura(jugador, 20)
+        modificar_vida(jugador, 15)
+        eliminar_item(jugador, item_limpio)
+        mensaje = "Has usado una vela negra y haz obtenido 20 de cordura y 15 de vida"
+    elif item_limpio == "tonico":
+        modificar_vida(jugador, 20)
+        modificar_cordura(jugador, 15)
+        eliminar_item(jugador, item_limpio)
+        mensaje = "Has usado el tonico y haz obtenido 20 de vida y 15 de cordura"
+    else:
+        mensaje = f"Este item llamdo '{item_limpio}' no es consumible."
+
+    return mensaje
