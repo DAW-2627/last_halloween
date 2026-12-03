@@ -23,6 +23,7 @@ Inicializa el diccionario con turno en 1, reliquias en 0, habitación en "vestib
 '''
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    
     if arquetipo == "ocultista":
         vida_max = 85
         cordura_max = 120
@@ -32,19 +33,23 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         cordura_max = 100
         inventario = ["botiquin", "bisturi"]
     else:
-        arqueotipo = "detective"
+        arquetipo = "detective"
         vida_max = 110
         cordura_max = 90
         inventario = ["linterna", "cuaderno"]
-
-    return {
+    
+    jugador = {
         "nombre": nombre,
-        "arquetipo": arqueotipo,
+        "arquetipo": arquetipo,
         "vida": vida_max,
+        "vida_max": vida_max,
         "cordura": cordura_max,
+        "cordura_max": cordura_max,
         "estado_mental": calcular_estado_mental(cordura_max, vida_max),
         "inventario": inventario,
         "turno": 1,
         "reliquias": 0,
         "habitacion_actual": "vestibulo",
     }
+
+    return jugador
