@@ -45,18 +45,17 @@ def tirar_dados(caras:int=6,cantidad:int=1,valor_forzado:int=None) ->int:
     '''
     import random
     total=0
-    i=0
     if valor_forzado != None:
-        return valor_forzado
-    if  caras < 2 :
-        caras = 2
-    
-    if  cantidad <= 0:
-        return 0 
-    while i < cantidad:
-        num=random.randint(1,caras)
-        total += num
-        i+=1
+        total= valor_forzado
+    elif cantidad >0:
+        if caras < 2 :
+            caras = 2
+
+        i=0
+        while i < cantidad:
+            num=random.randint(1,caras)
+            total += num
+            i+=1
     return total
 def comprobar_probabilidad(porcentaje:int,valor_azar:int=None)-> bool:
    '''
@@ -65,14 +64,17 @@ def comprobar_probabilidad(porcentaje:int,valor_azar:int=None)-> bool:
      entre 1 y 100,despues comparamos el numero aleatorio con  el porcentage
    '''
    import random
+   comprobar=False
    if porcentaje <=0 :
-        return False
-   if porcentaje >= 100:
-        return True
-   if valor_azar == None:
-      valor_azar= random.randint(1,100)
-   if valor_azar <= porcentaje:
-        return True
+        comprobar= False
+   elif porcentaje >= 100:
+        comprobar=True
    else:
-       return False
+        if valor_azar == None:
+            valor_azar= random.randint(1,100)
+        if valor_azar <= porcentaje:
+            comprobar=True
+        else:
+         comprobar= False
+   return comprobar
     
