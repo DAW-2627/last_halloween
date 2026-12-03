@@ -1,6 +1,12 @@
+
+
 import random 
 
+
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
+    """
+    Solicita un numero entero dentro de un rango concreto.
+    """
     seleccion = 0
     while seleccion == 0:
        
@@ -15,7 +21,11 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
         
     return entrada 
 
+
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
+    """
+    Solicita un string asegurnadose que no tenga carácteres no deseados y verifica que pertenezca a la lista.
+    """
 
     while permitir_vacio == False: 
         entrada = str(input(f"{mensaje}: "))
@@ -33,7 +43,10 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
     return entrada
 
 
-def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int: 
+def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+    """
+    Simula el lanzamiento de dados obteniendo la suma de ambos.
+    """
 
     resultado = 0
     
@@ -54,7 +67,11 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
 
     return resultado 
 
+
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool: 
+    """
+    Determina si el evento tiene o no la probabilidad de ocurrir.
+    """
     ocurrencia = False 
     if porcentaje <= 0: 
         ocurrencia = False
