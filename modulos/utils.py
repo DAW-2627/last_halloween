@@ -29,29 +29,32 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
     """ Simula el lanzamiento de dados devolviendo la suma total """ 
+
     if valor_forzado is not None: 
-        return valor_forzado
-    if caras < 2:
-        caras = 2
-    if cantidad <= 0:
-        return 0 
-
-    total = 0
-
-    for i in range(cantidad):
-        total = total + random.randint(1, caras)
-    return total
+        resultado_dados = valor_forzado
+    else:
+        if caras < 2:
+            caras = 2
+        if cantidad <= 0:
+            resultado_dados =  0 
+        else:
+            total = 0
+            for i in range(cantidad):
+                total = total + random.randint(1, caras)
+            resultado_dados = total
+    return resultado_dados
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
     """Determinar si un evento con provabilidad porcentaje(0 a 100) ocurre"""
+    
     if porcentaje <= 0: 
-        return False 
+        resultado = False 
     if porcentaje >= 100:
-        return True
-
-    numero = 0 
-    if valor_azar is not None: 
-        return valor_azar <= porcentaje
-    else: 
-        numero = random.randint(1, 100)
-        return numero <= porcentaje
+        resultado = True
+    else:
+        if valor_azar is not None: 
+            resultado = valor_azar <= porcentaje
+        else: 
+            numero = random.randint(1, 100)
+            resultado = numero <= porcentaje
+    return resultado
