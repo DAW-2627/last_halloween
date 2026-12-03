@@ -72,3 +72,16 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
     return jugador["vida"]
+
+'''
+modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int
+Si cantidad < 0 (pérdida mental): 
+    a. Si tiene_luz es True, la pérdida se reduce a 
+    la mitad entera truncada hacia cero (int(cantidad / 2)).
+    b. Si jugador["turno"] es múltiplo de 3 (la Hora Bruja), la pérdida 
+    se agrava con 4 puntos de daño psíquico adicionales. Acota la cordura 
+    en [0, cordura_max], actualiza estado_mental y devuelve el nuevo valor.
+'''
+
+def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    return "Nueva funcion"
