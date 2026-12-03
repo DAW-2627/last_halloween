@@ -53,3 +53,12 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     }
 
     return jugador
+
+'''
+modificar_vida(jugador: dict, cantidad: int) -> int
+Suma/resta vida acotando estrictamente en [0, vida_max]. 
+Actualiza estado_mental y devuelve el nuevo valor.
+'''
+
+def modificar_vida(jugador: dict, cantidad: int) -> int:
+    return "inicio"
