@@ -38,13 +38,15 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
     Tiene que calcular y devolver el estado mental actual segun su cordura y la vida.
     '''
     if cordura <= 0 or vida <= 0:
-        return "CATATONICO"
+        estado = "CATATONICO"
     elif (cordura < 35) or (cordura < 50 and vida < 30):
-        return "PARANOICO"
+        estado = "PARANOICO"
     elif (cordura < 70) or (vida < 45):
-        return "INQUIETO"
+        estado = "INQUIETO"
     else:
-        return "ESTABLE"
+        estado = "ESTABLE"
+    return estado
+
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
     '''
@@ -73,12 +75,15 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     Tiene que anyadir un item a la mochila si cumple con las condiciones del limite, duplicidad y el contenido.
     '''
     item_limpio = item.strip().lower() # Limpio el item por si tiene espacios o alguna letra mayuscula.
+    mochila = jugador.get("mochila", [])
+
     if not item_limpio:
-        return False
-    if len(jugador["inventario"]) < limite and item_limpio not in jugador["inventario"]:
-        jugador["inventario"].append(item_limpio)
-        return True
-    return False
+        exito = False
+    else:
+        mochila.append(item_limpio)
+        jugador["mochila"] = mochila
+        exito = True
+    return exito
 
 def eliminar_item(jugador: dict, item: str) -> bool:
     '''
@@ -95,7 +100,10 @@ def tiene_item(jugador: dict, item: str) -> bool:
     '''
     Tiene que devuelve True si el item (en minusculas) se encuentra en el inventario.
     '''
-    return item.strip().lower() in jugador["inventario"]
+    item_buscado = item.strip().lower() 
+    mochila = jugador.get("mochila", [])
+    encontrado = item_buscado in mochila
+    return encontrado
 
 def usar_item(jugador: dict, item: str) -> str:
     '''
@@ -114,24 +122,33 @@ def usar_item(jugador: dict, item: str) -> str:
         "tonico": {"vida": 20, "cordura": 15},
     }
 
-    if item_limpio not in beneficios:
-        return f"ERROR: El item '{item}' no es consumible valido."
+    if not tiene_item(jugador, item_limpio):
+        mensaje = f"ERROR: El item '{item}' no esta en la mochila"
+    elif item_limpio not in beneficios:
+        mensaje = f"ERROR: El item '{item}' no es consumible valido."
+    else:
+        aplicar_beneficio = beneficios[item_limpio]
+        if aplicar_beneficio["vida"] > 0:
+            modificar_vida(jugador, aplicar_beneficio["vida"])
+        if aplicar_beneficio["cordura"] > 0:
+            modificar_cordura(jugador, aplicar_beneficio["cordura"])
 
-    aplicar_beneficio = beneficios[item_limpio]
-    if aplicar_beneficio["vida"] > 0:
-        modificar_vida(jugador, aplicar_beneficio["vida"])
-    if aplicar_beneficio["cordura"] > 0:
-        modificar_cordura(jugador, aplicar_beneficio["cordura"])
+        eliminar_item(jugador, item_limpio)
+        mensaje = f"Se ha usado '{item_limpio}'."
+    return mensaje
 
-    eliminar_item(jugador, item_limpio)
-    return f"Se ha usado '{item_limpio}'."
+
 
 def esta_vivo(jugador: dict) -> bool:
     '''
     Tiene que devolver True solo si la vida y la cordura estan estrictamente mayores a 0.
     Tambien si es todo lo contrario, devolvera false.
     '''
-    return jugador["vida"] > 0 and jugador["cordura"] > 0
+    vida = jugador.get("vida", 0)
+    cordura = jugador.get("cordura", 0)
+
+    vivo = (vida > 0) and (cordura > 0)
+    return vivo
 
 def obtener_estado_formateado(jugador: dict) -> str:
     '''
