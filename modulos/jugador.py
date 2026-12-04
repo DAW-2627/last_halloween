@@ -81,4 +81,13 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     if (len(jugador["inventario"]) < limite) and (encontrado == False) and (len(item) > 0):
         jugador["inventario"].append(item)
         resultado = True 
-    return resultado    
+    return resultado  
+
+def eliminar_item(jugador: dict, item: str) -> bool:
+    encontrado = False
+    for i in jugador["inventario"]:
+        if (i == item):
+            encontrado = True
+    if (encontrado == True):
+        jugador["inventario"].remove(item)
+    return encontrado  
