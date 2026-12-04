@@ -1,7 +1,7 @@
 from modulos.utils import leer_entero
 
 
-def escena_vestibulo(personaje: dict) -> str:
+def escena_vestibulo(jugador: dict) -> str:
     """
     Gestiona la escena del vestíbulo.
     """
@@ -15,12 +15,12 @@ def escena_vestibulo(personaje: dict) -> str:
     else:
         destino = "botica"
 
-    personaje["turno"] = personaje["turno"] + 1
+    jugador["turno"] = jugador["turno"] + 1
     return destino
 
 
 
-def escena_biblioteca(personaje: dict) -> str:
+def escena_biblioteca(jugador: dict) -> str:
     """
     Gestiona la escena de la biblioteca.
     """
@@ -30,18 +30,18 @@ def escena_biblioteca(personaje: dict) -> str:
     opcion = leer_entero("1. Coger reliquia e ir a la capilla | 2. Volver al vestíbulo", 1, 2)
 
     if opcion == 1:
-        personaje["reliquias"] = personaje["reliquias"] + 1
+        jugador["reliquias"] = jugador["reliquias"] + 1
         print("Has conseguido una reliquia.")
         destino = "capilla"
     else:
         destino = "vestibulo"
 
-    personaje["turno"] = personaje["turno"] + 1
+    jugador["turno"] = jugador["turno"] + 1
     return destino
 
 
 
-def escena_botica(personaje: dict) -> str:
+def escena_botica(jugador: dict) -> str:
     """
     Gestiona la escena de la botica.
     """
@@ -55,12 +55,12 @@ def escena_botica(personaje: dict) -> str:
     else:
         destino = "vestibulo"
 
-    personaje["turno"] = personaje["turno"] + 1
+    jugador["turno"] = jugador["turno"] + 1
     return destino
 
 
 
-def escena_sotano(personaje: dict) -> str:
+def escena_sotano(jugador: dict) -> str:
     """
     Gestiona la escena del sótano.
     """
@@ -70,18 +70,18 @@ def escena_sotano(personaje: dict) -> str:
     opcion = leer_entero("1. Coger reliquia del suelo y subir al desván | 2. Volver a la botica", 1, 2)
 
     if opcion == 1:
-        personaje["reliquias"] = personaje["reliquias"] + 1
+        jugador["reliquias"] = jugador["reliquias"] + 1
         print("Has conseguido una reliquia.")
         destino = "desvan_ritual"
     else:
         destino = "botica"
 
-    personaje["turno"] = personaje["turno"] + 1
+    jugador["turno"] = jugador["turno"] + 1
     return destino
 
 
 
-def escena_capilla(personaje: dict) -> str:
+def escena_capilla(jugador: dict) -> str:
     """
     Gestiona la escena de la capilla.
     """
@@ -95,12 +95,12 @@ def escena_capilla(personaje: dict) -> str:
     else:
         destino = "biblioteca"
 
-    personaje["turno"] = personaje["turno"] + 1
+    jugador["turno"] = jugador["turno"] + 1
     return destino
 
 
 
-def escena_desvan_ritual(personaje: dict) -> str:
+def escena_desvan_ritual(jugador: dict) -> str:
     """
     Gestiona la escena final del desván ritual.
     """
@@ -116,7 +116,7 @@ def escena_desvan_ritual(personaje: dict) -> str:
     else:
         destino = "vestibulo"
 
-    personaje["turno"] = personaje["turno"] + 1
+    jugador["turno"] = jugador["turno"] + 1
     return destino
 
 

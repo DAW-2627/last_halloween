@@ -6,7 +6,7 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
     es que el primer parametro es el que da el mensaje al usuario, y el minimo y el maximo son las
     opciones a escoger.
     """
-
+    
     while True:
         try:
             entero = int(input(f"{mensaje} ({minimo}-{maximo}): "))
