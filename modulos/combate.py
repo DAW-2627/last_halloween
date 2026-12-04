@@ -71,7 +71,7 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     return dano
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
-
+    """Resuelve un turno de combate según la acción elegida por el jugador y devuelve los resultados."""
     resultado = {
         "huida_exitosa": False,
         "dano_monstruo_recibido": 0,
