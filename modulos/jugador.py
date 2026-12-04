@@ -92,3 +92,11 @@ def eliminar_item(jugador: dict, item: str) -> bool:
     if (encontrado == True):
         jugador["inventario"].remove(item)
     return encontrado  
+
+def tiene_item(jugador: dict, item: str) -> bool:
+    item = item.lower()
+    encontrado = False
+    for i in jugador["inventario"]:
+        if (i == item):
+            encontrado = True
+    return encontrado
