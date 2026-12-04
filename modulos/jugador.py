@@ -71,6 +71,7 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
     return jugador ["cordura"]
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    """Agrega un objeto al inventario del jugador si hay espacio y no está repetido, devolviendo True o False según el resultado."""
     resultado = False
     encontrado = False
     item = item.lower()
