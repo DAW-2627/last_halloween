@@ -1,0 +1,42 @@
+def crear_monstruo(tipo: str) -> dict:
+    if tipo == "espectro":
+        monstruo = {
+    "tipo": "espectro",
+    "vida": 55,
+    "vida_max": 55,
+    "ataque_min": 8,
+    "ataque_max": 16,
+    "debilidad": "vela_negra",
+    "probabilidad_huida": 35
+    }
+    elif tipo == "doctor_plaga":
+        monstruo = {
+    "tipo": "doctor_plaga",
+    "vida": 75,
+    "vida_max": 75,
+    "ataque_min": 12,
+    "ataque_max": 20,
+    "debilidad": "amuleto",
+    "probabilidad_huida": 20
+    }
+    elif tipo == "dama_del_velo":
+        monstruo = {
+    "tipo": "dama_del_velo",
+    "vida": 95,
+    "vida_max": 95,
+    "ataque_min": 15,
+    "ataque_max": 25,
+    "debilidad": "bisturi",
+    "probabilidad_huida": 10
+    }
+    else:
+        monstruo = {
+    "tipo": "cuervo_sombrio",
+    "vida": 40,
+    "vida_max": 40,
+    "ataque_min": 6,
+    "ataque_max": 12,
+    "debilidad": "linterna",
+    "probabilidad_huida": 50
+    }
+    return monstruo
