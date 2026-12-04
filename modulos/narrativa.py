@@ -1,5 +1,6 @@
 from . import utils
 from . import puzles
+from . import combate
 def escena_vestibulo(jugador:dict)-> str:
   """Escena del vestibulo."""
   print("----VESTÍBULO---")
@@ -29,11 +30,11 @@ def escena_biblioteca(jugador:dict):
     print("Respuesta incorrecta")
     print("Tienes que abondonar la bibliotica ante que te matan")
     jugador["cordura"] -=2
-
   print("1.Ir a la botica")
   print("2.Ir a la sotano")
   print("3.Return a la vestibulo")
-  opciones = utils.leer_entero("Elige el numero donde quieres ir [1.2. 3]:",1,3)
+  opciones = utils.leer_entero("Elige el numero donde quieres ir [1.2.3]:",1,3)
+
   jugador["turno"] +=1
   if opciones==1:
     destino= "botica"
@@ -94,7 +95,7 @@ def escena_sotano(jugador:dict):
   print("la puerta tiene un teclado para introducir un codigo secrito")
   print("Ariba de la puerta hay una frase:")
   print("'El año en que la mension guardo su secreto'")
-  codigo= utils.leer_entero("Introduce el codigo secrito:")
+  codigo= utils.leer_texto("Introduce el codigo secrito:")
   codigo_secreto="1924"
   aciertos_posicion, aciertos_fuera_posicion = puzles.evaluar_codigo_caja_fuerte(codigo, codigo_secreto)
   if aciertos_posicion == len(codigo_secreto):
@@ -124,7 +125,94 @@ def escena_sotano(jugador:dict):
       destino = "botica"
 
     return destino
+def escena_capilla(jugador:dict):
+  """Escena de la capilla"""
+  print("---CAPILLA---")
+  print("Entras a un capilla antigua")
+  print("Hay muchas velas apagadas")
+  print("De repente , escuchas un ruido detras del altar")
+  print("Un cuervo sombrio aparece para proteger la capilla!")
+  monstruo = combate.crear_monstruo("cuervo_sombrio")
+  while jugador["vida"] > 0 and monstruo["vida"]:
+    print("que quieres hacer?:")
+    print("1.Atacar")
+    print("2.Calmarse")
+    print("3.Huir")
 
+    opcion= utils.leer_entero("Elige una acción: ", 1, 3)
+    if opcion == 1:
+      accion = "atacar"
+    elif opcion == 2:
+      accion = "calmarse"
+    else:
+        accion = "huir"
+
+    combate.resolver_turno_combate(jugador,monstruo, accion)
+
+    if jugador["vida"] <= 0:
+      print("Te ha matado")
+      return "fin"
+
+    elif monstruo["vida"] <= 0:
+      print("Has conseguido matar el monstruo")
+      
+
+    else:
+        print("Has conseguido escapar de la capilla.")
+
+    print("¿A dónde quieres ir?")
+    print("1. Ir al desván del ritual")
+    print ("2. volver a sotano")
+
+    opcion = utils.leer_entero("Elige una opción: ", 1, 2)
+
+    jugador["turno"] += 1
+
+    if  opcion ==1:
+      destino = "desvan_ritual"
+    else:
+      destino = "sotano"
+    
+    return destino
+def escena_desvan_ritual(jugador: dict):
+    """Escena final del desvan"""
+
+    print("--- DESVAN DEL RITUAL ---")
+    print("Entras en un desvan ritual.")
+    print("La puerta se cierra detras de ti.")
+    print("De repente, escuchas una voz misteriosa")
+
+    print("VOZ: Has llegado hasta aqui, pero debes tomar una decision.")
+    print("VOZ: recuperar tu libertad apartir de abandonar este mansion ")
+    print("VOZ: O aceptar el pacto y quedas aqui para siempre")
+
+    print("¿Que quieres hacer?")
+    print("1. Escapar de la mansion")
+    print("2. Aceptar el pacto oscuro")
+
+    opcion = utils.leer_entero("Elige una opcion: ", 1, 2)
+
+    if opcion == 1:
+        escapo_con_exito = True
+        pacto_aceptado = False
+        print("Has eligedo tu libertad")
+
+    else:
+        escapo_con_exito = False
+        pacto_aceptado = True
+        print("Has accptado el pacto")
+        print("la voz ha riedo de ti y la mension queda en silencio")
+
+    codigo_final, descripcion = determinar_final(
+        jugador, escapo_con_exito, pacto_aceptado
+    )
+
+    print("--- FINAL DE LA AVENTURA ---")
+    print(codigo_final)
+    print(descripcion)
+
+    return "fin"
+  
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
  '''
  Comprobar como se termina la partida,tener en cuenta la vida.cordura,las reliquias y si el jugador 
