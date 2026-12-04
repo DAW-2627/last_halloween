@@ -61,6 +61,7 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
     return dano_total, es_critico
 
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    """Calcula el daño aleatorio del monstruo o utiliza el valor manual recibido."""
     if dado_manual != None:
         dano = dado_manual
     else:
