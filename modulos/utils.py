@@ -1,4 +1,5 @@
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
+    """Pide un número entero mediante un mensaje, comprueba que esté dentro de los límites permitidos y devuelve el número válido."""
     while True:
         numero_ingresado = input(f" {mensaje} , {minimo}  y {maximo} ")
         try: 
