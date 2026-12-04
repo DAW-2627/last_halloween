@@ -1,7 +1,7 @@
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     """
-    Esta funcion sirve para calcular la hora del reloj, pero con los matices de que son las horas del 1 al 12,
-    y no hay 0.
+    Esta funcion sirve para calcular la hora del reloj, pero con los matices de que son las horas del 1 al 12
+    (no hay 0).
     """
     return ((hora_actual - 1 + horas_a_sumar) % 12) + 1
 
@@ -9,6 +9,12 @@ def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
 
 
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
+    """
+    Esta funcion sirve para comprobar si un string introducido por el jugador y
+    el string del codigo secreto coinciden. Devuelve una tupla donde se dice si
+    se ha acertado en la misma posicion exacta o si se han acertado digitos en
+    otra posicion.
+    """
     
     resultado = (0, 0)
     
@@ -40,6 +46,10 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    """
+    Esta funcion simplemente compara dos enteros y calcula cuanta distancia numerica
+    hay entre ellos, devolviendo un string segun su cercanía o lejanía.
+    """
     
     diferencia = abs(codigo_secreto - intento)
     resultado = ""
@@ -62,6 +72,11 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
 
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    """
+    Esta funcion comprueba si un string introducido por el jugador coincide
+    con el string de la solucion, limpiandolos antes en minusculas y quitando 
+    posibles espacios.
+    """
     
     intento_limpio = intento.strip().lower()
     solucion_limpia = solucion.strip().lower()
@@ -78,6 +93,10 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
 
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    """
+    Esta funcion comprueba si la opcion elegida por el jugador esta lentro de la lista
+    de opciones seguras. Devuelve un booleano para confirmar si esta o no.
+    """
     
     opcion_elegida_limpia = opcion_elegida.strip().lower()
     resultado = False
