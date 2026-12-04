@@ -42,12 +42,12 @@ def escena_vestibulo(jugador: dict) -> str:
             jugador["reliquias"] = jugador.get("reliquias", 0) + 1
         else:
             print("El reloj no esta de acuerdo contigo..")
-        estancia = "biblioteca"
+        estancia_siguiente = "biblioteca"
     elif opcion == 2:
-        estancia = "biblioteca"
+        estancia_siguiente = "biblioteca"
     else:
-        estancia = "sotano"
-    return estancia
+        estancia_siguiente = "sotano"
+    return estancia_siguiente
 
 def escena_biblioteca(jugador: dict) -> str:
     '''
@@ -57,10 +57,38 @@ def escena_biblioteca(jugador: dict) -> str:
     - Podria hacer que al descifrarlo el jugador pueda descubrioir la debilidad especifica de los enemigos que tenga.
     - Obtiene una reliquia.
     '''
-    
+    print("---- Biblioteca ----")
+    print("Estas rodeado de estanterias llenas de polvos con libros demasiado antiguos en la oscuridad..")
+    print("Ves un atril con un libro abierto y una luz brillante..")
+    print("Lees un poco y te das cuenta que es un anagrama.. de Raven!")
+    print("------------------")
+    print("[1] Intentar descifrar el anagrama.")
+    print("[2] Pasar del libro y mirar por las estanterias.")
+    print("[3] Avanzar a la botica.")
+
+    opcion = utils.leer_entero("Elige tu opcion", 1, 3)
     jugador["turno"] = jugador.get("turno", 1) + 1
-    estancia = "botica"
-    return estancia
+    estancia_siguiente = "botica"
+
+    if opcion == 1:
+        palabra = input("Introduce la plabra clave descifrada: ").strip()
+        solucion_correcta = "raven"
+        correcto = puzles.verificar_palabra_clave(palabra, solucion_correcta)
+
+        if correcto:
+            print("Has descifrado El Grimorio de Raven!")
+            print("Conseguiste una reliquia!")
+            jugador["reliquias"] = jugador.get("reliquias", 0) + 1
+        else:
+            print("El anagrama no es correcto...se te va a acabar el tiempo..")
+        estancia_siguiente = "botica"
+    elif opcion == 2:
+        print("Te pones a busacr entre estanterias y libros.. y nada..")
+        estancia_siguiente = "botica"
+    else:
+        estancia_siguiente = "botica"
+
+    return estancia_siguiente
 
 def escena_botica(jugador: dict) -> str:
     '''
