@@ -47,3 +47,17 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
             total = total + numero
             contador = contador + 1
     return total
+
+def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+    if (porcentaje <= 0):
+        resultado = False
+    elif (porcentaje >= 100):
+        resultado = True
+    else:
+        if (valor_azar == None):
+            valor_azar = random.randint(1,100)
+        if (valor_azar <= porcentaje):
+            resultado = True
+        else:
+            resultado = False
+    return resultado
