@@ -141,6 +141,7 @@ def esta_vivo(jugador: dict) -> bool:
     return vivo
 
 def obtener_estado_formateado(jugador: dict) -> str:
+    """Obtiene los datos del jugador, calcula su estado mental actual y devuelve toda la información en un texto ordenado."""
     nombre = jugador["nombre"]
     arquetipo = jugador["arquetipo"]
     vida = jugador["vida"]
@@ -156,5 +157,4 @@ def obtener_estado_formateado(jugador: dict) -> str:
     estado += f"Cordura: {cordura}/{cordura_max}\n"
     estado += f"Estado mental: {estado_mental.upper()}\n"
     estado += f"Inventario: {inventario}"
-
     return estado
