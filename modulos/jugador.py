@@ -52,3 +52,19 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
     jugador["vida"] = vida_actual
     jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"] , vida_actual)    
     return vida_actual
+
+def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    if (cantidad < 0 ):
+        if (tiene_luz == True):
+            cantidad = cantidad / 2 
+            cantidad = int (cantidad)
+        if (jugador ["turno"] % 3 == 0 ):
+            cantidad = cantidad - 4
+    jugador ["cordura"] = (jugador ["cordura"]) + cantidad 
+    if (jugador ["cordura"] < 0 ):
+        jugador ["cordura"] = 0
+    elif(jugador ["cordura"] > jugador ["cordura_max"]):
+        jugador ["cordura"] = jugador ["cordura_max"]
+    
+    jugador ["estado_mental"] = calcular_estado_mental(jugador ["cordura"], jugador ["vida"])
+    return jugador ["cordura"]
