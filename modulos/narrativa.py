@@ -1,3 +1,38 @@
+def avanzar_habitaciones(jugador: dict, destino:str) -> str:
+    habitacion_actual = jugador["habitacion_actual"]
+    nueva_ubicacion = habitacion_actual
+
+    if habitacion_actual == "vestibulo" and destino in ["biblioteca","botica"]:
+        nueva_ubicacion = destino
+        jugador["habitacion_actual"] = nueva_ubicacion
+        jugador["turno"] += 1
+    
+    elif habitacion_actual == "biblioteca" and destino in ["vestibulo","sotano"]:
+        nueva_ubicacion = destino
+        jugador["habitacion_actual"] = nueva_ubicacion
+        jugador["turno"] += 1
+   
+    elif habitacion_actual == "botica" and destino in ["vestibulo","capilla"]:
+        nueva_ubicacion = destino
+        jugador["habitacion_actual"] = nueva_ubicacion
+        jugador["turno"] += 1
+   
+    elif habitacion_actual == "sotano" and destino in ["biblioteca","desvan_ritual"]:
+        nueva_ubicacion = destino
+        jugador["habitacion_actual"] = nueva_ubicacion
+        jugador["turno"] += 1
+  
+    elif habitacion_actual == "capilla" and destino in ["botica","desvan_ritual"]:
+        nueva_ubicacion = destino
+        jugador["habitacion_actual"] = nueva_ubicacion
+        jugador["turno"] += 1
+    elif habitacion_actual == "desvan_ritual" and destino in ["sotano","capilla"]:
+        nueva_ubicacion = destino
+        jugador["habitacion_actual"] = nueva_ubicacion
+        jugador["turno"] += 1
+      
+    return nueva_ubicacion
+
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
     codigo = ""
     texto = ""
@@ -11,7 +46,7 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     elif jugador["vida"] <= 0:
         codigo = "pacto_sombrio"
         texto = "Has hecho un pacto oscuro buuuu "   
-    elif escapo_con_exito and jugador["reliquias"] >= 2 :
+    elif escapo_con_exito and jugador["reliquias"] >= 2:
         if jugador["vida"] >= 50 and jugador["cordura"] >=50:
             codigo = "victoria_agonica"
             texto = "Escapas con una reliquia, peero estás muy debilucho." 
@@ -24,3 +59,40 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
         texto = "¡HASTA LA PRÓXIMA!"   
     
     return (codigo, texto)
+
+"""Para cuando llamemos al main se muestren las preguntas y vaya recogiendo los valores para ejecutar la fincion de recorre_habitaciones"""
+
+def escena_vestibulo(jugador):   
+    print("Estás en el vestíbulo. Puedes ir a la biblioteca o a la botica.")
+    destino = input("Donde quieres ir? [biblioteca,botica] ")
+    return avanzar_habitaciones(jugador, destino)
+
+def escena_biblioteca(jugador):
+
+    print("Estás en la biblioteca.")
+    destino = input("Donde quieres ir? [vestibulo,sotano]")
+    return avanzar_habitaciones(jugador, destino)
+
+def escena_botica(jugador):
+
+    print("Estás en la botica.")
+    destino = input("Donde quieres ir? [vestibulo,capilla]")
+    return avanzar_habitaciones(jugador, destino)
+
+def escena_sotano(jugador):
+
+    print("Estás en el sótano.")
+    destino = input("Donde quieres ir? [biblioteca,desvan_ritual]")
+    return avanzar_habitaciones(jugador, destino)
+
+def escena_capilla(jugador):
+
+    print("Estás en la capilla.")
+    destino = input("Donde quieres ir? [botica,desvan_ritual]")
+    return avanzar_habitaciones(jugador, destino)
+
+def escena_desvan_ritual(jugador):
+
+    print("Estás en el desván ritual.")
+    destino = input("Donde quieres ir? [sotano,capilla]")
+    return avanzar_habitaciones(jugador, destino)
