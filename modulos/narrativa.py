@@ -2,7 +2,9 @@ from modulos.utils import leer_entero
 
 
 def escena_vestibulo(personaje: dict) -> str:
-    """Gestiona la escena del vestíbulo."""
+    """
+    Gestiona la escena del vestíbulo.
+    """
 
     destino = "biblioteca"
     print("\nEstás en el vestíbulo de la mansión.")
@@ -19,7 +21,9 @@ def escena_vestibulo(personaje: dict) -> str:
 
 
 def escena_biblioteca(personaje: dict) -> str:
-    """Gestiona la escena de la biblioteca."""
+    """
+    Gestiona la escena de la biblioteca.
+    """
 
     destino = "capilla"
     print("\nEstás en la biblioteca.")
@@ -38,7 +42,10 @@ def escena_biblioteca(personaje: dict) -> str:
 
 
 def escena_botica(personaje: dict) -> str:
-    """Gestiona la escena de la botica."""
+    """
+    Gestiona la escena de la botica.
+    """
+
     destino = "sotano"
     print("\nEstás en la botica.")
     opcion = leer_entero("1. Bajar al sótano | 2. Volver al vestíbulo", 1, 2)
@@ -54,7 +61,10 @@ def escena_botica(personaje: dict) -> str:
 
 
 def escena_sotano(personaje: dict) -> str:
-    """Gestiona la escena del sótano."""
+    """
+    Gestiona la escena del sótano.
+    """
+
     destino = "desvan_ritual"
     print("\nEstás en el sótano.")
     opcion = leer_entero("1. Coger reliquia del suelo y subir al desván | 2. Volver a la botica", 1, 2)
@@ -72,7 +82,10 @@ def escena_sotano(personaje: dict) -> str:
 
 
 def escena_capilla(personaje: dict) -> str:
-    """Gestiona la escena de la capilla."""
+    """
+    Gestiona la escena de la capilla.
+    """
+
     destino = "desvan_ritual"
     print("\nEstás en la capilla.")
     opcion = leer_entero("1. Subir al desván | 2. Volver a la biblioteca", 1, 2)
@@ -88,7 +101,10 @@ def escena_capilla(personaje: dict) -> str:
 
 
 def escena_desvan_ritual(personaje: dict) -> str:
-    """Gestiona la escena final del desván ritual."""
+    """
+    Gestiona la escena final del desván ritual.
+    """
+    
     destino = "victoria"
     print("\nEstás en el desván del ritual. Tienes la salida delante.")
     opcion = leer_entero("1. Escapar de la mansión | 2. Aceptar el pacto oscuro | 3. Volver al vestíbulo", 1, 3)

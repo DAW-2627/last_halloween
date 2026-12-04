@@ -1,6 +1,12 @@
 import random
 
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
+    """
+    Esta función hace una accion basica de leer un numero entero. Se usa en la narrativa, y la gracia
+    es que el primer parametro es el que da el mensaje al usuario, y el minimo y el maximo son las
+    opciones a escoger.
+    """
+
     while True:
         try:
             entero = int(input(f"{mensaje} ({minimo}-{maximo}): "))
@@ -15,6 +21,7 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
 
 
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
+    "Similar a la anterior, esta funcion se usa para leer el texto introducido por el usuario."
     while True:
         texto = input(mensaje).strip().lower()
 
@@ -29,6 +36,10 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
 
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+    """
+    Esta funcion se usa para simular el azar de varios dados, dejando a elegir el nnumero de caras y
+    la cantidad de dados. Ademas se hace la suma de caras al final.
+    """
 
     resultado = 0
 
@@ -51,6 +62,9 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
 
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+    """
+    Esta funcion se usa para comprobar probabilidades, tanto con un valor fijo, como con azar real.
+    """
 
     resultado = False
     if porcentaje <= 0:

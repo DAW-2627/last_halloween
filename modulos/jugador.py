@@ -1,4 +1,8 @@
 def calcular_estado_mental(cordura: int, vida: int) -> str:
+    """
+    Esta funcion lo que hace es actualizar el estado mental del jugador, teniendo
+    en cuenta la vida y la cordura que tiene en un momento indicado.
+    """
 
     resultado = ""
     
@@ -15,6 +19,11 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    """
+    Esta funcion es esencial, y se usa para crear el diccionario con la ficha
+    de las estadisticas del jugador. Esta esta pensada para almacenar los datos, no
+    para mostrarlos de forma estetica al jugador.
+    """
     
     arquetipo_limpio = arquetipo.strip().lower()
     if arquetipo_limpio == "detective":
@@ -55,6 +64,10 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
 
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
+    """
+    Esta funcion se usa para modificar la vida del jugador. Se llama cuando
+    El jugador pierde vida contra un monstruo, o cuando se cura usando items.
+    """
     vida_final = jugador["vida"] + cantidad
     if vida_final < 0:
         vida_final = 0
@@ -69,6 +82,11 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
 
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    """
+    Esta funcion se usa para hacer cambios en la cordura del jugador, teniendo en cuenta
+    que hay situaciones con cambios variables como tener tener luz o estar en la hora bruja.
+    """
+
     if cantidad < 0:
         if tiene_luz == True:
             cantidad = int(cantidad/2)
@@ -89,6 +107,10 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
 
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    """
+    Esta funcion lo unico que hace es añadir un item al inventario comprobando antes
+    si hay espacio en el inventario y el item no esta ya en el inventario.
+    """
 
     resultado = False
     item_limpio = item.strip().lower()
@@ -105,6 +127,10 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
 
 
 def eliminar_item(jugador: dict, item: str) -> bool:
+    """
+    Esta funcion actua dentro de "usar_item" y lo que hace es eliminar
+    el item del inventario si ha sido consumido.
+    """
 
     resultado = False
     item_limpio = item.strip().lower()
@@ -120,6 +146,10 @@ def eliminar_item(jugador: dict, item: str) -> bool:
 
 
 def tiene_item(jugador: dict, item: str) -> bool:
+    """
+    Esta funcion tambien actua dentro de la funcion "usar_item" y sirve para comprobar
+    si el jugador dispone del item que quiere consumir.
+    """
     
     resultado = False
     item_limpio = item.strip().lower()
@@ -134,6 +164,11 @@ def tiene_item(jugador: dict, item: str) -> bool:
 
 
 def usar_item(jugador: dict, item: str) -> str:
+    """
+    Esta funcion lo que hace es aplicar diferentes modificaciones segun el item consumido.
+    Cuando el jugador elige una accion, puede usar un item, y debe ser
+    consumible (estar en esta funcion necesariamente).
+    """
 
     resultado = ""
     item_limpio = item.strip().lower()
@@ -169,6 +204,10 @@ def usar_item(jugador: dict, item: str) -> str:
 
 
 def esta_vivo(jugador: dict) -> bool:
+    """
+    Lo unico que hace esta funcion es comprobar si el jugador
+    tiene simultaneamente al menos 1 punto de vida y 1 punto de cordura.
+    """
 
     resultado = False
 
@@ -182,6 +221,14 @@ def esta_vivo(jugador: dict) -> bool:
 
 
 def obtener_estado_formateado(jugador: dict) -> str:
+    """
+    Esta función devuelve un texto con el estado del jugador
+    pensado justamente para el usuario, dejandolo limpio y estetico. Antes de devolver el texto
+    recalculamos el estado mental porque depende de vida y cordura y no se
+    actualiza automaticamente.
+    """
+
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
     return (
     f'Nombre: {jugador["nombre"]} ({jugador["arquetipo"]})\n'
     f'Vida: {jugador["vida"]}/{jugador["vida_max"]} | Cordura: {jugador["cordura"]}/{jugador["cordura_max"]}\n'

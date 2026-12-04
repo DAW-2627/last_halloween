@@ -1,4 +1,8 @@
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
+    """
+    Esta funcion sirve para calcular la hora del reloj, pero con los matices de que son las horas del 1 al 12,
+    y no hay 0.
+    """
     return ((hora_actual - 1 + horas_a_sumar) % 12) + 1
 
 
@@ -39,7 +43,7 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
     
     diferencia = abs(codigo_secreto - intento)
     resultado = ""
-    
+
     if codigo_secreto == intento:
         resultado = "EXACTO"
     elif diferencia <= 15:
@@ -61,7 +65,7 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     
     intento_limpio = intento.strip().lower()
     solucion_limpia = solucion.strip().lower()
-    resultado = ""
+    resultado = False
 
     if intento_limpio == solucion_limpia:
         resultado = True
@@ -76,7 +80,7 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
     
     opcion_elegida_limpia = opcion_elegida.strip().lower()
-    resultado = ""
+    resultado = False
 
     if opcion_elegida_limpia in opciones_seguras:
         resultado = True
