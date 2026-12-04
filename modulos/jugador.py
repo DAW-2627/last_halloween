@@ -69,3 +69,15 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
     
     jugador ["estado_mental"] = calcular_estado_mental(jugador ["cordura"], jugador ["vida"])
     return jugador ["cordura"]
+
+def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    resultado = False
+    encontrado = False
+    item = item.lower()
+    for i in jugador["inventario"]:
+        if (i == item):
+            encontrado = True
+    if (len(jugador["inventario"]) < limite) and (encontrado == False) and (len(item) > 0):
+        jugador["inventario"].append(item)
+        resultado = True 
+    return resultado    
