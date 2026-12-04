@@ -1,7 +1,16 @@
 
-jugador = {"nombre": "", "arquetipo": "", "vida": 0, "vida_max": 0,
-     "cordura": 0, "cordura_max": 0, "estado_mental": "", "inventario": [], "turno": 0,
-      "reliquias": 0, "habitacion_actual": ""}
+jugador = {"nombre": "",
+            "arquetipo": "", 
+            "vida": 0, 
+            "vida_max": 0,
+            "cordura": 0, 
+            "cordura_max": 0,
+            "estado_mental": "", 
+            "inventario": [], 
+            "turno": 0, 
+            "reliquias": 0, 
+            "habitacion_actual": ""
+            }
 
 arquetipos = {
     "detective": {"vida_max": 110, "cordura_max": 90, "inventario": ["linterna", "cuaderno"]},
@@ -106,4 +115,64 @@ def eliminar_item(jugador: dict, item: str) -> bool:
     else :
         return False 
 
+def tiene_item(jugador: dict, item: str) -> bool:
+    '''
+    Esta funcion limpia el texto recibido y comprueba que este en el diccionario'''
+    clean_item = item.lower().strip()
+    return clean_item in jugador ["inventario"]
 
+consumibles = {
+    "botiquin":35,
+    "amuleto":30,
+    "vela_negra": (20, 15),
+    "tonico": (15, 20) 
+}
+
+def usar_item(jugador: dict, item: str) -> str:
+    clean_item = item.lower().strip()
+    if clean_item in jugador["inventario"]:
+        if clean_item not in consumibles:
+            return f"El item {clean_item} no se puede consumir" 
+    else:
+        return f"El item {clean_item} no se encuentra en tu inventario" 
+    efecto = consumibles[clean_item]
+    if isinstance(efecto, tuple):
+        vida, cordura = efecto
+        modificar_vida(jugador, vida)
+        modificar_cordura(jugador, cordura)
+    elif clean_item == "amuleto":
+        modificar_cordura(jugador, efecto)
+    else:
+        modificar_vida(jugador, efecto)
+
+    eliminar_item(jugador, clean_item)
+    return f"Has usado {clean_item}"
+
+def esta_vivo(jugador: dict) -> bool:
+
+    vida = jugador ["vida"]
+    cordura = jugador ["cordura"]
+
+    if vida > 0 and cordura > 0:
+        return True 
+    else:
+        return False 
+
+
+def obtener_estado_formateado(jugador: dict) -> str:
+    nombre = jugador["nombre"]
+    estado = jugador["estado_mental"]
+    inventario = jugador["inventario"]
+
+    panel = f"""
+    ================================
+       ESTADO DEL JUGADOR
+    ================================
+    Nombre: {nombre}
+    Estado mental: {estado}
+    
+    Objetos:
+    {", ".join(inventario) if inventario else "Mochila vacía"}
+    ================================
+    """
+    return panel
