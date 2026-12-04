@@ -31,6 +31,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     return jugador
 
 def calcular_estado_mental(cordura: int, vida: int) -> str:
+    """Comprueba los niveles de vida y cordura del jugador y devuelve su estado mental actual."""
     if (cordura <= 0) or (vida <= 0 ):
         estado_mental = "CATATONICO"
     elif (cordura < 35) or ((cordura < 50) and (vida < 30)):
