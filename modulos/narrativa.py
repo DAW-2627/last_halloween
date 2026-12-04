@@ -95,3 +95,33 @@ def escena_biblioteca(jugador: dict) -> str:
     jugador["turno"] += 1
 
     return siguiente
+
+def escena_botica(jugador: dict) -> str:
+    """Permite recoger un tónico y elegir la siguiente habitación."""
+
+    print("\nHas entrado en la botica.")
+
+    if jugador.get("tonico_recogido", False) == False:
+        print("Encuentras un tónico sobre una mesa.")
+
+        if mod_jugador.agregar_item(jugador, "tonico"):
+            print("Has guardado el tónico en tu inventario.")
+            jugador["tonico_recogido"] = True
+        else:
+            print("No puedes guardar el tónico.")
+    else:
+        print("Ya has recogido el tónico de esta habitación.")
+
+    print("1. Volver al vestíbulo")
+    print("2. Ir a la capilla")
+
+    opcion = utils.leer_entero("Elige una opción: ", 1, 2)
+
+    if opcion == 1:
+        siguiente = "vestibulo"
+    else:
+        siguiente = "capilla"
+
+    jugador["turno"] += 1
+
+    return siguiente
