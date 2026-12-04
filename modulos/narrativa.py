@@ -1,4 +1,5 @@
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
+    """Determina el final de la historia segun el estado del jugador y las decisiones tomadas."""
     vida = jugador["vida"]
     cordura = jugador["cordura"]
     reliquias = jugador["reliquias"]
