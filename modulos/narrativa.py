@@ -12,31 +12,77 @@ estancias = [
 ]
 
 def escena_vestibulo(jugador: dict) -> str:
+    '''
+    Tiene que hacer la escena de la entrada principal.
+    Aqui es donde estara el reloj del pendulo.
+    calcular_hora_relog
+
+    Logros q se conseguien aqui:
+    - Cruzar el Umbral
+    - Tiempo prestado
+    - Cordura intacta (Este logro sera mientra avanza los turnos puede perderlo.)
+    '''
     jugador["turno"] = jugador.get("turno", 1) + 1
     estancia = "biblioteca"
     return estancia
 
 def escena_biblioteca(jugador: dict) -> str:
+    '''
+    Tiene que hacer la escena de como una sala de investigacion y pistas.
+    Aqui presentara el acertijo del anagrama para el logro Grimorio de Raven.
+    verificar_palabra_clave
+    - Podria hacer que al descifrarlo el jugador pueda descubrioir la debilidad especifica de los enemigos que tenga.
+    - Obtiene una reliquia.
+    '''
     jugador["turno"] = jugador.get("turno", 1) + 1
     estancia = "botica"
     return estancia
 
 def escena_botica(jugador: dict) -> str:
+    '''
+    Tiene que hacer la escena de como una sala de recursos y curacion.
+    Aqui le dara la opcion al usuario de poder conseguir el "tonico": pero mediante un puzle.
+    evaluar_codigo_caja_fuerte
+    Si lo llega a lograr el jugador consigue:
+    - El tonico en su mochila/inventario.
+    - Activa el logro de Esencia Vital.
+    - Si falla no le da nada, pero puede que le baje la cordura o la vida.
+    '''
     jugador["turno"] = jugador.get("turno", 1) + 1
     estancia = "sotano"
     return estancia
 
 def escena_sotano(jugador: dict) -> str:
+    '''
+    Tiene que hacer la escena de como una zona de peligro y trampa.
+    El jugador se encuentra en la trampa de de calderas pero puede elejior si frenarla.
+    desactivar_mecanismo
+    Lo que logra:
+    Logro de pulso de cirujano.
+    '''
     jugador["turno"] = jugador.get("turno", 1) + 1
     estancia = "capilla"
     return estancia
 
 def escena_capilla(jugador: dict) -> str:
+    '''
+    Tiene que hacer la escena de como enfretammiento y tentacion.
+    Abra un combate con el montruo, si el jugador usa el objeto que es para la debilidad de el oponente:
+    - Ganara el logro de debilidad arcano.
+    Despues del combate, lo que son las sombras le ofreceran al jugador un trato.
+    - Si acepta Ganara el logro de suervo de la niebla.
+    (combate + pacto)
+    '''
     jugador["turno"] = jugador.get("turno", 1) + 1
     estancia = "desvan_ritual"
     return estancia
 
 def escena_desvan_ritual(jugador: dict) -> str:
+    '''
+    Tiene que hacer la escena del climax final.
+    Aqui comprovara cuantas reliquias para activar el logro de reliquias del cuervo y poder sellar el ritual.
+    evaluar_proximidad_ritual
+    '''
     jugador["turno"] = jugador.get("turno", 1) + 1
     estancia = "vestibulo"
     return estancia
