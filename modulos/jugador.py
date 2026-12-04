@@ -179,7 +179,7 @@ def obtener_estado_formateado(jugador: dict) -> str:
         f"vida: {jugador['vida']} | {jugador['vida_max']}\n"
         f"cordura: {jugador['cordura']} | {jugador['cordura_max']}\n"
         f"lugar: {jugador['habitacion_actual']}\n"
-        f"mochila: {jugador['inventario']}"
+        f"mochila: {jugador['inventario']}\n"
         "====================================\n"
     )
     return panel
