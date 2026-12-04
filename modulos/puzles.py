@@ -63,6 +63,7 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     return resultado
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    """Comprueba si la opción elegida está dentro de la lista de opciones seguras ignorando las mayúsculas."""
     resultado = False
     indice = 0
     opcion_elegida = opcion_elegida.lower()
