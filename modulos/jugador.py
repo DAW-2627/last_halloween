@@ -54,6 +54,7 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
     return vida_actual
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    """Aumenta o disminuye la cordura del jugador teniendo en cuenta la luz, el turno y sus límites, actualiza su estado mental y devuelve la cordura actual."""
     if (cantidad < 0 ):
         if (tiene_luz == True):
             cantidad = cantidad / 2 
