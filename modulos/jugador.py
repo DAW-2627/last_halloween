@@ -133,6 +133,7 @@ def usar_item(jugador: dict, item: str) -> str:
     return mensaje
 
 def esta_vivo(jugador: dict) -> bool:
+    """Comprueba la vida y la cordura del jugador y devuelve True si sigue vivo o False en caso contrario."""
     if jugador["vida"] <= 0 or jugador["cordura"] <= 0:
         vivo = False
     else:
