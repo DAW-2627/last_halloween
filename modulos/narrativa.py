@@ -2,6 +2,7 @@ from . import utils
 from . import puzles
 def escena_vestibulo(jugador:dict)-> str:
   """Escena del vestibulo."""
+  print("----VESTÍBULO---")
   print("1.Ir a la bibliotica")
   print("2. Ir a la botica")
   opciones = utils.leer_entero("Elige el numero donde quieres ir:",1,2)
@@ -12,6 +13,23 @@ def escena_vestibulo(jugador:dict)-> str:
     return "botica"
 def escena_biblioteca(jugador:dict):
   """Escena del biblioteca"""
+  print("----BIBLIOTECA----")
+  print("Estas en un biblioteca antigua")
+  print("Hay libros en todos lados ")
+  print("Encuentras una caja cerrada con un acrtijo") 
+  print("Tienes que resolver ese acertijo")
+  print("¿Que tiene agujas,pero no cose?")
+  respuesta= input("tu respuesta:").lower().strip()
+  if respuesta == "reloj":
+    print("Correcto")
+    print("la caja se abre")
+    print("hay un llave dentro")
+    jugador["inventario"].append("llave")
+  else:
+    print("Respuesta incorrecta")
+    print("Tienes que abondonar la bibliotica ante que te matan")
+    jugador["cordura"] -=2
+
   print("1.Ir a la botica")
   print("2.Ir a la sotano")
   print("3.Return a la vestibulo")
@@ -23,6 +41,50 @@ def escena_biblioteca(jugador:dict):
     destino= "sotano"
   else:
     destino= "vestibulo"
+  return destino
+def escena_botica(jugador:dict):
+  """Escena de la botica"""
+  print("---BOTICA---")
+  print("AHORA ESTAS EN UNA BoTICA ANTIGUA")
+  print("Encema de la mesa hay una nota")
+  print("Hay un armario cerrado")
+  print("Hay un cuaderno y varios cajones")
+  print("¿Que quieres hacer?")
+  print("1.Leer la nota")
+  print("2.Abrir el armario")
+  print("3.Buscar en los cajones")
+  opcione=utils.leer_entero("Elige una accion:",1,3)
+  if opcione==1:
+    print("la nota dice:")
+    print("Ellos de ven pero tu no ,tienes que cuedarte")
+  elif opcione==2:
+    if "llave" in jugador["inventario"]:
+      print("El armario se abre y dento hay un documento antiguo")
+      jugador["inventario"].append("documento")
+    else:
+      print("el armario estáa cerrado")
+      print("Necesitas la llave que esta en la caja en la biblioteca para abrirlo")
+  else:
+    print("Buscas entre los cajones")
+    print("Encuentras un foto antigua de la mansión en 1924")
+    print("Detras de este foto hay una letra que dice no hagas mucho reudo pourque te puedes huire")
+
+  print("¿A dónde quieres ir?")
+  print("1. Ir al sótano")
+  print("2. Ir a la capilla")
+  print("3. Volver a la biblioteca")
+
+  opcione= utils.leer_entero("Elige una opción: ", 1, 3)
+
+  jugador["turno"] += 1
+
+  if opcione== 1:
+    destino = "sotano"
+  elif opcione == 2:
+    destino = "capilla"
+  else:
+    destino = "biblioteca"
+
   return destino
 
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
