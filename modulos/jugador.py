@@ -41,3 +41,13 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
     else:
         estado_mental = "ESTABLE"
     return estado_mental
+
+def modificar_vida(jugador: dict, cantidad: int) -> int:
+    vida_actual = jugador["vida"] + (cantidad)
+    if (vida_actual < 0 ):
+        vida_actual = 0 
+    elif (vida_actual > jugador["vida_max"]):
+        vida_actual = jugador["vida_max"]
+    jugador["vida"] = vida_actual
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"] , vida_actual)    
+    return vida_actual
