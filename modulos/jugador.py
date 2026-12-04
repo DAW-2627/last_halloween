@@ -1,3 +1,5 @@
+"""Contiene las funciones para crear al jugador, gestionar su vida, cordura, inventario y consultar su estado actual."""
+
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     """Crea un jugador con su nombre y arquetipo, asigna sus estadísticas e inventario inicial y devuelve un diccionario."""
     if (arquetipo == "ocultista"):
