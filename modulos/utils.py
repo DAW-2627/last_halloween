@@ -32,6 +32,7 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
             return texto_ingresado
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+    """Simula la tirada de una cantidad de dados con las caras indicadas y devuelve la suma de los resultados o un valor forzado."""
     total = 0
     if (valor_forzado != None):
         total = valor_forzado
