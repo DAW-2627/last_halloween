@@ -6,7 +6,7 @@ Este motor importa tus módulos ('modulos.utils', 'modulos.jugador',
 'modulos.puzles', 'modulos.combate', 'modulos.narrativa') y los eleva
 a un entorno visual inmersivo con arte ASCII, distorsión mental, HUD
 dinámico y sistema de logros.
-"""
+""" 
 
 import sys
 import os
