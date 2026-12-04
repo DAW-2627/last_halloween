@@ -1,4 +1,7 @@
 # Estancias y Finales
+from . import utils
+from . import puzles
+
 '''
 El grafo de exploracion con las 6 estacias requeridas 
 '''
@@ -22,8 +25,28 @@ def escena_vestibulo(jugador: dict) -> str:
     - Tiempo prestado
     - Cordura intacta (Este logro sera mientra avanza los turnos puede perderlo.)
     '''
-    jugador["turno"] = jugador.get("turno", 1) + 1
+    print("---- VESTIBULO ----")
+    print("Cruzaste por el umbral de la mansion...")
+    print("Delante tuyo tienes un viejo reloj de pendulo que marca las horas.")
+    print("------------------")
+    print("[1] Resolver el puzle del reloj de pendulo, luego vas directamente a al biblioteca.")
+    print("[2] Ignorar el reloj y avanzar a la biblioteca.")
+    print("[3] Bajar directamente al sotano.")
+    opcion = utils.leer_entero("Elige tu opcion", 1, 3)
     estancia = "biblioteca"
+    jugador["turno"] = jugador.get("turno", 1) + 1
+    if opcion == 1:
+        hora_reloj = utils.leer_entero("Que hora marca si sumas 4 horas a las 7?: ", 1, 12)
+        if hora_reloj == puzles.calcular_hora_reloj(7, 4):
+            print("Lo resolviste! Obtuviste una reliquia!")
+            jugador["reliquias"] = jugador.get("reliquias", 0) + 1
+        else:
+            print("El reloj no esta de acuerdo contigo..")
+        estancia = "biblioteca"
+    elif opcion == 2:
+        estancia = "biblioteca"
+    else:
+        estancia = "sotano"
     return estancia
 
 def escena_biblioteca(jugador: dict) -> str:
@@ -34,6 +57,7 @@ def escena_biblioteca(jugador: dict) -> str:
     - Podria hacer que al descifrarlo el jugador pueda descubrioir la debilidad especifica de los enemigos que tenga.
     - Obtiene una reliquia.
     '''
+    
     jugador["turno"] = jugador.get("turno", 1) + 1
     estancia = "botica"
     return estancia
