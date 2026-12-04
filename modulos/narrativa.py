@@ -248,3 +248,47 @@ def escena_capilla(jugador: dict) -> str:
         jugador["turno"] += 1
 
     return siguiente
+
+def escena_desvan_ritual(jugador: dict) -> str:
+    """Gestiona el ritual y las decisiones finales del jugador."""
+
+    print("\nHas entrado en el desván ritual.")
+    print("Encuentras un altar rodeado de velas negras.")
+
+    print("1. Resolver el ritual")
+    print("2. Aceptar el pacto oscuro")
+    print("3. Volver al sótano")
+    print("4. Volver a la capilla")
+
+    opcion = utils.leer_entero("Elige una opción: ", 1, 4)
+
+    siguiente = "desvan_ritual"
+
+    if opcion == 1:
+        print("Debes descubrir un código de tres cifras.")
+        print("Pista: el código está entre 650 y 670.")
+
+        intento = utils.leer_entero("Introduce el código: ", 100, 999)
+        resultado = puzles.evaluar_proximidad_ritual(666, intento)
+
+        if resultado == "EXACTO":
+            print("¡Has roto la maldición de la mansión!")
+            siguiente = "victoria"
+        else:
+            print("Código incorrecto:", resultado)
+            print("Pierdes 15 puntos de cordura.")
+            mod_jugador.modificar_cordura(jugador, -15)
+
+    elif opcion == 2:
+        print("Has aceptado el pacto oscuro.")
+        siguiente = "pacto"
+
+    elif opcion == 3:
+        siguiente = "sotano"
+        jugador["turno"] += 1
+
+    else:
+        siguiente = "capilla"
+        jugador["turno"] += 1
+
+    return siguiente
