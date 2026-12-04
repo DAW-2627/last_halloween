@@ -21,7 +21,7 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
         aciertos_posicion = 0
 
     elif intento == codigo_secreto:
-        aciertos_posicion = 3
+        aciertos_posicion = len(codigo_secreto)
 
     else:
 

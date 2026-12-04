@@ -14,30 +14,26 @@ def crear_monstruo(tipo: str) -> dict:
 
     if tipo == "espectro":
         monstruo["vida"] = 55
-        monstruo["ataque"].append(8)
-        monstruo["ataque"].append(16)
+        monstruo["ataque"] = (8, 16)
         monstruo["debilidad"] = "vela_negra"
         monstruo["huida"] = 35
 
     elif tipo == "doctor_plaga":
         monstruo["vida"] = 75
-        monstruo["ataque"].append(12)
-        monstruo["ataque"].append(20)
+        monstruo["ataque"] = (12, 20)
         monstruo["debilidad"] = "amuleto"
         monstruo["huida"] = 20
 
     elif tipo == "dama_del_velo":
         monstruo["vida"] = 95
-        monstruo["ataque"].append(15)
-        monstruo["ataque"].append(25)
+        monstruo["ataque"] = (15, 25)
         monstruo["debilidad"] = "bisturi"
         monstruo["huida"] = 10
 
     else:
         monstruo["nombre"] = "cuervo_sombrio"
         monstruo["vida"] = 40
-        monstruo["ataque"].append(6)
-        monstruo["ataque"].append(12)
+        monstruo["ataque"] = (6, 12)
         monstruo["debilidad"] = "linterna"
         monstruo["huida"] = 50
 
@@ -72,8 +68,7 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     Genera un numero aleatori entre el atac mínim i el màxim.
     El daño puede ser dado por dados manuales.
     '''
-    ataque_minimo = int(monstruo["ataque"][0])
-    ataque_maximo = int(monstruo["ataque"][1])
+    ataque_minimo, ataque_maximo = monstruo["ataque"]
     
     daño = random.randint(ataque_minimo, ataque_maximo)
 
@@ -94,6 +89,12 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
     dano = 0
 
     if accion == "huir":
+        if tirada_huida != None:
+            tirada_huida = tirada_huida
+
+        else:
+            tirada_huida = random.randint(1, 100)
+
         if tirada_huida <= monstruo["huida"]:
             resolucion["huida_exitosa"] = True
 

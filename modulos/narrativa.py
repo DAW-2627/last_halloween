@@ -1,27 +1,88 @@
+from modulos import utils
+
 #ACABADA
 def escena_vestibulo(jugador: dict) -> str:
-    jugador["habitacion_actual"] = "vestibulo"
-    return jugador["habitacion_actual"]
+    '''
+    Esta funcion te da a elegir ir a biblioteca o a capilla
+    '''
+    salas_posibles = ["biblioteca", "capilla"]
+    mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}                  2.{salas_posibles[1]}\n"
+
+    print("Entras al vestibulo y ves entradas a dos habitaciones... \nCual eliges?")
+    sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+
+    return sala_seleccionada
+
 #ACABADA
-def escena_biblioteca(jugador: dict) -> dict:
-    jugador["sala_actual"] = "biblioteca"
-    return jugador["habitacion_actual"]
+def escena_biblioteca(jugador: dict) -> str:
+    '''
+    Esta funcion te da a elegir ir a vestibulo o a sotano
+    '''
+    salas_posibles = ["vestibulo", "sotano", "botica"]
+    mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}                  2.{salas_posibles[1]}                  3.{salas_posibles[2]}\n"
+
+    print("Entras a la bilioteca... \nHay dos posibles salidas a otra sala, pero rebuscando entre las estanterias ves una entrada al sotano... \nPor donde eliges ir?")
+    sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+    
+    return sala_seleccionada
+
 #ACABADA
 def escena_botica(jugador: dict) -> dict:
-    jugador["sala_actual"] = "botica"
-    return jugador["habitacion_actual"]
+    '''
+    Esta funcion te da a elegir ir a biblioteca o a capilla
+    '''
+    salas_posibles = ["biblioteca", "capilla"]
+    mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}                  2.{salas_posibles[1]}\n"
+
+    print("")
+    sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+    
+    return sala_seleccionada
+
+
 #ACABADA
 def escena_sotano(jugador: dict) -> dict:
-    jugador["sala_actual"] = "sotano"
-    return jugador["habitacion_actual"]
+    '''
+    Esta funcion te da a elegir ir a biblioteca
+    '''
+    salas_posibles = ["biblioteca"]
+    mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}\n"
+
+    print("")
+    sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+    
+    return sala_seleccionada
+
+
 #ACABADA
 def escena_capilla(jugador: dict) -> dict:
-    jugador["sala_actual"] = "capilla"
-    return jugador["habitacion_actual"]
+    '''
+    Esta funcion te da a elegir ir a botica, vestibulo o desvan_ritual 
+    '''
+    salas_posibles = ["vestibulo", "botica", "desvan_ritual"]
+    mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}                  2.{salas_posibles[1]}                  3.{salas_posibles[2]}\n"
+
+    print("")
+    sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+    
+    return sala_seleccionada
+
+
 #ACABADA
 def escena_desvan_ritual(jugador: dict) -> dict:
-    jugador["sala_actual"] = "desvan_ritual"
-    return jugador["habitacion_actual"]
+    '''
+    Esta funcion te da a elegir ir a capilla
+    '''
+    salas_posibles = ["capilla"]
+    mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}\n"
+
+    print("")
+    sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+    
+    return sala_seleccionada
+
+
+
 #ACABADA
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple: 
     
