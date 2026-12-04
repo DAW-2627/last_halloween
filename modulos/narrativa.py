@@ -1,3 +1,8 @@
+from modulos import utils
+from modulos import jugador as mod_jugador
+from modulos import puzles
+from modulos import combate
+
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
     """Determina el final de la historia segun el estado del jugador y las decisiones tomadas."""
     vida = jugador["vida"]
@@ -38,3 +43,21 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
         descripcion = "El jugador ha escapado con una sola reliquia."
 
     return codigo_final, descripcion
+
+def escena_vestibulo(jugador: dict) -> str:
+    """Permite al jugador elegir la siguiente habitación."""
+
+    print("\nHas entrado en el vestíbulo.")
+    print("1. Ir a la biblioteca")
+    print("2. Ir a la botica")
+
+    opcion = utils.leer_entero("Elige una opción: ", 1, 2)
+
+    if opcion == 1:
+        siguiente = "biblioteca"
+    else:
+        siguiente = "botica"
+
+    jugador["turno"] += 1
+
+    return siguiente
