@@ -42,18 +42,22 @@ def escena_vestibulo(jugador):
     """
     print("Bienvenido, te encuentras en el vestibulo la aventura esta por comenzar")
     jugador["turno"] += 1
-    print(f"0. Huir \n"
-           "1. Biblioteca \n" 
-           "2. Capilla")    
+    print(f"1. Biblioteca \n" 
+           "2. Capilla \n"
+           "3. Sotano \n"
+           "4. Huir")
+
     try:  
         eleccion = int(input("Sal y explora, hacia dónde quieres ir --> "))
         
-        if eleccion == 0:
-            direccion = "huir"
-        elif eleccion == 1:
+        if eleccion == 1:
             direccion = "biblioteca"
         elif eleccion == 2:
             direccion = "capilla"
+        elif eleccion == 3:
+            direccion = "sotano"
+        elif eleccion == 4:
+            direccion = "Has salido de la mansion"
         else:
             print("Tu opcion esta fuera del rango por eso sigues en el vestibulo")
             direccion = "vestibulo"
@@ -65,28 +69,25 @@ def escena_vestibulo(jugador):
 
 def escena_biblioteca(jugador):
     """
-    Funcion que te dara a elegir entre si ir a biblioteca o cap
+    Funcion que te dara a elegir entre si ir al desvan. botica, a la habitacion anterior o huir.
     """
     print("Haz llegado hasta la biblioteca, y chocaste con un libro magico \n"
           "para salir tendras que responder a esta adivinanza\n"
           "Que es verde por fuera y rojo por dentro?")
     print("Lo conseguisteeee")
     jugador["turno"] += 1
-    print(f"0. Huir\n"
-           "1. Desvan de rituales \n"
+    print(f"1. Volver al vestibulo\n"
            "2. Botica \n"
-           "3. Regresar a donde estabas antes")    
+           "3. Huir")    
     try:
         eleccion = int(input("Estss en la biblioteca, hacia dónde quieres ir? --> "))
         
-        if eleccion == 0:
-            direccion = "huir"
-        elif eleccion == 1:
-            direccion = "desvan_ritual"
+        if eleccion == 1:
+            direccion = "vestibulo"
         elif eleccion == 2:
             direccion = "botica"
         elif eleccion == 3:
-            direccion = "biblioteca"
+            direccion = "Has salido de la mansion"
         else:
             print("Tu opcion esta fuera del rango por eso sigues en la biblioteca")
             direccion = "biblioteca"
@@ -99,17 +100,43 @@ def escena_biblioteca(jugador):
 
 
 def escena_botica(jugador):
-    jugador["turno"] = jugador["turno"] + 1
-    return jugador["turno"]
+    """
+    Funcion que te dara a elegir entre si huir o volver a la habitacion anterior.
+    """
+
+    jugador["turno"] += 1
+    print(f"1. Volver a la Biblioteca\n"
+           "2. Huir")    
+    try:
+        eleccion = int(input("Estas en la botica, hacia dónde quieres ir? --> "))
+        
+        if eleccion == 1:
+            direccion = "biblioteca"
+        elif eleccion == 2:
+            direccion = "Has salido de la mansion"
+        else:
+            print("Tu opcion esta fuera del rango por eso sigues en la biblioteca")
+            direccion = "botica"
+            
+    except ValueError:
+        print("Debes ingresar un numero entero")
+        direccion = "botica"
+        
+    return direccion
+
 
 def escena_sotano(jugador):
+    """sotano vestibulo"""
     jugador["turno"] = jugador["turno"] + 1
     return jugador["turno"]
+    
 
 def escena_capilla(jugador):
+    """desvan vestibulo"""
     jugador["turno"] = jugador["turno"] + 1
     return jugador["turno"]
 
 def escena_desvan_ritual(jugador):
+    """capilla desvan"""
     jugador["turno"] = jugador["turno"] + 1
     return jugador["turno"]
