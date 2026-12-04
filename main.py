@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 PROGRAMA PRINCIPAL AUTÓNOMO: EL ÚLTIMO HALLOWEEN.
-Autor/a: [Tu Nombre]
+Autor/a: Asier
 Grupo: 1º DAW
 
 Ejecuta directamente este fichero para jugar tu aventura en consola estándar:
@@ -78,4 +78,4 @@ def main():
     print("=" * 60)
     print(f"\n{desc}\n")
 
-
+main()
