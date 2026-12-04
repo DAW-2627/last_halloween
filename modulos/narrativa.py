@@ -1,6 +1,9 @@
 from modulos import utils
 
 def escena_vestibulo(jugador: dict) -> str:
+    """
+    Entra en la escena y presenta las consiguientes opciones de desplazamiento.
+    """
 
     salas_posibles = ["bibloteca", "capilla", "sotano"]
     mensaje = f"Elige la siguiente sala: \n 1.{salas_posibles[0]}   2.{salas_posibles[1]}    3.{salas_posibles[2]}\n"
@@ -13,6 +16,9 @@ def escena_vestibulo(jugador: dict) -> str:
 
 
 def escena_biblioteca(jugador:dict) -> str:
+    """
+    Entra en la escena y presenta las consiguientes opciones de desplazamiento.
+    """
     
     salas_posibles = ["vestibulo", "capilla", "desvan"]
     mensaje = f"Elige la siguiente sala: \n 1.{salas_posibles[0]}   2.{salas_posibles[1]}    3.{salas_posibles[2]}\n"
@@ -25,6 +31,10 @@ def escena_biblioteca(jugador:dict) -> str:
 
 
 def escena_botica(jugador:dict) -> str:
+    """
+    Entra en la escena y presenta las consiguientes opciones de desplazamiento.
+    """
+
     salas_posibles = ["sotano"]
     mensaje = f"Elige la siguiente sala: \n 1.{salas_posibles[0]}\n"
 
@@ -35,6 +45,10 @@ def escena_botica(jugador:dict) -> str:
     return sala_seleccionada
 
 def escena_sotano(jugador:dict) -> str:
+    """
+    Entra en la escena y presenta las consiguientes opciones de desplazamiento.
+    """
+
     salas_posibles = ["vestibulo", "botica"]
     mensaje = f"Elige la siguiente sala: \n 1.{salas_posibles[0]}   2.{salas_posibles[1]}\n"
 
@@ -45,6 +59,10 @@ def escena_sotano(jugador:dict) -> str:
     return sala_seleccionada
 
 def escena_capilla(jugador:dict) -> str:
+    """
+    Entra en la escena y presenta las consiguientes opciones de desplazamiento.
+    """
+
     salas_posibles = ["vestibulo", "biblioteca"]
     mensaje = f"Elige la siguiente sala: \n 1.{salas_posibles[0]}   2.{salas_posibles[1]}\n"
 
@@ -55,6 +73,10 @@ def escena_capilla(jugador:dict) -> str:
     return sala_seleccionada
 
 def escena_desvan_ritual(jugador:dict) -> str:
+    """
+    Entra en la escena y presenta las consiguientes opciones de desplazamiento.
+    """
+
     salas_posibles = ["biblioteca"]
     mensaje = f"Elige la siguiente sala: \n 1.{salas_posibles[0]}\n"
 
