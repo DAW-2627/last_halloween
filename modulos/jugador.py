@@ -1,0 +1,30 @@
+def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    if (arquetipo == "ocultista"):
+        max_vida = 85
+        max_cordura = 120
+        inventario = ["amuleto", "vela_negra"]
+    elif (arquetipo == "medico"):
+        max_vida = 100
+        max_cordura = 100
+        inventario = ["botiquin", "bisturi"]
+    else:
+        arquetipo = "detective"
+        max_vida = 110
+        max_cordura = 90
+        inventario = ["linterna", "cuaderno"]
+        
+    estado_mental = calcular_estado_mental( max_cordura, max_vida)
+    
+    jugador = {"nombre" : nombre,
+    "arquetipo" : arquetipo,
+    "vida" : max_vida,
+    "vida_max": max_vida,
+    "cordura" : max_cordura,
+    "cordura_max" : max_cordura,
+    "estado_mental" : estado_mental,
+    "inventario" : inventario,
+    "turno" : 1,
+    "reliquias" : 0,
+    "habitacion_actual" : "vestibulo"
+    }
+    return jugador
