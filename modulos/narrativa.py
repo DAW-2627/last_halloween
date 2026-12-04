@@ -1,6 +1,8 @@
 # Estancias y Finales
 from . import utils
 from . import puzles
+from . import combate
+import random
 
 '''
 El grafo de exploracion con las 6 estacias requeridas 
@@ -185,8 +187,21 @@ def escena_capilla(jugador: dict) -> str:
     - Si acepta Ganara el logro de suervo de la niebla.
     (combate + pacto)
     '''
-    jugador["turno"] = jugador.get("turno", 1) + 1
-    estancia = "desvan_ritual"
+    print("---- Capilla ----")
+    print("Miras a la capilla y ves una presencia muy extranya tapandola..")
+    print("------------------")
+    print("[1] Te enfrentas al monstruo..?.")
+    print("[2] Intentas evitar el combate.")
+    opcion = utils.leer_entero("Elige tu opcion", 1, 2)
+    jugador["turno"] = jugador.get("turno") + 1
+    montruo_aleatorio = random.choice(bestiario)
+    combate_activo = True
+    estancia_siguiente = "desvan_ritual"
+
+    if opcion == 1:
+        mochila = jugador.get("inventario", [])
+        if "tonico" in mochila:
+            print("Ut")
     return estancia
 
 def escena_desvan_ritual(jugador: dict) -> str:
@@ -195,9 +210,30 @@ def escena_desvan_ritual(jugador: dict) -> str:
     Aqui comprovara cuantas reliquias para activar el logro de reliquias del cuervo y poder sellar el ritual.
     evaluar_proximidad_ritual
     '''
-    jugador["turno"] = jugador.get("turno", 1) + 1
-    estancia = "vestibulo"
-    return estancia
+    print("---- Desvan_Ritual ----")
+    print("Has llegado a lo mas alto de la mansion....")
+    print("El circulo del ritual esta brillando con demasiada fuerza..")
+    print("------------------")
+    print("[1] Intentar sellar el ritual.")
+    print("[2] Observar y esperar.")
+    print("[3] Volver al vestibulo.")
+
+    opcion = utils.leer_entero("Elige tu opcion", 1, 3)
+    jugador["turno"] = jugador.get("turno") + 1
+
+    estancia_siguiente = "vestibulo"
+    if opcion == 1:
+        reliquias = jugador.get("reliquias")
+        if reliquias >= 1:
+            print("Reunes los elementos necesarios y terminas sellando el ritual con exito!")
+            jugador["logro_reliquias_cuervo"] = True
+        else:
+            print("Necesitas mas... vuelve para vestibulo.")
+            estancia_siguiente = "vestibulo"
+    else:
+        print("El tiempo se te agota... vuelves al vestibulo.")
+        estancia_siguiente = "vestibulo"
+    return estancia_siguiente
 
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
     '''
