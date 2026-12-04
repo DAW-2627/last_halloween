@@ -1,9 +1,10 @@
-'''
-crear_monstruo(tipo: str) -> dict:
-Devuelve los datos de la criatura. Si no existe, genera "cuervo_sombrio".
-'''
+"""Modulo combate.py"""
 
 def crear_monstruo(tipo: str) -> dict:
+    """
+    Funcion que genera un monstruo, si el monstruo existe te devuelve un
+    diccionario con informacion, si no existe devuelve por defecto uno
+    """
     if tipo == "espectro":
         bestiario = {
             "nombre": "Espectro",
@@ -36,7 +37,7 @@ def crear_monstruo(tipo: str) -> dict:
         }
     else:
         bestiario = {
-            "nombre": "Cuervo Sombrío",
+            "nombre": "cuervo_sombrio",
             "vida": 40,
             "vida_max": 40,
             "ataque_min": 6,
@@ -46,14 +47,12 @@ def crear_monstruo(tipo: str) -> dict:
         }
     return bestiario
 
-'''
-calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-Daño base: 2 dados de 6 caras (2 a 12). 
-Si el jugador porta la debilidad del monstruo en su inventario, suma +10 de daño crítico. 
-Retorna (dano_total, es_critico).
-'''
-
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    """
+    Funcion que calcula el daño del jugador, se encarga de simular un lanzamiento de dos dados 
+    con la opcion de agregar una tirada manual, revisa en el inventario si hay objetos con daño critico
+    a algunos tipos de monstruos. Devuelve una tuple.
+    """
     import random
     if dados_manuales == None:
         dano_base = random.randint(2, 12)
@@ -70,19 +69,17 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
 
     return dano_total, es_critico
 
-'''
-calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
-Genera un daño aleatorio entre ataque_min y ataque_max.
-'''
-
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    """
+    Esta funcion tiene que generar un daño aleatorio entre el ataque minimo y el ataque maximo 
+    que tiene el monstruo
+    """
     import random
     if dado_manual == None:
         daño = random.randint(monstruo["ataque_min"], monstruo["ataque_max"])
     else:
         daño = dado_manual
     return daño
-
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
     """

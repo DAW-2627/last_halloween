@@ -1,3 +1,5 @@
+"""Modulo puzles.py"""
+
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     """
     Funcion que calcula la hora en formato de 12 horas, sumado de la hora actual.

@@ -1,3 +1,5 @@
+"""Modulo jugador.py"""
+
 def calcular_estado_mental(cordura: int, vida: int) -> str:
     """
     Calcula el estado mental, dependiendo de la cordura y la vida de un jugador
