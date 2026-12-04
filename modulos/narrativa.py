@@ -34,5 +34,58 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     return codigo_final, descripcion
 
 
-def escena_vestibulo(personaje):
-    pass
+def escena_vestibulo(jugador):
+    jugador["turno"] += 1
+    print(f"1. Biblioteca \n" 
+           "2. Sotano \n"
+            "3. Botica \n"
+            "4.Desvan de rituales \n"
+            "5.Capilla")    
+    eleccion = int(input("Estás en el vestíbulo. Hacia dónde quieres ir?"))
+
+    
+    if eleccion == 1:
+        direccion = "biblioteca"
+    elif eleccion == 2:
+        direccion = "sotano"
+    elif eleccion == 3:
+        direccion = "botica"
+    elif eleccion == 4:
+        direccion = "desvan_ritual"
+    elif eleccion == 5:
+        direccion = "botica"
+    else:
+        direccion = "vestibulo"
+    
+    return direccion
+
+def escena_biblioteca(jugador):
+    jugador["turno"] += 1
+    
+    print("Estás la Biblioteca. Hacia dónde quieres ir?")
+    eleccion = input("Botica / Vestibulo")
+    
+    if eleccion == "biblioteca":
+        direccion = eleccion
+    elif eleccion == "sotano":
+        direccion = eleccion
+    else:
+        direccion = "vestibulo"
+    
+    return direccion
+
+def escena_botica(jugador):
+    jugador["turno"] = jugador["turno"] + 1
+    return jugador["turno"]
+
+def escena_sotano(jugador):
+    jugador["turno"] = jugador["turno"] + 1
+    return jugador["turno"]
+
+def escena_capilla(jugador):
+    jugador["turno"] = jugador["turno"] + 1
+    return jugador["turno"]
+
+def escena_desvan_ritual(jugador):
+    jugador["turno"] = jugador["turno"] + 1
+    return jugador["turno"]
