@@ -68,6 +68,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
         "monstruo_derrotado": False,
         "mensaje": ""
     }
+    # Dano_monstruo_recibido/Dano jugador_recibido realmente es el danyo que hace pero si cambio el nombre me da error en los test :)
 
     accion = accion.strip().lower()
 
@@ -87,19 +88,13 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
         combate["dano_jugador_recibido"] = dano_jugador
         monstruo["vida"] -= dano_jugador
 
-        # Si el ataque fue critico, me apetecio indicarlo en un mensaje.
-        if es_critico:
-            ataque_critico = "GOLPE CRITICO con su debilidad!"
-        else:
-            ataque_critico = ""
-
         if monstruo["vida"] <= 0:
             combate["monstruo_derrotado"] = True
-            combate["mensaje"] = f"Tu ataque causo {dano_jugador} de danyo.{ataque_critico}, el montruo a sido derrotado!"
+            combate["mensaje"] = f"Tu ataque causo {dano_jugador} de danyo, el montruo a sido derrotado!"
         else:
             dano_monstruo = calcular_dano_monstruo(monstruo, dado_manual = dano_monstruo_manual)
             combate["dano_monstruo_recibido"] = dano_monstruo
-            combate["mensaje"] = f"Tu ataque causo {dano_jugador} de danyo.{ataque_critico} El monstruo contraataca y te hace {dano_monstruo} de danyo!"
+            combate["mensaje"] = f"Tu ataque causo {dano_jugador} de danyo.El monstruo contraataca y te hace {dano_monstruo} de danyo!"
     elif accion == "calmarse":
         combate["cordura_cambio"] = 15
         dano_base_monstruo = calcular_dano_monstruo(monstruo, dado_manual = dano_monstruo_manual)
