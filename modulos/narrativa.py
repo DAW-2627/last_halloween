@@ -61,3 +61,37 @@ def escena_vestibulo(jugador: dict) -> str:
     jugador["turno"] += 1
 
     return siguiente
+
+def escena_biblioteca(jugador: dict) -> str:
+    """Resuelve el acertijo del reloj y devuelve la siguiente habitación."""
+
+    print("\nHas entrado en la biblioteca.")
+
+    if jugador.get("reloj_resuelto", False) == False:
+        print("Encuentras un reloj que marca las 10.")
+        print("¿Qué hora marcará después de sumar 5 horas?")
+
+        respuesta = utils.leer_entero("Respuesta: ", 1, 12)
+        solucion = puzles.calcular_hora_reloj(10, 5)
+
+        if respuesta == solucion:
+            print("¡Correcto! Has conseguido una reliquia.")
+            jugador["reliquias"] += 1
+            jugador["reloj_resuelto"] = True
+        else:
+            print("Respuesta incorrecta. Pierdes cordura.")
+            mod_jugador.modificar_cordura(jugador, -10)
+
+    print("1. Volver al vestíbulo")
+    print("2. Ir al sótano")
+
+    opcion = utils.leer_entero("Elige una opción: ", 1, 2)
+
+    if opcion == 1:
+        siguiente = "vestibulo"
+    else:
+        siguiente = "sotano"
+
+    jugador["turno"] += 1
+
+    return siguiente
