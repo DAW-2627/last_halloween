@@ -14,25 +14,25 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
 
   
  if jugador["vida"] <=0 :
-    final="colapso_fisico"
-    descripcion="Has perdido toda tu vida."
+   determinar_final="colapso_fisico"
+   descripcion="Has perdido toda tu vida."
  elif  jugador["vida"] > 0 and jugador["cordura"] <=0:
-    final="locura_eterna"
-    descripcion="Has perdido la cordura y has quedado atrapado en la locura"
+   determinar_final="locura_eterna"
+   descripcion="Has perdido la cordura y has quedado atrapado en la locura"
  elif pacto_aceptado ==True:
-    final="pacto_sombrio"
-    descripcion="Has aceptado el pacto oscuro "
+   determinar_final="pacto_sombrio"
+   descripcion="Has aceptado el pacto oscuro "
  elif  jugador["vida"] > 0 and escapo_con_exito == True and  jugador["reliquias"]>= 2 and jugador["vida"]>=50  and jugador["cordura"]>=50:
-    final="victoria_legendaria"
-    descripcion="¡Has conseguido escapar con las reliquias y sobrevivir!"
+   determinar_final="victoria_legendaria"
+   descripcion="¡Has conseguido escapar con las reliquias y sobrevivir!"
  elif jugador["vida"] > 0  and escapo_con_exito== True and jugador["reliquias"] >=1 and (jugador["vida"]<50 or jugador["cordura"] < 50):
-    final = "victoria_agonica"
-    descripcion="Has conseguido escapar, pero estas muy debilitado"
+   determinar_final= "victoria_agonica"
+   descripcion="Has conseguido escapar, pero estas muy debilitado"
  elif jugador["vida"] > 0 and jugador["reliquias"] ==0:
-    final="huida_cobarde"
-    descripcion="Has conseguido escapar, pero sin ninguna reliquia"
+   determinar_final="huida_cobarde"
+   descripcion="Has conseguido escapar, pero sin ninguna reliquia"
  elif jugador["turno"] > 12 or escapo_con_exito==False:
-    final="atrapado_en_la_niebla"
-    descripcion="No has conseguido escapar y has quedado atrapado en la niebla"
- return final ,descripcion
+   determinar_final="atrapado_en_la_niebla"
+   descripcion="No has conseguido escapar y has quedado atrapado en la niebla"
+ return determinar_final,descripcion
     

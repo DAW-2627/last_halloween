@@ -27,16 +27,16 @@ def crear_monstruo(tipo: str) -> dict:
         "huida" :10
         }
     if tipo =="cuervo_sombrio":
-        monstreu= cuervo_sombrio
+        monstruo= cuervo_sombrio
     elif tipo== "espectro":
-        monstreu= espectro
+        monstruo= espectro
     elif tipo=="doctor_plaga":
-        monstreu= doctor_plaga
+        monstruo=doctor_plaga
     elif tipo=="dama_del_velo":
-        monstreu=dama_del_velo
+        monstruo=dama_del_velo
     else:
-        monstreu= cuervo_sombrio
-    return monstreu
+        monstruo= cuervo_sombrio
+    return monstruo
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
     '''
     Calcular el daño que se hace el jugador al monstruo apartir de sumar 2 dados que se tiran ,mirar si el jugador
