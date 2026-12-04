@@ -10,3 +10,21 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
                 print("No se ingreso un numero entero dentro de los limites")
         except ValueError: 
             print("No se ingreso un numero entero")
+
+def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:   
+    while True:
+        texto_ingresado = input(mensaje)
+        texto_ingresado = texto_ingresado.lower().strip()
+        if (permitir_vacio == False) and (len(texto_ingresado) == 0 ):
+            print("Debe ingresar un texto no vacío")
+        elif (opciones_validas != None):
+            encontrado = False
+            for i in opciones_validas:
+                if (i == texto_ingresado):
+                    encontrado = True
+            if (encontrado == True):
+                return texto_ingresado
+            else:
+                print("Ingrese un texto valido")   
+        else:
+            return texto_ingresado
