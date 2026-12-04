@@ -3,6 +3,7 @@ def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     return resultado
 
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
+    """Compara dos códigos y devuelve la cantidad de aciertos en posición y fuera de posición sin contar dos veces el mismo dígito."""
     acierto_posicion = 0
     acierto_fuera_posicion = 0
     numero_restante_intento = []
