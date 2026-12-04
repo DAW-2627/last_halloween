@@ -36,6 +36,7 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
     return acierto_posicion, acierto_fuera_posicion
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    """Compara el intento con el código secreto e indica qué tan cerca está y si debe ser mayor o menor."""
     resultado = ""
     diferencia = abs(codigo_secreto - intento)
     if codigo_secreto == intento:
