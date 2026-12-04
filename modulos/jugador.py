@@ -161,7 +161,7 @@ def esta_vivo(jugador: dict) -> bool:
 
 def obtener_estado_formateado(jugador: dict) -> str:
     nombre = jugador["nombre"]
-    estado = jugador["estado_mental"]
+    estado = calcular_estado_mental(jugador["cordura"], jugador["vida"])
     inventario = jugador["inventario"]
 
     panel = f"""
@@ -176,3 +176,4 @@ def obtener_estado_formateado(jugador: dict) -> str:
     ================================
     """
     return panel
+    
