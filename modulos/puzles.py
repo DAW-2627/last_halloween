@@ -1,23 +1,15 @@
-'''
-calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int
-En un reloj de 12 horas (marcado de 1 a 12, sin hora 0), calcula la hora tras sumar horas_a_sumar.
-Fórmula de base 1: ((hora_actual - 1 + horas_a_sumar) % 12) + 1.
-'''
-
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
+    """
+    Funcion que calcula la hora en formato de 12 horas, sumado de la hora actual.
+    """
     hora_nueva = ((hora_actual - 1 + horas_a_sumar) % 12) + 1
     return hora_nueva
 
-'''
-evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple
-Compara dos cadenas numéricas de la misma longitud y retorna (aciertos_posicion, aciertos_fuera_posicion).  
-    aciertos_posicion: dígitos idénticos en la misma posición exacta.
-    aciertos_fuera_posicion: dígitos que aparecen en el código secreto pero en otra posición,
-    sin duplicar conteos si hay dígitos repetidos.   
-    Si las longitudes difieren, devuelve (0, 0).
-'''
-
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
+    """
+    Funcion que compara dos cadenas numericas, a traves de su longitud, su posicion exacta o en otra posicion.
+    Devuelve los aciertos por posicion y fuera de posicion, si la distancia es diferente devolvera 0 y no compara.
+    """
     aciertos_posicion = 0
     aciertos_fuera_posicion = 0
 
@@ -43,15 +35,11 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
 
     return aciertos_posicion, aciertos_fuera_posicion
 
-'''
-evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str
-Compara dos números enteros de tres dígitos (100–999):
-Coinciden: "EXACTO".
-Diferencia ≤ 15 : "ARDIENDO_MAYOR" (si secreto > intento) o "ARDIENDO_MENOR" (si secreto < intento).
-Diferencia > 15 : "FRIO_MAYOR" (si secreto > intento) o "FRIO_MENOR" (si secreto < intento).
-'''
-
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    """
+    Funcion que compara la proximidad del codigo secreto y el intento.
+    Devolvera un mensaje diciendo si te estas aproximando al codigo secreto, o si lo encontraste.
+    """
     if codigo_secreto < intento:
         diferencia = intento - codigo_secreto
     else:
@@ -71,12 +59,11 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
             mensaje = "FRIO_MENOR" 
     return mensaje      
 
-'''
-verificar_palabra_clave(intento: str, solucion: str) -> bool
-Comprueba si el intento coincide con la palabra solución ignorando mayúsculas y espacios externos.
-'''  
-
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    """
+    Funcion que comprueba si el intento coincide con la palabra clave, 
+    ignorando mayúsculas y espacios externos. Devuelve un booleano.
+    """
     intento_limpio = intento.lower().strip()
     solucion_limpia = solucion.lower().strip()
     
@@ -87,12 +74,11 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
 
     return verificacion
 
-'''
-desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool
-Retorna True si la opción seleccionada (en minúsculas) está dentro de opciones_seguras.
-'''
-
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    """
+    Funcion que comprueba que la opcion elegida se encuentra en las opciones
+    seguras ignorando mayúsculas y espacios externos. Devuelve un booleno
+    """
     opcion_minuscula = opcion_elegida.lower()
 
     if opcion_minuscula in opciones_seguras:
