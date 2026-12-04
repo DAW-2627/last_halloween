@@ -85,6 +85,72 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
 
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
-    pass 
+    """
+    Crea diferentes comandos a realizar por el jugador durante su turno, y devuelve sus efectos.
+    """
+    resolver_turno = {
+        "huida_exitosa": False,
+        "dano_monstruo_recibido": 0,
+        "dano_jugador_recibido": 0, 
+        "cordura_cambio": 0, 
+        "monstruo_derrotado": False, 
+        "mensaje": "", 
+    }
+
+    if dano_jugador_manual is not None:
+        dano_jugador = dano_jugador_manual
+
+    if dano_monstruo_manual is not None:
+        dano_monstruo = dano_monstruo_manual
+
+    if accion == "huir":
+        if tirada_huida > monstruo["huida"]:
+            resolver_turno["huida_exitosa"] = True
+        else:
+            resolver_turno["huida_exitosa"] = False 
+            resolver_turno["dano_monstruo_recibido"] = dano_monstruo
+            jugador["vida"] -= dano_monstruo
+
+    elif accion == "atacar": 
+        resolver_turno["dano_jugador_recibido"] = dano_jugador
+        monstruo["vida"] -= dano_jugador
+        
+        if monstruo["vida"] <= 0:
+            resolver_turno["monstruo_derrotado"] = True 
+        else:
+            resolver_turno["dano_jugador_recibido"] = dano_monstruo
+            jugador["vida"] -= dano_monstruo
+
+    elif accion == "calmarse":
+        resolver_turno["cordura_cambio"] = 15
+        jugador["cordura"] += 15
+        dano_mitad = dano_monstruo // 2
+        resolver_turno["dano_monstruo_recibido"] = dano_mitad
+        jugador["vida"] -= dano_mitad
+
+    elif accion == "usar_item":
+        if objeto == "botiquin":
+            jugador["vida"] += 35
+            jugador["inventario"].remove("botiquin")
+
+        elif objeto == "amuleto":
+            jugador["cordura"] += 30
+            jugador["inventario"].remove("amuleto")
+
+        elif objeto == "vela_negra":
+            jugador["vida"] += 15
+            jugador["cordura"] += 20
+            jugador["inventario"].remove("vela_negra")
+
+        elif objeto == "tonico":
+            jugador["vida"] += 20
+            jugador["cordura"] += 15
+            jugador["inventario"].remove("tonico")
+            
+        resolver_turno["dano_jugador_recibido"] = dano_monstruo
+        jugador["vida"] -= dano_monstruo
+        
+    return resolver_turno 
+
 
 
