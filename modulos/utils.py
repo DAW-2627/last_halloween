@@ -1,3 +1,4 @@
+import random
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
     """Pide un número entero mediante un mensaje, comprueba que esté dentro de los límites permitidos y devuelve el número válido."""
     while True:
@@ -29,3 +30,19 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
                 print("Ingrese un texto valido")   
         else:
             return texto_ingresado
+
+def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
+    total = 0
+    if (valor_forzado != None):
+        total = valor_forzado
+    elif(cantidad <= 0):
+        total = 0
+    else:
+        if(caras < 2):
+            caras = 2        
+        contador = 0
+        while (contador < cantidad): 
+            numero = random.randint(1, caras)
+            total = total + numero
+            contador = contador + 1
+    return total
