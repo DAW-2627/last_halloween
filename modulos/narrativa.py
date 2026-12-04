@@ -125,3 +125,76 @@ def escena_botica(jugador: dict) -> str:
     jugador["turno"] += 1
 
     return siguiente
+
+def escena_sotano(jugador: dict) -> str:
+    """Gestiona el combate, la caja fuerte y la siguiente habitación."""
+
+    print("\nHas entrado en el sótano.")
+
+    if not jugador.get("cuervo_derrotado", False):
+        monstruo = combate.crear_monstruo("cuervo_sombrio")
+        huida = False
+
+        print("¡Un cuervo sombrío te ataca!")
+
+        while mod_jugador.esta_vivo(jugador) and monstruo["vida"] > 0 and not huida:
+            print("1. Atacar")
+            print("2. Calmarse")
+            print("3. Huir")
+
+            opcion = utils.leer_entero("Elige una acción: ", 1, 3)
+
+            if opcion == 1:
+                accion = "atacar"
+            elif opcion == 2:
+                accion = "calmarse"
+            else:
+                accion = "huir"
+
+            resultado = combate.resolver_turno_combate(
+                jugador, monstruo, accion
+            )
+
+            print(resultado["mensaje"])
+            huida = resultado["huida_exitosa"]
+
+            if resultado["monstruo_derrotado"]:
+                jugador["cuervo_derrotado"] = True
+
+    siguiente = "biblioteca"
+
+    if not mod_jugador.esta_vivo(jugador):
+        siguiente = "fin"
+
+    elif jugador.get("cuervo_derrotado", False):
+
+        if not jugador.get("caja_resuelta", False):
+            print("Encuentras una caja fuerte.")
+            print("Pista: el código es el año 1924.")
+
+            intento = utils.leer_texto("Introduce el código: ")
+            resultado = puzles.evaluar_codigo_caja_fuerte(
+                intento, "1924"
+            )
+
+            if resultado[0] == 4:
+                print("¡Has conseguido una reliquia!")
+                jugador["reliquias"] += 1
+                jugador["caja_resuelta"] = True
+            else:
+                print("Código incorrecto.")
+
+        print("1. Volver a la biblioteca")
+        print("2. Ir al desván ritual")
+
+        opcion = utils.leer_entero("Elige una opción: ", 1, 2)
+
+        if opcion == 1:
+            siguiente = "biblioteca"
+        else:
+            siguiente = "desvan_ritual"
+
+    if siguiente != "fin":
+        jugador["turno"] += 1
+
+    return siguiente
