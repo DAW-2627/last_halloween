@@ -103,6 +103,7 @@ def tiene_item(jugador: dict, item: str) -> bool:
     return encontrado
 
 def usar_item(jugador: dict, item: str) -> str:
+    """Comprueba si el jugador tiene un objeto, aplica sus efectos si se puede consumir, lo elimina del inventario y devuelve un mensaje con el resultado."""
     item = item.lower()
     consumido = False
     mensaje = ""
