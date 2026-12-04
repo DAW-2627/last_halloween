@@ -139,3 +139,22 @@ def esta_vivo(jugador: dict) -> bool:
     else:
         vivo = True
     return vivo
+
+def obtener_estado_formateado(jugador: dict) -> str:
+    nombre = jugador["nombre"]
+    arquetipo = jugador["arquetipo"]
+    vida = jugador["vida"]
+    vida_max = jugador["vida_max"]
+    cordura = jugador["cordura"]
+    cordura_max = jugador["cordura_max"]
+    estado_mental = calcular_estado_mental(cordura, vida)
+    inventario = jugador["inventario"]
+
+    estado = f"Nombre: {nombre}\n"
+    estado += f"Arquetipo: {arquetipo}\n"
+    estado += f"Vida: {vida}/{vida_max}\n"
+    estado += f"Cordura: {cordura}/{cordura_max}\n"
+    estado += f"Estado mental: {estado_mental.upper()}\n"
+    estado += f"Inventario: {inventario}"
+
+    return estado
