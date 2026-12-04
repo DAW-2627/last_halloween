@@ -1,3 +1,7 @@
+from modulos.utils import tirar_dados
+from modulos.jugador import tiene_item
+
+
 def crear_monstruo(tipo: str) -> dict:
     """Crea un monstruo con sus características según el tipo recibido o un cuervo sombrío por defecto."""
     if tipo == "espectro":
@@ -41,3 +45,15 @@ def crear_monstruo(tipo: str) -> dict:
     "probabilidad_huida": 50
     }
     return monstruo
+
+
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    es_critico = False
+    dano_total = tirar_dados(6, 2, dados_manuales)
+    debilidad = monstruo["debilidad"]
+
+    if tiene_item(jugador, debilidad):
+        dano_total += 10
+        es_critico = True
+
+    return dano_total, es_critico
