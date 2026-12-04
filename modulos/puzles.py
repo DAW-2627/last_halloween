@@ -8,7 +8,32 @@ def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
 
 
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
-    pass
+
+    aciertos_posicion = 0
+    aciertos_fuera_posicion = 0
+    intento_sobrante = ""
+    codigo_sobrante = ""
+
+    
+    comprobacion = min(len(intento), len(codigo_secreto))
+
+    for numero in range(comprobacion):
+        if intento[numero] == codigo_secreto[numero]:
+            aciertos_posicion += 1
+             
+        else: 
+            intento_sobrante += intento[numero]
+            codigo_sobrante += codigo_secreto[numero]
+
+        for numero in intento_sobrante:
+            if numero in codigo_sobrante:
+                aciertos_fuera_posicion += 1 
+                codigo_sobrante = codigo_sobrante.replace(numero, "", 1)
+
+    return aciertos_posicion, aciertos_fuera_posicion
+
+
+
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
