@@ -3,6 +3,11 @@ from . import utils
 from . import puzles
 from . import combate
 import random
+'''
+Bueno intente hacer el juego :), no esta del todo bien pero bueno, quedan algunas cosas como que en el combate se pueda utilizar los objetos pero bueno.
+La ortografia si q esta mal, no se escribir. Lo intentare arreglar en proximas entregas <3.
+'''
+
 
 '''
 El grafo de exploracion con las 6 estacias requeridas 
@@ -89,7 +94,6 @@ def escena_biblioteca(jugador: dict) -> str:
         estancia_siguiente = "botica"
     else:
         estancia_siguiente = "botica"
-
     return estancia_siguiente
 
 def escena_botica(jugador: dict) -> str:
@@ -197,19 +201,20 @@ def escena_capilla(jugador: dict) -> str:
     estancia_siguiente = "desvan_ritual"
 
     if opcion == 1:
-        tipo = random.choice(list(combate.bestiario.keys()))
+        tipo = random.choice(list(combate.bestiario.keys())) # Saco del diccionario bestiario los nombres de los montruos
         monstruo = combate.crear_monstruo(tipo)
         print(f"Se dio la vuelta el {monstruo['nombre']} (Vida: {monstruo['vida']})!")
         combate_activo = True
         while combate_activo and monstruo["vida"] > 0 and jugador.get("vida") > 0:
             print(" [1] Atacar | [2] Calmarse | [3] Huir")
+            # Me falta la opcion 4 de el objeto pero no me da mas la cabeza y el tiempo lo siento.
             accion = utils.leer_entero("Eligue que quieres hacer", 1, 3)
 
             if accion == 1:
                 pelea = combate.resolver_turno_combate(jugador, monstruo, "atacar")
             elif accion == 2:
                 pelea = combate.resolver_turno_combate(jugador, monstruo, "calmarse")
-            else:
+            elif accion == 3:
                 pelea = combate.resolver_turno_combate(jugador, monstruo, "huir")
 
             print(pelea["mensaje"])
@@ -220,7 +225,7 @@ def escena_capilla(jugador: dict) -> str:
                 combate_activo = False
         if jugador.get("vida") <= 0:
             if monstruo["vida"] <= 0:
-                inventario  = jugador.get("inventario", [])
+                inventario  = jugador.get("inventario", []) # El [] es por si no pilla inventario el programa, entonces se guardan las cosas en una lista vacia.
                 if monstruo.get("debilidad") in inventario:
                     print("Usaste su debilidad y ganaste el logro arcano!")
                     jugador["logro_debilidad_arcana"] = True
