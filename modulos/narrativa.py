@@ -198,3 +198,53 @@ def escena_sotano(jugador: dict) -> str:
         jugador["turno"] += 1
 
     return siguiente
+
+def escena_capilla(jugador: dict) -> str:
+    """Gestiona los acertijos de la capilla y el desplazamiento."""
+
+    print("\nHas entrado en la capilla.")
+
+    if not jugador.get("capilla_resuelta", False):
+        print("Encuentras una inscripción misteriosa.")
+        print("Pista: el apellido del dueño de la mansión.")
+
+        intento = utils.leer_texto("Introduce la palabra: ")
+
+        if puzles.verificar_palabra_clave(intento, "raven"):
+            print("¡Palabra correcta!")
+            print("Encuentras un mecanismo con tres palancas.")
+            print("Pista: la palanca central es la segura.")
+
+            opcion = utils.leer_texto(
+                "Elige izquierda, centro o derecha: ",
+                ["izquierda", "centro", "derecha"]
+            )
+
+            if puzles.desactivar_mecanismo(opcion, ["centro"]):
+                print("¡Has conseguido una reliquia!")
+                jugador["reliquias"] += 1
+                jugador["capilla_resuelta"] = True
+            else:
+                print("Has activado una trampa. Pierdes vida.")
+                mod_jugador.modificar_vida(jugador, -15)
+
+        else:
+            print("Palabra incorrecta. Pierdes cordura.")
+            mod_jugador.modificar_cordura(jugador, -10)
+
+    siguiente = "fin"
+
+    if mod_jugador.esta_vivo(jugador):
+        print("1. Volver a la botica")
+        print("2. Ir al desván ritual")
+
+        opcion = utils.leer_entero("Elige una opción: ", 1, 2)
+
+        if opcion == 1:
+            siguiente = "botica"
+        else:
+            siguiente = "desvan_ritual"
+
+        jugador["turno"] += 1
+
+    return siguiente
