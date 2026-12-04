@@ -106,7 +106,6 @@ def eliminar_item(jugador: dict, item: str) -> bool:
     '''
     item_limpio = item.strip().lower()
     
-
     if item_limpio in jugador["inventario"]:
         jugador["inventario"].remove(item_limpio)
         exito = True
