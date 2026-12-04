@@ -1,5 +1,6 @@
 from modulos.utils import tirar_dados
 from modulos.jugador import tiene_item
+import random
 
 
 def crear_monstruo(tipo: str) -> dict:
@@ -58,3 +59,10 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
         es_critico = True
 
     return dano_total, es_critico
+
+def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    if dado_manual != None:
+        dano = dado_manual
+    else:
+        dano = random.randint( monstruo["ataque_min"], monstruo["ataque_max"])
+    return dano
