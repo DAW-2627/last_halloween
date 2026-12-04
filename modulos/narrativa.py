@@ -1,6 +1,9 @@
 from modulos import utils
 
 def escena(jugador: dict) -> str:
+    """
+     muestra las salas, avanza el turno y devuelve a dónde vas
+    """
     grafo_exploracion = {
         "vestibulo": ["biblioteca", "botica"],
         "biblioteca": ["vestibulo"],
@@ -24,31 +27,51 @@ def escena(jugador: dict) -> str:
 
 
 def escena_vestibulo(jugador: dict) -> str:
+    """
+     deja elegir a dónde ir desde el vestíbulo y devuelve la sala elegida
+    """
     return escena(jugador)
 
 
 def escena_biblioteca(jugador: dict) -> str:
+    """
+     deja elegir a dónde ir desde la biblioteca y devuelve la sala elegida
+    """
     return escena(jugador)
 
 
 def escena_botica(jugador: dict) -> str:
+    """
+     deja elegir a dónde ir desde la botica y devuelve la sala elegida
+    """
     return escena(jugador)
 
 
 def escena_sotano(jugador: dict) -> str:
+    """
+     deja elegir a dónde ir desde el sótano y devuelve la sala elegida
+    """
     return escena(jugador)
 
 
 def escena_capilla(jugador: dict) -> str:
+    """
+     deja elegir a dónde ir desde la capilla y devuelve la sala elegida
+    """
     return escena(jugador)
 
 
 def escena_desvan_ritual(jugador: dict) -> str:
+    """
+     deja elegir a dónde ir desde el desván ritual y devuelve la sala elegida
+    """
     return escena(jugador)
 
 
 def determinar_final(jugador: dict,escapo_con_exito: bool,pacto_aceptado: bool = False,) -> tuple:
-  
+    """
+    decide cómo termina la partida y te devuelve el final y su mensaje
+    """
     estado_actual = ("atrapado_en_la_niebla", "No lograste escapar")
 
     if jugador["vida"] <= 0:

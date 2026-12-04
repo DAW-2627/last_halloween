@@ -1,4 +1,7 @@
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    """
+    crea el personaje y te devuelve su ficha
+    """
     arquetipos= {
         "detective": {
             "vida_max": 110, 
@@ -40,6 +43,9 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     
 
 def calcular_estado_mental(cordura:int, vida:int)-> str:
+    """
+    calcula la vida y la cordura, y te dice el estado del personaje
+    """
     if cordura<=0 or vida <=0:
         estado_mental= "CATATONICO"
     elif cordura <35  or (cordura <50  and vida <30):
@@ -53,6 +59,9 @@ def calcular_estado_mental(cordura:int, vida:int)-> str:
 
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
+    """
+    suma y resta la vida sin pasarse de los límites y te devuelve la vida nueva
+    """
     vida_nueva = jugador["vida"] + cantidad
     
     if vida_nueva < 0:
@@ -67,6 +76,9 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
 
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    """
+    modifica la cordura, actualiza el estado mental y te devuelve la cordura nueva
+    """
     if cantidad < 0:
         if tiene_luz == True:
             cantidad=int(cantidad/2)
@@ -89,6 +101,9 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
 
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    """
+    añade el item si hay espacio y no está repetido y te dice si se añadio o no
+    """
     tempo= False
     item= item.strip().lower()
     if item == "":
@@ -102,6 +117,9 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
 
 
 def eliminar_item(jugador: dict, item: str) -> bool:
+    """
+    quita el item  y te dice si lo encontró o no en el inventario
+    """
     tempo= False
     if item in jugador["inventario"]:
         jugador["inventario"].remove(item)
@@ -110,6 +128,9 @@ def eliminar_item(jugador: dict, item: str) -> bool:
 
     
 def tiene_item(jugador: dict, item: str) -> bool:
+    """
+    busca el item en el inventario y te dice si está o no 
+    """
     tempo=False
     if item.lower() in jugador["inventario"]:
         tempo= True
@@ -118,6 +139,9 @@ def tiene_item(jugador: dict, item: str) -> bool:
 
 
 def usar_item(jugador: dict, item: str) -> str:
+    """
+    usa el item consumible y te da un mensaje con lo que pasó
+    """
     item = item.strip().lower()
     mensaje = "este item no esta en inventario o no es consumible"
 
@@ -145,6 +169,9 @@ def usar_item(jugador: dict, item: str) -> str:
 
 
 def esta_vivo(jugador: dict) -> bool:
+    """
+    mira si el jugador tiene vida y cordura 
+    """
     tempo = False
     if jugador["vida"] > 0 and jugador["cordura"] > 0:
         tempo = True
@@ -152,6 +179,9 @@ def esta_vivo(jugador: dict) -> bool:
 
 
 def obtener_estado_formateado(jugador: dict) -> str:
+    """
+    hace un resumen del personaje y te lo devuelve
+    """
     panel = "Nombre: " + jugador["nombre"] + "\n"
     panel += "Vida: " + str(jugador["vida"]) + "\n"
     panel += "Cordura: " + str(jugador["cordura"]) + "/" + str(jugador["cordura_max"]) + "\n"

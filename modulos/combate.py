@@ -4,6 +4,9 @@ from modulos import utils
 
 
 def crear_monstruo(tipo: str) -> dict:
+    """
+    crea un monstruo del bestiario y te devuelve sus datos
+    """
     bestiario = {
         "cuervo_sombrio": {
             "nombre": "cuervo_sombrio",
@@ -47,6 +50,9 @@ def crear_monstruo(tipo: str) -> dict:
 
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    """
+    calcula el daño del jugador y te dice si fue crítico
+    """
     dano = utils.tirar_dados(6, 2, valor_forzado=dados_manuales)
     es_critico = monstruo["debilidad"] in jugador["inventario"]
 
@@ -57,6 +63,9 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
 
 
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    """
+    calcula cuánto daño hace el monstruo y te devuelve ese daño
+    """
     if dado_manual is None:
         dano = random.randint(monstruo["ataque_min"], monstruo["ataque_max"])
     else:
@@ -66,6 +75,9 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
 
 
 def resolver_turno_combate(jugador: dict,monstruo: dict,accion: str,objeto: str = "",tirada_huida: int = None,dano_jugador_manual: int = None,dano_monstruo_manual: int = None,) -> dict:
+    """
+    resuelve la acción del turno y te devuelve cómo quedó el combate
+    """
     cordura_inicial = jugador["cordura"]
     resultado = {
         "huida_exitosa": False,

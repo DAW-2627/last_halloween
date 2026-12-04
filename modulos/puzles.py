@@ -1,5 +1,7 @@
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
-   
+    """
+    suma las horas en un reloj de 12 horas y te devuelve la hora final
+    """
     hora_final = hora_actual - 1 + horas_a_sumar
     hora_final = hora_final % 12
     hora_final = hora_final + 1
@@ -7,7 +9,9 @@ def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
 
 
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
-
+    """
+    cuenta los dígitos acertados y los que están en el codigo secreto pero en otro sitio y los retorna
+    """
     aciertos_posicion = 0
     aciertos_fuera_posicion = 0
     intento_sobrante = []
@@ -30,7 +34,9 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
-
+    """
+    compara el intento con el código secreto y te da una pista
+    """
     if codigo_secreto == intento:
         resultado = "EXACTO"
     elif codigo_secreto > intento:
@@ -51,6 +57,9 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
 
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    """
+    compara las palabras sin importar las mayúsculas o espacios y  dice si coinciden
+    """
     intento_limpio = intento.strip().lower()
     solucion_limpia = solucion.strip().lower()
 
@@ -63,7 +72,9 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
 
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
-   
+    """
+    mira si elegiste una opción segura y te dice el resultado
+    """
     opcion = opcion_elegida.lower()
 
     if opcion in opciones_seguras:

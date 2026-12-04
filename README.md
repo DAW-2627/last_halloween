@@ -201,7 +201,7 @@ El personaje se representa con un diccionario de datos mutable con las claves:
     Daño base: 2 dados de 6 caras (2 a 12). Si el jugador porta la debilidad del monstruo en su inventario, suma +10 de daño crítico. Retorna `(dano_total, es_critico)`.  
   * **`calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int`**:  
     Genera un daño aleatorio entre `ataque_min` y `ataque_max`.  
-  * **`resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict`**:  
+  * **` `**:  
     Procesa un turno:  
     * `"huir"`: Evalúa la tirada contra `probabilidad_huida`. Si falla, el monstruo ataca.  
     * `"atacar"`: El jugador golpea. Si la vida del enemigo cae a 0 o menos, es derrotado y no contraataca. Si sobrevive, contrataca.  
