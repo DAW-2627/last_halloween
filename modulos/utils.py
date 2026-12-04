@@ -12,6 +12,7 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
             print("No se ingreso un numero entero")
 
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:   
+    """Pide un texto, elimina los espacios externos, lo convierte a minúsculas y comprueba que sea válido."""
     while True:
         texto_ingresado = input(mensaje)
         texto_ingresado = texto_ingresado.lower().strip()
