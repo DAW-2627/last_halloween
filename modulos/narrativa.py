@@ -155,8 +155,8 @@ def escena_sotano(jugador: dict) -> str:
     if opcion == 1:
         print("Analizas el panel de control de la caldera y ves que hay 5 valvulas..")
         opcion_manipular = utils.leer_entero("Eligue que valvula manipular [1-5]: ", 1, 5)
-        opciones_seguras = [2]
-        desactivar = puzles.desactivar_mecanismo(str (opcion_manipular), opciones_seguras)
+        opciones_seguras = ["2"] # Tiene que estar con "" ya que luego lo tiene que cojer como texto
+        desactivar = puzles.desactivar_mecanismo(str(opcion_manipular), opciones_seguras) # str porque en la funcion en la parte de puzles dice que opcion_elegida es un string
 
         if desactivar:
             print("Enhorabuena! desactivaste la caldera...")
