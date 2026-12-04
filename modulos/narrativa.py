@@ -86,6 +86,44 @@ def escena_botica(jugador:dict):
     destino = "biblioteca"
 
   return destino
+def escena_sotano(jugador:dict):
+  '''Escena del sotano'''
+  print("---SOTANO---")
+  print("Estas en sotano ahora")
+  print("Hay unan puerta cerrada al fondo")
+  print("la puerta tiene un teclado para introducir un codigo secrito")
+  print("Ariba de la puerta hay una frase:")
+  print("'El año en que la mension guardo su secreto'")
+  codigo= utils.leer_entero("Introduce el codigo secrito:")
+  codigo_secreto="1924"
+  aciertos_posicion, aciertos_fuera_posicion = puzles.evaluar_codigo_caja_fuerte(codigo, codigo_secreto)
+  if aciertos_posicion == len(codigo_secreto):
+    print("Codigo correcto")
+    print("la puerta se abre")
+    print("Hay un gran pieza antigua")
+    jugador["inentario"].append("pieza_antegua")
+  else:
+    print("Codigo incorrecto.")
+    print("Numeros en posicion correcta:", aciertos_posicion)
+    print("Numeros en otra posicion:", aciertos_fuera_posicion)
+    jugador["cordura"] -= 2
+    print("¿A donde quieres ir?")
+    print("1. Ir a la capilla")
+    print("2. Ir al desvan del ritual")
+    print("3. Volver a la botica")
+
+    opcion = utils.leer_entero("Elige una opcion: ", 1, 2)
+
+    jugador["turno"] += 1
+
+    if opcion == 1:
+        destino = "capilla"
+    elif opcion ==2:
+        destino = "desvan_ritual"
+    else:
+      destino = "botica"
+
+    return destino
 
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
  '''
