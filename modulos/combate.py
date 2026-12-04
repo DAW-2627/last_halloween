@@ -48,6 +48,7 @@ def crear_monstruo(tipo: str) -> dict:
 
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    """Calcula el daño del jugador lanzando dos dados y suma 10 puntos si tiene el objeto de la debilidad del monstruo."""
     es_critico = False
     dano_total = tirar_dados(6, 2, dados_manuales)
     debilidad = monstruo["debilidad"]
