@@ -1,4 +1,5 @@
 def crear_monstruo(tipo: str) -> dict:
+    """Crea un monstruo con sus características según el tipo recibido o un cuervo sombrío por defecto."""
     if tipo == "espectro":
         monstruo = {
     "tipo": "espectro",
