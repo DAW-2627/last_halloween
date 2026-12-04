@@ -1,4 +1,5 @@
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    """Crea un jugador con su nombre y arquetipo, asigna sus estadísticas e inventario inicial y devuelve un diccionario."""
     if (arquetipo == "ocultista"):
         max_vida = 85
         max_cordura = 120
