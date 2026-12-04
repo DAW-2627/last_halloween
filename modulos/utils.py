@@ -49,6 +49,7 @@ def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) ->
     return total
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
+    """Comprueba si se cumple una probabilidad utilizando un porcentaje y un valor aleatorio o indicado, devolviendo True o False."""
     if (porcentaje <= 0):
         resultado = False
     elif (porcentaje >= 100):
