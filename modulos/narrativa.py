@@ -100,9 +100,39 @@ def escena_botica(jugador: dict) -> str:
     - Activa el logro de Esencia Vital.
     - Si falla no le da nada, pero puede que le baje la cordura o la vida.
     '''
+    print("---- Botica ----")
+    print("Entraste a la botica, donde tienes delante estantes llenos de frascos raros y una caja fuerte.")
+    print("Que abra dentro de la caja fuerte...")
+    print("------------------")
+    print("[1] Intentar abrir la caja fuerte.")
+    print("[2] Buscar objetos rapido.")
+    print("[3] Avanzar al sotano.")
+
+    opcion = utils.leer_entero("Elige tu opcion", 1, 3)
     jugador["turno"] = jugador.get("turno", 1) + 1
-    estancia = "sotano"
-    return estancia
+    estancia_siguiente = "sotano"
+
+    if opcion == 1:
+        codigo_usuario = input("Introduce el codigo secreto (0000): ").strip()
+        codigo_secreto = "2468"
+        # Comrpueba si acerto algun numero
+        aciertos_posicion, aciertos_fuera_posicion = puzles.evaluar_codigo_caja_fuerte(codigo_usuario, codigo_secreto)
+        print(f"Resultados = Aciertos exactos: {aciertos_posicion}, Fuera de posicion: {aciertos_fuera_posicion}")
+
+        # Comprueba si a acertado todos los numeros
+        if aciertos_posicion == len(codigo_secreto):
+            print("Has abierto la caja fuerte! Conseguiste el tonico!")
+            mochila = jugador.get("inventario", [])
+            if "tonico" not in mochila:
+                mochila.append("tonico")
+                jugador["mochila"] = mochila
+        else:
+            print("El codigo que pusiste no es del todo correcto...")
+            print("Perdiste un poco de cordura...")
+            jugador["cordura"] = jugador.get("cordura", 100) - 10
+        estancia_siguiente = "sotano"
+
+    return estancia_siguiente
 
 def escena_sotano(jugador: dict) -> str:
     '''
