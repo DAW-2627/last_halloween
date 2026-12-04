@@ -37,6 +37,7 @@ def avanzar_habitaciones(jugador: dict, destino:str) -> str:
       
     return nueva_ubicacion
 
+"""Aqui se decide como se acaba la partida(que le diremos al jugador) segun su estado"""
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
     codigo = ""
     texto = ""
@@ -75,7 +76,10 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     
     return codigo, texto
 
-"""Para cuando llamemos al main se muestren las preguntas y vaya recogiendo los valores para ejecutar la fincion de recorre_habitaciones"""
+"""Para cuando llamemos al main se muestren las preguntas y vaya recogiendo los valores para ejecutar la fincion 
+de recorre_habitaciones"""
+""""Hacemos una funcionpor cada habitacion donde llamamos a la habitacion actual en la que esta el 
+jugador y el destino al que quiere ir (limpio espacios y mayusculas para ahorrar errores) """
 
 def escena_vestibulo(jugador):   
     print("Estás en el vestíbulo. Puedes ir a la biblioteca o a la botica.")
