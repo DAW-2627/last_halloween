@@ -61,3 +61,14 @@ def verificar_palabra_clave(intento: str, solucion: str) -> bool:
     if intento == solucion:
         resultado = True
     return resultado
+
+def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    resultado = False
+    indice = 0
+    opcion_elegida = opcion_elegida.lower()
+    while indice < len(opciones_seguras) and (resultado == False):
+        if opcion_elegida == opciones_seguras[indice]:
+            resultado = True
+        else:
+            indice += 1
+    return resultado
