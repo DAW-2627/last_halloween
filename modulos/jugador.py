@@ -94,6 +94,7 @@ def eliminar_item(jugador: dict, item: str) -> bool:
     return encontrado  
 
 def tiene_item(jugador: dict, item: str) -> bool:
+    """Comprueba si un objeto está en el inventario del jugador y devuelve True si existe o False si no existe."""
     item = item.lower()
     encontrado = False
     for i in jugador["inventario"]:
