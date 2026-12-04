@@ -1,3 +1,36 @@
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
     resultado = ((hora_actual - 1 + horas_a_sumar) % 12) + 1
     return resultado
+
+def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
+    acierto_posicion = 0
+    acierto_fuera_posicion = 0
+    numero_restante_intento = []
+    numero_restante_codigo = []
+
+    if len(intento) == len(codigo_secreto):
+        indice = 0
+
+        while indice < len(intento):
+            if intento[indice] == codigo_secreto[indice]:
+                acierto_posicion += 1
+            else:
+                numero_restante_intento.append(intento[indice])
+                numero_restante_codigo.append(codigo_secreto[indice])
+
+            indice += 1
+
+        for numero in numero_restante_intento:
+            indice_codigo = 0
+            encontrado = False
+
+            while indice_codigo < len(numero_restante_codigo) and encontrado == False:
+                if numero == numero_restante_codigo[indice_codigo]:
+                    acierto_fuera_posicion += 1
+                    numero_restante_codigo.remove(numero)
+                    encontrado = True
+                else:
+                    indice_codigo += 1
+
+    return acierto_posicion, acierto_fuera_posicion
+
