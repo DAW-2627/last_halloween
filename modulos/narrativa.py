@@ -34,7 +34,7 @@ def escena_botica(jugador: dict) -> dict:
     salas_posibles = ["biblioteca", "capilla"]
     mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}                  2.{salas_posibles[1]}\n"
 
-    print("")
+    print("Has entrado a la botica, esta toda la sala hecha mierda...")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
     
     return sala_seleccionada
@@ -48,7 +48,7 @@ def escena_sotano(jugador: dict) -> dict:
     salas_posibles = ["biblioteca"]
     mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}\n"
 
-    print("")
+    print("Llegas al sotano, hay tres palancas...")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
     
     return sala_seleccionada
@@ -62,7 +62,7 @@ def escena_capilla(jugador: dict) -> dict:
     salas_posibles = ["vestibulo", "botica", "desvan_ritual"]
     mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}                  2.{salas_posibles[1]}                  3.{salas_posibles[2]}\n"
 
-    print("")
+    print("llegas a la capilla, da mal rollete... ves una entrada a un desvan.")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
     
     return sala_seleccionada
@@ -76,7 +76,7 @@ def escena_desvan_ritual(jugador: dict) -> dict:
     salas_posibles = ["capilla"]
     mensaje = f"Elige la sala a la que quieres ir (escribela): \n 1.{salas_posibles[0]}\n"
 
-    print("")
+    print("Entras al desvan y encuentras un ritual...")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
     
     return sala_seleccionada
@@ -91,27 +91,27 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
         codigo_final = "colapso_fisico"
 
     elif jugador["vida"] > 0 and jugador["cordura"] <= 0:
-        descripcion = ""
+        descripcion = "Has muerto..."
         codigo_final = "locura_eterna"
 
     elif pacto_aceptado == True:
-        descripcion = ""
+        descripcion = "Has aceptado el pacto..."
         codigo_final = "pacto_sombrio"
 
     elif jugador["vida"] >= 50 and jugador["cordura"] >= 50 and escapo_con_exito == True and jugador["reliquias"] >= 2:
-        descripcion = ""
+        descripcion = "Has escapado sano y salvo!"
         codigo_final = "victoria_legendaria"
 
     elif jugador["vida"] > 0 and escapo_con_exito == True and jugador["reliquias"] >= 1 and (jugador["vida"] < 50 or jugador["cordura"] < 50):
-        descripcion = ""
+        descripcion = "Has escapado por los pelos..."
         codigo_final = "victoria_agonica"
 
     elif jugador["vida"] > 0 and escapo_con_exito == True and jugador["reliquias"] == 0:
-        descripcion = ""
+        descripcion = "Has conseguido huir pero no has logrado nada..."
         codigo_final = "huida_cobarde"
 
     elif jugador["turno"] > 12 or escapo_con_exito == False:
-        descripcion = ""
+        descripcion = "Estas atrapado para siempre..."
         codigo_final = "atrapado_en_la_niebla"
 
     return codigo_final, descripcion

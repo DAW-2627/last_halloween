@@ -149,8 +149,26 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
 
 
     if accion == "usar_item":
-        mod_jugador.usar_item(objeto)
+        if item == "botiquin" and tiene_item(jugador, item):
+            modificar_vida(jugador, +35)
+            eliminar_item(jugador, item)
 
+        if item == "amuleto" and tiene_item(jugador, item):
+            modificar_cordura(jugador, +30)
+            eliminar_item(jugador, item)
+
+        if item == "vela_negra" and tiene_item(jugador, item):
+            modificar_cordura(jugador, +20)
+            modificar_vida(jugador, +15)
+            eliminar_item(jugador, item)
+
+        if item == "tonico" and tiene_item(jugador, item):
+            modificar_vida(jugador, +20)
+            modificar_cordura(jugador, +15)
+            eliminar_item(jugador, item)
+
+        else:
+            print("Error: No tienes el objeto")
 
     return resolucion
 
