@@ -1,4 +1,6 @@
+"""Contiene funciones para validar datos ingresados por el usuario, tirar dados y comprobar probabilidades."""
 import random
+
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
     """Pide un número entero mediante un mensaje, comprueba que esté dentro de los límites permitidos y devuelve el número válido."""
     while True:
