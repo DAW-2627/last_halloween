@@ -1,81 +1,65 @@
 #!/usr/bin/env python3
-"""
-PROGRAMA PRINCIPAL AUTÓNOMO: EL ÚLTIMO HALLOWEEN.
-Autor/a: [Tu Nombre]
-Grupo: 1º DAW
+"""Punto de entrada para jugar en consola a El Último Halloween.
 
-Ejecuta directamente este fichero para jugar tu aventura en consola estándar:
-    python3 main.py
+Nombre: Ali El Ghannay
 """
 
-import sys
-import os
-
-DIRECTORIO_RAIZ = os.path.dirname(os.path.abspath(__file__))
-if DIRECTORIO_RAIZ not in sys.path:
-    sys.path.insert(0, DIRECTORIO_RAIZ)
-
-from modulos import utils
-from modulos import jugador as mod_jugador
+from modulos import jugador
 from modulos import narrativa
+from modulos import utils
 
 
-def main():
+def main() -> None:
+    """Crea al investigador, recorre la mansión y muestra el desenlace."""
     print("=" * 60)
-    print("  🎃 EL ÚLTIMO HALLOWEEN: LA MANSIÓN DEL CUERVO (1924) 🎃  ")
+    print("  EL ÚLTIMO HALLOWEEN: LA MANSIÓN DEL CUERVO (1924)")
     print("=" * 60)
-    print("\nBienvenido/a a la última noche de noviembre...")
-    
-    nombre = utils.leer_texto("Introduce el nombre de tu personaje: ", permitir_vacio=False)
-    print("\nSelecciona tu arquetipo:")
-    print(" 1) Detective (Alta resistencia física, linterna y cuaderno)")
-    print(" 2) Ocultista (Alta cordura, amuleto y vela negra)")
-    print(" 3) Médico (Equilibrado, botiquín y bisturí)")
-    
-    opc = utils.leer_entero("Elige tu rol [1-3]: ", 1, 3)
-    mapa_arquetipos = {1: "detective", 2: "ocultista", 3: "medico"}
-    arquetipo = mapa_arquetipos.get(opc, "detective")
-    
-    personaje = mod_jugador.crear_jugador(nombre, arquetipo)
-    print(f"\n¡Comienza la pesadilla, {personaje['nombre']}!")
-    
+    print("\nBienvenido/a a la última noche de noviembre.")
+
+    nombre = utils.leer_texto("Nombre del personaje: ")
+    print("\nElige tu arquetipo:")
+    print("1) Detective, resistente y equipado con una linterna")
+    print("2) Ocultista, experto en lo arcano y equipado con un amuleto")
+    print("3) Médico, equilibrado y equipado con un botiquín")
+    opcion = utils.leer_entero("Arquetipo", 1, 3)
+    arquetipos = {1: "detective", 2: "ocultista", 3: "medico"}
+    personaje = jugador.crear_jugador(nombre, arquetipos[opcion])
+    print(f"\nLa verja se cierra a tus espaldas, {personaje['nombre']}.")
+
+    escenas = {
+        "vestibulo": narrativa.escena_vestibulo,
+        "biblioteca": narrativa.escena_biblioteca,
+        "botica": narrativa.escena_botica,
+        "sotano": narrativa.escena_sotano,
+        "capilla": narrativa.escena_capilla,
+        "desvan_ritual": narrativa.escena_desvan_ritual,
+    }
     escapo = False
     pacto = False
-    
-    # Bucle principal del juego navegando por las estancias
-    while mod_jugador.esta_vivo(personaje) and personaje["habitacion_actual"] != "fin":
-        print("\n" + mod_jugador.obtener_estado_formateado(personaje))
+
+    while jugador.esta_vivo(personaje):
         sala = personaje["habitacion_actual"]
-        
-        if sala == "vestibulo":
-            personaje["habitacion_actual"] = narrativa.escena_vestibulo(personaje)
-        elif sala == "biblioteca":
-            personaje["habitacion_actual"] = narrativa.escena_biblioteca(personaje)
-        elif sala == "botica":
-            personaje["habitacion_actual"] = narrativa.escena_botica(personaje)
-        elif sala == "sotano":
-            personaje["habitacion_actual"] = narrativa.escena_sotano(personaje)
-        elif sala == "capilla":
-            personaje["habitacion_actual"] = narrativa.escena_capilla(personaje)
-        elif sala == "desvan_ritual":
-            personaje["habitacion_actual"] = narrativa.escena_desvan_ritual(personaje)
-        else:
+        if sala not in escenas:
             break
-            
-        if personaje["habitacion_actual"] == "victoria":
+        print("\n" + jugador.obtener_estado_formateado(personaje))
+        personaje["habitacion_actual"] = escenas[sala](personaje)
+        destino = personaje["habitacion_actual"]
+        if destino == "victoria":
             escapo = True
             break
-        elif personaje["habitacion_actual"] == "pacto":
+        if destino == "pacto":
             pacto = True
             break
-        elif personaje["turno"] > 12:
-            print("\n⏰ Las 12 campanadas de la medianoche han resonado... ¡El velo se cierra para siempre!")
+        if personaje["turno"] > 12:
+            print("\nLas doce campanadas resuenan. La niebla cierra la mansión.")
             break
-            
-    cod_final, desc = narrativa.determinar_final(personaje, escapo, pacto)
+
+    codigo, descripcion = narrativa.determinar_final(personaje, escapo, pacto)
     print("\n" + "=" * 60)
-    print(f"  DESENLACE: {cod_final.upper()}  ")
+    print(f"DESENLACE: {codigo.upper()}")
     print("=" * 60)
-    print(f"\n{desc}\n")
+    print(descripcion)
 
 
+if __name__ == "__main__":
+    main()
