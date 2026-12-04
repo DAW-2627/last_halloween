@@ -34,12 +34,12 @@ def escena_vestibulo(jugador: dict) -> str:
     print("[3] Bajar directamente al sotano.")
     opcion = utils.leer_entero("Elige tu opcion", 1, 3)
     estancia = "biblioteca"
-    jugador["turno"] = jugador.get("turno", 1) + 1
+    jugador["turno"] = jugador.get("turno") + 1
     if opcion == 1:
         hora_reloj = utils.leer_entero("Que hora marca si sumas 4 horas a las 7?: ", 1, 12)
         if hora_reloj == puzles.calcular_hora_reloj(7, 4):
             print("Lo resolviste! Obtuviste una reliquia!")
-            jugador["reliquias"] = jugador.get("reliquias", 0) + 1
+            jugador["reliquias"] = jugador.get("reliquias") + 1
         else:
             print("El reloj no esta de acuerdo contigo..")
         estancia_siguiente = "biblioteca"
@@ -67,7 +67,7 @@ def escena_biblioteca(jugador: dict) -> str:
     print("[3] Avanzar a la botica.")
 
     opcion = utils.leer_entero("Elige tu opcion", 1, 3)
-    jugador["turno"] = jugador.get("turno", 1) + 1
+    jugador["turno"] = jugador.get("turno") + 1
     estancia_siguiente = "botica"
 
     if opcion == 1:
@@ -78,7 +78,7 @@ def escena_biblioteca(jugador: dict) -> str:
         if correcto:
             print("Has descifrado El Grimorio de Raven!")
             print("Conseguiste una reliquia!")
-            jugador["reliquias"] = jugador.get("reliquias", 0) + 1
+            jugador["reliquias"] = jugador.get("reliquias") + 1
         else:
             print("El anagrama no es correcto...se te va a acabar el tiempo..")
         estancia_siguiente = "botica"
@@ -109,7 +109,7 @@ def escena_botica(jugador: dict) -> str:
     print("[3] Avanzar al sotano.")
 
     opcion = utils.leer_entero("Elige tu opcion", 1, 3)
-    jugador["turno"] = jugador.get("turno", 1) + 1
+    jugador["turno"] = jugador.get("turno") + 1
     estancia_siguiente = "sotano"
 
     if opcion == 1:
@@ -129,7 +129,7 @@ def escena_botica(jugador: dict) -> str:
         else:
             print("El codigo que pusiste no es del todo correcto...")
             print("Perdiste un poco de cordura...")
-            jugador["cordura"] = jugador.get("cordura", 100) - 10
+            jugador["cordura"] = jugador.get("cordura") - 10
         estancia_siguiente = "sotano"
 
     return estancia_siguiente
@@ -142,9 +142,39 @@ def escena_sotano(jugador: dict) -> str:
     Lo que logra:
     Logro de pulso de cirujano.
     '''
-    jugador["turno"] = jugador.get("turno", 1) + 1
-    estancia = "capilla"
-    return estancia
+    print("---- Sotano ----")
+    print("El sotano esta lleno de calderas que echan humo...puedes frenarlas..")
+    print("Quieres?")
+    print("------------------")
+    print("[1] Intentar desactivar el mecanismo de las calderas.")
+    print("[2] Huir desesperadamente..")
+    opcion = utils.leer_entero("Elige tu opcion", 1, 2)
+    jugador["turno"] = jugador.get("turno") + 1
+    estancia_siguiente = "capilla"
+
+    if opcion == 1:
+        print("Analizas el panel de control de la caldera y ves que hay 5 valvulas..")
+        opcion_manipular = utils.leer_entero("Eligue que valvula manipular [1-5]: ", 1, 5)
+        opciones_seguras = [2]
+        desactivar = puzles.desactivar_mecanismo(str (opcion_manipular), opciones_seguras)
+
+        if desactivar:
+            print("Enhorabuena! desactivaste la caldera...")
+            jugador["logro_pulso_cirujano"] = True
+        else:
+            print("Fallaste a la hora de desactivarlo.. Encima te hiciste danyo..")
+            jugador["vida"] = jugador.get("vida") - 40
+        print("A donde quieres diriguirte ahora?")
+        print("[1] Ir hacia la capilla.")
+        print("[2] Subir al desvan")
+        destino = utils.leer_entero("Eligue tu destino: ", 1, 2)
+
+        if destino == 1:
+            estancia_siguiente = "capilla"
+        else:
+            estancia_siguiente = "desvan_ritual"
+
+    return estancia_siguiente
 
 def escena_capilla(jugador: dict) -> str:
     '''
