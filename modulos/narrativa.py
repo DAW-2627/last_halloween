@@ -10,6 +10,7 @@ def escena_vestibulo(jugador: dict) -> str:
 
     print("Entras al vestibulo y ves entradas a dos habitaciones... \nCual eliges?")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+    jugador["turno"] += 1
 
     return sala_seleccionada
 
@@ -23,7 +24,8 @@ def escena_biblioteca(jugador: dict) -> str:
 
     print("Entras a la bilioteca... \nHay dos posibles salidas a otra sala, pero rebuscando entre las estanterias ves una entrada al sotano... \nPor donde eliges ir?")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
-    
+    jugador["turno"] += 1
+
     return sala_seleccionada
 
 #ACABADA
@@ -36,7 +38,8 @@ def escena_botica(jugador: dict) -> dict:
 
     print("Has entrado a la botica, esta toda la sala hecha mierda...")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
-    
+    jugador["turno"] += 1
+
     return sala_seleccionada
 
 
@@ -50,7 +53,8 @@ def escena_sotano(jugador: dict) -> dict:
 
     print("Llegas al sotano, hay tres palancas...")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
-    
+    jugador["turno"] += 1
+
     return sala_seleccionada
 
 
@@ -64,7 +68,8 @@ def escena_capilla(jugador: dict) -> dict:
 
     print("llegas a la capilla, da mal rollete... ves una entrada a un desvan.")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
-    
+    jugador["turno"] += 1
+
     return sala_seleccionada
 
 
@@ -78,6 +83,7 @@ def escena_desvan_ritual(jugador: dict) -> dict:
 
     print("Entras al desvan y encuentras un ritual...")
     sala_seleccionada = utils.leer_texto(mensaje, salas_posibles)
+    jugador["turno"] += 1
     
     return sala_seleccionada
 
