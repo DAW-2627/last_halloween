@@ -54,6 +54,7 @@ def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
     return resultado
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    """Comprueba si el intento coincide con la solución ignorando mayúsculas y espacios externos."""
     resultado = False
     intento = intento.lower().strip()
     solucion = solucion.lower().strip()
