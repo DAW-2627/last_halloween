@@ -84,6 +84,7 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     return resultado  
 
 def eliminar_item(jugador: dict, item: str) -> bool:
+    """Elimina un objeto del inventario del jugador si existe y devuelve True o False según el resultado."""
     encontrado = False
     for i in jugador["inventario"]:
         if (i == item):
