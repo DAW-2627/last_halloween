@@ -1,6 +1,6 @@
 def leer_entero(mensaje:str,minimo:int,maximo:int)->int:
     '''
-    Pedir un numero al usuario que tien que ser dentro de [minimo,maxixmo],
+    Pedir un numero al usuario que tiene que ser dentro de [minimo,maxixmo],
     y hacimos un bucle donde se muestra un error si no es un numero y otro que repete
       la pregunta hasta que el usuario introduzca un entero que esta dendto de ese interval
     '''

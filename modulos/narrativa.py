@@ -1,3 +1,30 @@
+from . import utils
+from . import puzles
+def escena_vestibulo(jugador:dict)-> str:
+  """Escena del vestibulo."""
+  print("1.Ir a la bibliotica")
+  print("2. Ir a la botica")
+  opciones = utils.leer_entero("Elige el numero donde quieres ir:",1,2)
+  jugador["turno"] +=1
+  if opciones==1:
+    return "biblioteca"
+  else:
+    return "botica"
+def escena_biblioteca(jugador:dict):
+  """Escena del biblioteca"""
+  print("1.Ir a la botica")
+  print("2.Ir a la sotano")
+  print("3.Return a la vestibulo")
+  opciones = utils.leer_entero("Elige el numero donde quieres ir [1.2. 3]:",1,3)
+  jugador["turno"] +=1
+  if opciones==1:
+    destino= "botica"
+  elif opciones==2:
+    destino= "sotano"
+  else:
+    destino= "vestibulo"
+  return destino
+
 def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
  '''
  Comprobar como se termina la partida,tener en cuenta la vida.cordura,las reliquias y si el jugador 
@@ -11,7 +38,6 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
   "capilla":["desvan_ritual","vestibulo"],
   "desvan_ritual":["capilla", "sotano"]
  }
-
   
  if jugador["vida"] <=0 :
    determinar_final="colapso_fisico"
