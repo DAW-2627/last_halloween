@@ -101,3 +101,32 @@ def tiene_item(jugador: dict, item: str) -> bool:
         if (i == item):
             encontrado = True
     return encontrado
+
+def usar_item(jugador: dict, item: str) -> str:
+    item = item.lower()
+    consumido = False
+    mensaje = ""
+    encontrado = tiene_item(jugador, item)
+    if(encontrado == False):
+        mensaje = "No se encontro el item en el inventario"
+    else:
+        if(item == "botiquin"):
+            modificar_vida(jugador, cantidad = 35)
+            consumido = True
+        elif(item == "amuleto"):
+            modificar_cordura(jugador, cantidad = 30)
+            consumido = True
+        elif(item == "vela_negra"):
+            modificar_cordura(jugador, cantidad = 20)
+            modificar_vida(jugador, cantidad = 15)
+            consumido = True
+        elif(item == "tonico"):
+            modificar_vida(jugador, cantidad = 20)
+            modificar_cordura(jugador, cantidad = 15)
+            consumido = True
+        else:
+            mensaje = "El item seleccionado no es consumible"
+    if(consumido == True):
+        eliminar_item(jugador, item)
+        mensaje = "El item se consumio correctamente"
+    return mensaje
