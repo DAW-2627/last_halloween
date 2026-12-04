@@ -68,7 +68,13 @@ def escena_botica(jugador:dict):
   else:
     print("Buscas entre los cajones")
     print("Encuentras un foto antigua de la mansión en 1924")
+    print("Encuentras un tónico")
     print("Detras de este foto hay una letra que dice no hagas mucho reudo pourque te puedes huire")
+    if "tonico" not in jugador["inventario"]:
+        jugador["inventario"].append("tonico")
+        print("Has guardado el tónico en tu inventario.")
+    else:
+        print("Ya tienes el tónico.")
 
   print("¿A dónde quieres ir?")
   print("1. Ir al sótano")
@@ -102,7 +108,7 @@ def escena_sotano(jugador:dict):
     print("Codigo correcto")
     print("la puerta se abre")
     print("Hay un gran pieza antigua")
-    jugador["inentario"].append("pieza_antegua")
+    jugador["inventario"].append("pieza_antegua")
   else:
     print("Codigo incorrecto.")
     print("Numeros en posicion correcta:", aciertos_posicion)
@@ -113,7 +119,7 @@ def escena_sotano(jugador:dict):
     print("2. Ir al desvan del ritual")
     print("3. Volver a la botica")
 
-    opcion = utils.leer_entero("Elige una opcion: ", 1, 2)
+    opcion = utils.leer_entero("Elige una opcion: ", 1, 3)
 
     jugador["turno"] += 1
 
@@ -142,6 +148,7 @@ def escena_capilla(jugador:dict):
     opcion= utils.leer_entero("Elige una acción: ", 1, 3)
     if opcion == 1:
       accion = "atacar"
+      
     elif opcion == 2:
       accion = "calmarse"
     else:
