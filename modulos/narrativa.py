@@ -28,7 +28,7 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
  elif jugador["vida"] > 0  and escapo_con_exito== True and jugador["reliquias"] >=1 and (jugador["vida"]<50 or jugador["cordura"] < 50):
    determinar_final= "victoria_agonica"
    descripcion="Has conseguido escapar, pero estas muy debilitado"
- elif jugador["vida"] > 0 and jugador["reliquias"] ==0:
+ elif jugador["vida"] > 0 and escapo_con_exito== True and jugador["reliquias"] ==0:
    determinar_final="huida_cobarde"
    descripcion="Has conseguido escapar, pero sin ninguna reliquia"
  elif jugador["turno"] > 12 or escapo_con_exito==False:

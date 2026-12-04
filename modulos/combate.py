@@ -3,40 +3,15 @@ def crear_monstruo(tipo: str) -> dict:
     Crear un monstru dependiendo del tipo indique,cada monstruo tiene una vida,un ataque,una debilidad,un probabilidade huir
       y se devuelve los datos de ese monstrue sigun su tipo,si su tipo no existe  se genera el cuervo sombrio
     '''
-    
-    cuervo_sombrio={
-        "vida": 40,
-        "ataque" :[6, 12], 
-        "debilidad": "linterna",
-        "huida":50}
-        
-    espectro= {
-        "vida" :55, 
-        "ataque":[8, 16], 
-        "debilidad" :"vela_negra", 
-        "huida":35}
-    doctor_plaga={
-        "vida":75, 
-        "ataque" :[12, 20], 
-        "debilidad" :"amuleto", 
-        "huida":20}
-    dama_del_velo= {
-        "vida" :95, 
-        "ataque":[15, 25], 
-        "debilidad" :"bisturi", 
-        "huida" :10
-        }
-    if tipo =="cuervo_sombrio":
-        monstruo= cuervo_sombrio
-    elif tipo== "espectro":
-        monstruo= espectro
-    elif tipo=="doctor_plaga":
-        monstruo=doctor_plaga
-    elif tipo=="dama_del_velo":
-        monstruo=dama_del_velo
-    else:
-        monstruo= cuervo_sombrio
-    return monstruo
+    bestiario={
+        "cuervo_sombrio":{"nombre":"cuervo_sombrio", "vida":40,"ataque" :[6, 12], "debilidad": "linterna","huida":50},
+        "espectro":{"nombre":"espectro","vida" :55,"ataque":[8, 16],"debilidad" :"vela_negra", "huida":35},
+        "doctor_plaga":{"nombre":"doctor_plaga","vida":75,"ataque" :[12, 20],"debilidad" :"amuleto", "huida":20},
+        "dama_del_velo":{"nombre":"dama_del_velo","vida" :95,"ataque":[15, 25],"debilidad" :"bisturi", "huida" :10}
+    }
+    if tipo not in bestiario:
+        tipo="cuervo_sombrio"
+    return  dict(bestiario[tipo])
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
     '''
     Calcular el daño que se hace el jugador al monstruo apartir de sumar 2 dados que se tiran ,mirar si el jugador
@@ -93,7 +68,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
             resultado["huida_exitosa"] = False
             daño = calcular_dano_monstruo(monstruo, dano_monstruo_manual)
             jugador["vida"] -= daño
-            resultado["dano_jugador_recibido"] = daño
+            resultado["dano_monstruo_recibido"] = daño
     elif accion=="atacar":
         daño,es_critico=calcular_dano_jugador(jugador,monstruo,dano_jugador_manual)
         monstruo["vida"] -=daño
