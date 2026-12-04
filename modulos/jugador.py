@@ -131,3 +131,10 @@ def usar_item(jugador: dict, item: str) -> str:
         eliminar_item(jugador, item)
         mensaje = "El item se consumio correctamente"
     return mensaje
+
+def esta_vivo(jugador: dict) -> bool:
+    if jugador["vida"] <= 0 or jugador["cordura"] <= 0:
+        vivo = False
+    else:
+        vivo = True
+    return vivo
