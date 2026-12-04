@@ -228,7 +228,7 @@ def escena_desvan_ritual(jugador: dict) -> str:
             print("Reunes los elementos necesarios y terminas sellando el ritual con exito!")
             jugador["logro_reliquias_cuervo"] = True
         else:
-            print("Necesitas mas... vuelve para vestibulo.")
+            print("Necesitas mas... vuelve para vestibulo.") 
             estancia_siguiente = "vestibulo"
     else:
         print("El tiempo se te agota... vuelves al vestibulo.")
