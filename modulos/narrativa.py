@@ -1,0 +1,39 @@
+def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool = False) -> tuple:
+    vida = jugador["vida"]
+    cordura = jugador["cordura"]
+    reliquias = jugador["reliquias"]
+    turno = jugador["turno"]
+
+    if vida <= 0:
+        codigo_final = "colapso_fisico"
+        descripcion = "El jugador no ha sobrevivido."
+
+    elif cordura <= 0:
+        codigo_final = "locura_eterna"
+        descripcion = "El jugador ha perdido completamente la cordura."
+
+    elif pacto_aceptado == True:
+        codigo_final = "pacto_sombrio"
+        descripcion = "El jugador ha aceptado el pacto oscuro."
+
+    elif escapo_con_exito == True and reliquias >= 2 and vida >= 50 and cordura >= 50:
+        codigo_final = "victoria_legendaria"
+        descripcion = "El jugador ha escapado y ha roto la maldicion."
+
+    elif escapo_con_exito == True and reliquias >= 1 and (vida < 50 or cordura < 50):
+        codigo_final = "victoria_agonica"
+        descripcion = "El jugador ha escapado en condiciones criticas."
+
+    elif escapo_con_exito == True and reliquias == 0:
+        codigo_final = "huida_cobarde"
+        descripcion = "El jugador ha escapado sin conseguir reliquias."
+
+    elif turno > 12 or escapo_con_exito == False:
+        codigo_final = "atrapado_en_la_niebla"
+        descripcion = "El jugador no ha conseguido escapar."
+
+    else:
+        codigo_final = "victoria_agonica"
+        descripcion = "El jugador ha escapado con una sola reliquia."
+
+    return codigo_final, descripcion
