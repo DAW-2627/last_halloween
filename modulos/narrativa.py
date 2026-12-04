@@ -35,7 +35,7 @@ def escena_vestibulo(jugador: dict) -> str:
     print("[2] Ignorar el reloj y avanzar a la biblioteca.")
     print("[3] Bajar directamente al sotano.")
     opcion = utils.leer_entero("Elige tu opcion", 1, 3)
-    estancia = "biblioteca"
+    estancia_siguiente = "biblioteca"
     jugador["turno"] = jugador.get("turno") + 1
     if opcion == 1:
         hora_reloj = utils.leer_entero("Que hora marca si sumas 4 horas a las 7?: ", 1, 12)
@@ -127,7 +127,7 @@ def escena_botica(jugador: dict) -> str:
             mochila = jugador.get("inventario", [])
             if "tonico" not in mochila:
                 mochila.append("tonico")
-                jugador["mochila"] = mochila
+                jugador["inventario"] = mochila
         else:
             print("El codigo que pusiste no es del todo correcto...")
             print("Perdiste un poco de cordura...")
@@ -194,15 +194,48 @@ def escena_capilla(jugador: dict) -> str:
     print("[2] Intentas evitar el combate.")
     opcion = utils.leer_entero("Elige tu opcion", 1, 2)
     jugador["turno"] = jugador.get("turno") + 1
-    montruo_aleatorio = random.choice(bestiario)
-    combate_activo = True
     estancia_siguiente = "desvan_ritual"
 
     if opcion == 1:
-        mochila = jugador.get("inventario", [])
-        if "tonico" in mochila:
-            print("Ut")
-    return estancia
+        tipo = random.choice(list(combate.bestiario.keys()))
+        monstruo = combate.crear_monstruo(tipo)
+        print(f"Se dio la vuelta el {monstruo['nombre']} (Vida: {monstruo['vida']})!")
+        combate_activo = True
+        while combate_activo and monstruo["vida"] > 0 and jugador.get("vida") > 0:
+            print(" [1] Atacar | [2] Calmarse | [3] Huir")
+            accion = utils.leer_entero("Eligue que quieres hacer", 1, 3)
+
+            if accion == 1:
+                pelea = combate.resolver_turno_combate(jugador, monstruo, "atacar")
+            elif accion == 2:
+                pelea = combate.resolver_turno_combate(jugador, monstruo, "calmarse")
+            else:
+                pelea = combate.resolver_turno_combate(jugador, monstruo, "huir")
+
+            print(pelea["mensaje"])
+            jugador["vida"] = jugador.get("vida") - pelea["dano_monstruo_recibido"] # Dano_monstruo_recibido realmente es el danyo que hace
+            jugador["cordura"] = jugador.get("cordura") + pelea["cordura_cambio"]
+
+            if pelea["monstruo_derrotado"] or pelea ["huida_exitosa"]:
+                combate_activo = False
+        if jugador.get("vida") <= 0:
+            if monstruo["vida"] <= 0:
+                inventario  = jugador.get("inventario", [])
+                if monstruo.get("debilidad") in inventario:
+                    print("Usaste su debilidad y ganaste el logro arcano!")
+                    jugador["logro_debilidad_arcana"] = True
+            print("Las sombras te ofrecen un pacto oscuro..")
+            print("[1] Aceptar el pacto.")
+            print("[2] Rechazarlo.")
+            trato = utils.leer_entero("Que decides?: ", 1, 2)
+            if trato == 1:
+                print("Aceptar el trato. Logro Siervo de la Niebla conseguido!")
+                jugador["logro_siervo_niebla"] = True
+                jugador["pacto_aceptado"] = True
+                estancia_siguiente = "pacto" # Por lo que vi en el main, pacto es para salir del bucle de exploracion ya que ya termino :)
+        else:
+            print("Has caido en la capilla... te quedaste en la osucaridad para siempre..")
+    return estancia_siguiente
 
 def escena_desvan_ritual(jugador: dict) -> str:
     '''
@@ -227,6 +260,7 @@ def escena_desvan_ritual(jugador: dict) -> str:
         if reliquias >= 1:
             print("Reunes los elementos necesarios y terminas sellando el ritual con exito!")
             jugador["logro_reliquias_cuervo"] = True
+            estancia_siguiente = "victoria" # Por lo q vi en el main, para salir con exito es con esto.
         else:
             print("Necesitas mas... vuelve para vestibulo.") 
             estancia_siguiente = "vestibulo"
@@ -245,14 +279,14 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     reliquias = jugador.get("reliquias", 0)
     turno = jugador.get("turno", 1)
 
-    #1. colapso fisico
+    # Las cosas que le puede pasar al jugador dependiendo su vida, cordura y ciertas cosas como pactos o si escapo. Tambien si se pasa de los turnos
     if vida <= 0:
         final = ("colapso_fisico", "Terminaste teniendo un colapso fisico.")
     elif cordura <= 0:
         final = ("locura_eterna", "Te volviste demasiado loco...")
     elif pacto_aceptado:
         final = ("pacto_sombrio", "Has sellado un pacto oscuro...solo por tu supervivencia.")
-    elif escapo_con_exito and turno <= 12:
+    elif escapo_con_exito and turno <= 12: 
         if escapo_con_exito and reliquias >= 2 and vida >= 50 and cordura >= 50:
             final = ("victoria_legendaria", "Has escapado con religuias y sin volverte chalao.")
         elif escapo_con_exito and reliquias >= 1 and (vida < 50 or cordura < 50):
