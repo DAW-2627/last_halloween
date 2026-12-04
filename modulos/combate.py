@@ -1,5 +1,8 @@
 import random
 def crear_monstruo(tipo: str) -> dict:
+    """Aqui lo que hacemos es basicamente crear un diccionario con las caracteristicas del monstruo segun su tipo,
+        si el que se escoge no existe se da al cuervo por defecto. Ademas crea una copia del
+         diccionario para no estar modificando el original y delvolverlo ya preparado  """
     bestiario = {
         "cuervo_sombrio": {"vida": 40, "ataque_min": 6, "ataque_max": 12, "debilidad": "linterna", "probabilidad_huida": 50},
         "espectro": {"vida": 55, "ataque_min": 8, "ataque_max": 16, "debilidad": "vela_negra", "probabilidad_huida": 35},
@@ -15,6 +18,7 @@ def crear_monstruo(tipo: str) -> dict:
     return enemigo
 
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    """Si el monstruo no genera ningun daño entre, se crea un ataque aleatorio entre la cantidad max y min de este"""
     if dado_manual is not None:
         dano = dado_manual
     else:
@@ -22,7 +26,9 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     return dano
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-
+    """Aqui se calcula el daño del jugador, donde tira dos dados de 6 caras o se usa el valor manual
+    , si ademas lleva el objeto que le da debilidad al monstruo, se suma 10 al daño que causa ,
+     marca es_critico como true y nos devuelve el daño total que ha causado y si es critico o no  """
     es_critico = False
     if dados_manuales is not None:
         dano = dados_manuales
@@ -40,7 +46,8 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
 
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
-
+    """Aqui se resuelve un turno de combate segun la funcion que escojas : si huyes, atacas, te calmas o usas un objeto. Calcula los daños, la cordura y coprueba si el monstruo muere o consigues escapar.
+    Cuando acabe el combate llamamos especificamente al diccionario de resultados que pueden haber y la mostramos"""
     resultado_combate ={
         "huida_exitosa": False,
         "dano_monstruo_recibido" : 0,
@@ -51,6 +58,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
     }
 
     if monstruo["vida"] <= 0 :
+            monstruo["vida"] = 0
             resultado_combate["monstruo_derrotado"] = True
             resultado_combate["mensaje"] = "El monstruo ha sido derrotado "
     
@@ -100,7 +108,7 @@ def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: s
             "vela_negra": {"vida": 15 , "cordura": 20},
             "tonico": {"vida": 20 , "cordura": 15},
         }
-        if objeto in efectos:
+        if objeto not in efectos:
             resultado_combate["mensaje"] = "Ese objeto no existe"
         elif objeto not in jugador["inventario"]:
             resultado_combate["mensaje"] = "Ese objeto no está disponible en el inventario"
