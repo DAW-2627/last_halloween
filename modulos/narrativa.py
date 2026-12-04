@@ -95,31 +95,31 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
 
 
     if jugador["vida"] <= 0: 
-        descripcion = ""
+        descripcion = "Has muerto..."
         codigo_final = "colapso_fisico"
 
     elif jugador["vida"] > 0 and jugador["cordura"] <= 0: 
-        descripcion = ""
+        descripcion = "Ya no puedes distinguir la realidad..."
         codigo_final = "locura_eterna"
 
     elif pacto_aceptado == True: 
-        descripcion = ""
+        descripcion = "Tu alma ahora pertenece al mal..."
         codigo_final = "pacto_sombrio"
 
     elif jugador["vida"] >= 50 and jugador["cordura"] >= 50 and escapo_con_exito == True and jugador["reliquias"] >= 2: 
-        descripcion = ""
+        descripcion = "¡¡Has escapado con éxito y con las manos llenas!!"
         codigo_final = "victoria_legendaria"
 
     elif jugador["vida"] > 0 and jugador["vida"] < 50 and jugador["reliquias"] >= 1 or jugador["vida"] > 0 and jugador["cordura"] < 50 and jugador["reliquias"] >= 1: 
-        descripcion = "" 
+        descripcion = "¡Has escapado medio vivo y con un bonito recuerdo!" 
         codigo_final = "victoria_agonica"
 
     elif jugador["vida"] > 0 and jugador["cordura"] > 0 and jugador["reliquias"] == 0 and escapo_con_exito == True: 
-        descripcion = "" 
+        descripcion = "Has escapado, pero no sin consecuencias..." 
         codigo_final = "huida_cobarde"
 
     elif jugador["turno"] > 12 or escapo_con_exito == False: 
-        descripcion = "" 
+        descripcion = "Ahora eres uno de nosotros..." 
         codigo_final = "atrapado_en_la_niebla"
 
     return codigo_final, descripcion
