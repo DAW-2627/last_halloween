@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 PROGRAMA PRINCIPAL AUTÓNOMO: EL ÚLTIMO HALLOWEEN.
-Autor/a: [Tu Nombre]
+Autor/a: [Samuel Witer]
 Grupo: 1º DAW
 
 Ejecuta directamente este fichero para jugar tu aventura en consola estándar:
@@ -79,3 +79,5 @@ def main():
     print(f"\n{desc}\n")
 
 
+if __name__ == "__main__":
+    main()
