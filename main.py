@@ -46,8 +46,9 @@ def main():
     while mod_jugador.esta_vivo(personaje) and personaje["habitacion_actual"] != "fin":
         print("\n" + mod_jugador.obtener_estado_formateado(personaje))
         sala = personaje["habitacion_actual"]
-        
+
         if sala == "vestibulo":
+            print("entra")
             personaje["habitacion_actual"] = narrativa.escena_vestibulo(personaje)
         elif sala == "biblioteca":
             personaje["habitacion_actual"] = narrativa.escena_biblioteca(personaje)
@@ -78,4 +79,6 @@ def main():
     print("=" * 60)
     print(f"\n{desc}\n")
 
+if __name__ == "__main__":
+    main()
 
